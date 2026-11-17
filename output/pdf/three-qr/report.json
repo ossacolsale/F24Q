@@ -1,0 +1,124 @@
+{
+  "source_sha256": "ff6548cec0dff819cd4b8c9dbf50eacf171d7f46b7243ae1c5bf1239f2506cb1",
+  "geometry": {
+    "side_mm": 12.3,
+    "gap_mm": 0.2,
+    "overall_width_mm": 37.300000000000004,
+    "boxes_pt_top_left": [
+      [
+        137.0,
+        15,
+        171.86614173228347,
+        49.866141732283474
+      ],
+      [
+        172.43307086614175,
+        15,
+        207.2992125984252,
+        49.866141732283474
+      ],
+      [
+        207.8661417322835,
+        15,
+        242.73228346456696,
+        49.866141732283474
+      ],
+      [
+        137.0,
+        422.783,
+        171.86614173228347,
+        457.6491417322835
+      ],
+      [
+        172.43307086614175,
+        422.783,
+        207.2992125984252,
+        457.6491417322835
+      ],
+      [
+        207.8661417322835,
+        422.783,
+        242.73228346456696,
+        457.6491417322835
+      ]
+    ],
+    "guard_pt": 1,
+    "collision_dpi": 288,
+    "ink_threshold": 250,
+    "guarded_ink_pixels": 0,
+    "three_of_previous_size_clear_at_same_origin": false
+  },
+  "capacity": [
+    {
+      "error": "L",
+      "version": 4,
+      "module_mm": 0.3,
+      "side_mm": 12.3,
+      "raw_bytes_per_qr": 71,
+      "fragment_overhead_bytes": 18,
+      "document_bytes_in_three_qr": 159
+    },
+    {
+      "error": "M",
+      "version": 4,
+      "module_mm": 0.3,
+      "side_mm": 12.3,
+      "raw_bytes_per_qr": 55,
+      "fragment_overhead_bytes": 18,
+      "document_bytes_in_three_qr": 111
+    },
+    {
+      "error": "Q",
+      "version": 4,
+      "module_mm": 0.3,
+      "side_mm": 12.3,
+      "raw_bytes_per_qr": 40,
+      "fragment_overhead_bytes": 18,
+      "document_bytes_in_three_qr": 66
+    },
+    {
+      "error": "H",
+      "version": 4,
+      "module_mm": 0.3,
+      "side_mm": 12.3,
+      "raw_bytes_per_qr": 28,
+      "fragment_overhead_bytes": 18,
+      "document_bytes_in_three_qr": 30
+    }
+  ],
+  "selected_case": {
+    "id": "piene-diverse",
+    "payload_bytes": 359,
+    "fragment_versions": [
+      10,
+      10,
+      10
+    ],
+    "qr_side_mm": 12.3,
+    "error": "Q",
+    "actual_module_mm": 0.18923076923076923,
+    "within_0_30_mm_design_target": false
+  },
+  "scan_results": [
+    {
+      "dpi": 300,
+      "full_page_qr_read": 6,
+      "full_page_complete_document": true,
+      "copy_1_qr_read_by_crop": 3,
+      "copy_1_exact_data": true,
+      "copy_2_qr_read_by_crop": 3,
+      "copy_2_exact_data": true
+    },
+    {
+      "dpi": 600,
+      "full_page_qr_read": 6,
+      "full_page_complete_document": true,
+      "copy_1_qr_read_by_crop": 3,
+      "copy_1_exact_data": true,
+      "copy_2_qr_read_by_crop": 3,
+      "copy_2_exact_data": true
+    }
+  ],
+  "required_fragments": 3,
+  "warning": "Demo a modulo ridotto: non equivale a validazione su carta o telefono."
+}

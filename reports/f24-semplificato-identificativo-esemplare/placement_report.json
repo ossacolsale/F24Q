@@ -1,0 +1,886 @@
+{
+  "input_sha256": "ff6548cec0dff819cd4b8c9dbf50eacf171d7f46b7243ae1c5bf1239f2506cb1",
+  "page": 1,
+  "pages_in_input": 1,
+  "media_box_pt": [
+    0.0,
+    0.0,
+    595.0,
+    842.0
+  ],
+  "crop_box_pt": [
+    0.0,
+    0.0,
+    595.0,
+    842.0
+  ],
+  "page_mm": [
+    209.903,
+    297.039
+  ],
+  "render_dpi": 144,
+  "ink_threshold": 245,
+  "guard_mm": 1,
+  "coordinate_system": "mm da angolo superiore sinistro del CropBox",
+  "copy_regions_mm": [
+    [
+      0,
+      0,
+      209.90277777777777,
+      148.51944444444442
+    ],
+    [
+      0,
+      148.51944444444442,
+      209.90277777777777,
+      297.03888888888883
+    ]
+  ],
+  "copy_regions_status": "ipotesi metà pagina; richiede ispezione visiva del modello",
+  "identificativo_operazione_labels": 2,
+  "candidates": [
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        3,
+        3,
+        18,
+        18
+      ],
+      "side_mm_including_quiet_zone": 15,
+      "in_bounds": true,
+      "ink_pixels": 3693,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        3,
+        3,
+        23,
+        23
+      ],
+      "side_mm_including_quiet_zone": 20,
+      "in_bounds": true,
+      "ink_pixels": 6692,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        3,
+        3,
+        28,
+        28
+      ],
+      "side_mm_including_quiet_zone": 25,
+      "in_bounds": true,
+      "ink_pixels": 10719,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        3,
+        3,
+        33,
+        33
+      ],
+      "side_mm_including_quiet_zone": 30,
+      "in_bounds": true,
+      "ink_pixels": 17758,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        3,
+        3,
+        38,
+        38
+      ],
+      "side_mm_including_quiet_zone": 35,
+      "in_bounds": true,
+      "ink_pixels": 25572,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        3,
+        3,
+        43,
+        43
+      ],
+      "side_mm_including_quiet_zone": 40,
+      "in_bounds": true,
+      "ink_pixels": 35589,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        3,
+        3,
+        53,
+        53
+      ],
+      "side_mm_including_quiet_zone": 50,
+      "in_bounds": true,
+      "ink_pixels": 57697,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        8,
+        5,
+        23,
+        20
+      ],
+      "side_mm_including_quiet_zone": 15,
+      "in_bounds": true,
+      "ink_pixels": 4892,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        8,
+        5,
+        28,
+        25
+      ],
+      "side_mm_including_quiet_zone": 20,
+      "in_bounds": true,
+      "ink_pixels": 9484,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        8,
+        5,
+        33,
+        30
+      ],
+      "side_mm_including_quiet_zone": 25,
+      "in_bounds": true,
+      "ink_pixels": 14447,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        8,
+        5,
+        38,
+        35
+      ],
+      "side_mm_including_quiet_zone": 30,
+      "in_bounds": true,
+      "ink_pixels": 21421,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        8,
+        5,
+        43,
+        40
+      ],
+      "side_mm_including_quiet_zone": 35,
+      "in_bounds": true,
+      "ink_pixels": 30642,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        8,
+        5,
+        48,
+        45
+      ],
+      "side_mm_including_quiet_zone": 40,
+      "in_bounds": true,
+      "ink_pixels": 41138,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        8,
+        5,
+        58,
+        55
+      ],
+      "side_mm_including_quiet_zone": 50,
+      "in_bounds": true,
+      "ink_pixels": 62419,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        15,
+        8,
+        30,
+        23
+      ],
+      "side_mm_including_quiet_zone": 15,
+      "in_bounds": true,
+      "ink_pixels": 5871,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        15,
+        8,
+        35,
+        28
+      ],
+      "side_mm_including_quiet_zone": 20,
+      "in_bounds": true,
+      "ink_pixels": 9592,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        15,
+        8,
+        40,
+        33
+      ],
+      "side_mm_including_quiet_zone": 25,
+      "in_bounds": true,
+      "ink_pixels": 15751,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        15,
+        8,
+        45,
+        38
+      ],
+      "side_mm_including_quiet_zone": 30,
+      "in_bounds": true,
+      "ink_pixels": 23846,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        15,
+        8,
+        50,
+        43
+      ],
+      "side_mm_including_quiet_zone": 35,
+      "in_bounds": true,
+      "ink_pixels": 32510,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        15,
+        8,
+        55,
+        48
+      ],
+      "side_mm_including_quiet_zone": 40,
+      "in_bounds": true,
+      "ink_pixels": 41055,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        15,
+        8,
+        65,
+        58
+      ],
+      "side_mm_including_quiet_zone": 50,
+      "in_bounds": true,
+      "ink_pixels": 63025,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        35,
+        5,
+        50,
+        20
+      ],
+      "side_mm_including_quiet_zone": 15,
+      "in_bounds": true,
+      "ink_pixels": 4124,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        35,
+        5,
+        55,
+        25
+      ],
+      "side_mm_including_quiet_zone": 20,
+      "in_bounds": true,
+      "ink_pixels": 7315,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        35,
+        5,
+        60,
+        30
+      ],
+      "side_mm_including_quiet_zone": 25,
+      "in_bounds": true,
+      "ink_pixels": 10767,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        35,
+        5,
+        65,
+        35
+      ],
+      "side_mm_including_quiet_zone": 30,
+      "in_bounds": true,
+      "ink_pixels": 16254,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        35,
+        5,
+        70,
+        40
+      ],
+      "side_mm_including_quiet_zone": 35,
+      "in_bounds": true,
+      "ink_pixels": 22928,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        35,
+        5,
+        75,
+        45
+      ],
+      "side_mm_including_quiet_zone": 40,
+      "in_bounds": true,
+      "ink_pixels": 29150,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "contribuente",
+      "bbox_mm_top_left": [
+        35,
+        5,
+        85,
+        55
+      ],
+      "side_mm_including_quiet_zone": 50,
+      "in_bounds": true,
+      "ink_pixels": 48246,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        3,
+        151.519,
+        18,
+        166.519
+      ],
+      "side_mm_including_quiet_zone": 15,
+      "in_bounds": true,
+      "ink_pixels": 4538,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        3,
+        151.519,
+        23,
+        171.519
+      ],
+      "side_mm_including_quiet_zone": 20,
+      "in_bounds": true,
+      "ink_pixels": 8044,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        3,
+        151.519,
+        28,
+        176.519
+      ],
+      "side_mm_including_quiet_zone": 25,
+      "in_bounds": true,
+      "ink_pixels": 13917,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        3,
+        151.519,
+        33,
+        181.519
+      ],
+      "side_mm_including_quiet_zone": 30,
+      "in_bounds": true,
+      "ink_pixels": 21726,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        3,
+        151.519,
+        38,
+        186.519
+      ],
+      "side_mm_including_quiet_zone": 35,
+      "in_bounds": true,
+      "ink_pixels": 30274,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        3,
+        151.519,
+        43,
+        191.519
+      ],
+      "side_mm_including_quiet_zone": 40,
+      "in_bounds": true,
+      "ink_pixels": 40781,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        3,
+        151.519,
+        53,
+        201.519
+      ],
+      "side_mm_including_quiet_zone": 50,
+      "in_bounds": true,
+      "ink_pixels": 64240,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        8,
+        153.519,
+        23,
+        168.519
+      ],
+      "side_mm_including_quiet_zone": 15,
+      "in_bounds": true,
+      "ink_pixels": 6385,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        8,
+        153.519,
+        28,
+        173.519
+      ],
+      "side_mm_including_quiet_zone": 20,
+      "in_bounds": true,
+      "ink_pixels": 10403,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        8,
+        153.519,
+        33,
+        178.519
+      ],
+      "side_mm_including_quiet_zone": 25,
+      "in_bounds": true,
+      "ink_pixels": 17171,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        8,
+        153.519,
+        38,
+        183.519
+      ],
+      "side_mm_including_quiet_zone": 30,
+      "in_bounds": true,
+      "ink_pixels": 24868,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        8,
+        153.519,
+        43,
+        188.519
+      ],
+      "side_mm_including_quiet_zone": 35,
+      "in_bounds": true,
+      "ink_pixels": 34291,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        8,
+        153.519,
+        48,
+        193.519
+      ],
+      "side_mm_including_quiet_zone": 40,
+      "in_bounds": true,
+      "ink_pixels": 45238,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        8,
+        153.519,
+        58,
+        203.519
+      ],
+      "side_mm_including_quiet_zone": 50,
+      "in_bounds": true,
+      "ink_pixels": 67972,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        15,
+        156.519,
+        30,
+        171.519
+      ],
+      "side_mm_including_quiet_zone": 15,
+      "in_bounds": true,
+      "ink_pixels": 5381,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        15,
+        156.519,
+        35,
+        176.519
+      ],
+      "side_mm_including_quiet_zone": 20,
+      "in_bounds": true,
+      "ink_pixels": 10315,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        15,
+        156.519,
+        40,
+        181.519
+      ],
+      "side_mm_including_quiet_zone": 25,
+      "in_bounds": true,
+      "ink_pixels": 16925,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        15,
+        156.519,
+        45,
+        186.519
+      ],
+      "side_mm_including_quiet_zone": 30,
+      "in_bounds": true,
+      "ink_pixels": 24935,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        15,
+        156.519,
+        50,
+        191.519
+      ],
+      "side_mm_including_quiet_zone": 35,
+      "in_bounds": true,
+      "ink_pixels": 33259,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        15,
+        156.519,
+        55,
+        196.519
+      ],
+      "side_mm_including_quiet_zone": 40,
+      "in_bounds": true,
+      "ink_pixels": 42946,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        15,
+        156.519,
+        65,
+        206.519
+      ],
+      "side_mm_including_quiet_zone": 50,
+      "in_bounds": true,
+      "ink_pixels": 66567,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        35,
+        153.519,
+        50,
+        168.519
+      ],
+      "side_mm_including_quiet_zone": 15,
+      "in_bounds": true,
+      "ink_pixels": 5596,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        35,
+        153.519,
+        55,
+        173.519
+      ],
+      "side_mm_including_quiet_zone": 20,
+      "in_bounds": true,
+      "ink_pixels": 8315,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        35,
+        153.519,
+        60,
+        178.519
+      ],
+      "side_mm_including_quiet_zone": 25,
+      "in_bounds": true,
+      "ink_pixels": 13299,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        35,
+        153.519,
+        65,
+        183.519
+      ],
+      "side_mm_including_quiet_zone": 30,
+      "in_bounds": true,
+      "ink_pixels": 19147,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        35,
+        153.519,
+        70,
+        188.519
+      ],
+      "side_mm_including_quiet_zone": 35,
+      "in_bounds": true,
+      "ink_pixels": 24948,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        35,
+        153.519,
+        75,
+        193.519
+      ],
+      "side_mm_including_quiet_zone": 40,
+      "in_bounds": true,
+      "ink_pixels": 34011,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    },
+    {
+      "copy": "banca",
+      "bbox_mm_top_left": [
+        35,
+        153.519,
+        85,
+        203.519
+      ],
+      "side_mm_including_quiet_zone": 50,
+      "in_bounds": true,
+      "ink_pixels": 54433,
+      "raster_clear": false,
+      "semantic_space_verified": false,
+      "overlay_allowed": false
+    }
+  ],
+  "decision": "annex",
+  "overlay_allowed": false,
+  "reason": "Nessuna area semanticamente autorizzata; raster libero non basta."
+}

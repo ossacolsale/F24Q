@@ -1,0 +1,17 @@
+# Snapshot misurazioni: Python 3.14.4; Linux x86_64
+Pygments==2.21.0
+base45==0.4.4
+cffi==2.1.1
+charset-normalizer==3.5.2
+cryptography==48.0.1
+iniconfig==2.3.1
+packaging==26.3
+pillow==12.3.0
+pluggy==1.7.0
+pycparser==3.12
+pypdf==6.21.4
+pytest==9.2.0
+reportlab==4.5.1
+ruff==0.17.5
+segno==1.6.6
+zxing-cpp==3.1.1

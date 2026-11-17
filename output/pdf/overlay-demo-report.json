@@ -1,0 +1,64 @@
+{
+  "kind": "one-off compact demo, not F24Q v1",
+  "input_sha256": "ff6548cec0dff819cd4b8c9dbf50eacf171d7f46b7243ae1c5bf1239f2506cb1",
+  "payload_bytes": 55,
+  "qr_version": 6,
+  "error": "Q",
+  "module_mm": 0.3,
+  "side_mm_including_quiet_zone": 14.7,
+  "quiet_zone_modules_per_side": 4,
+  "boxes_pt_top_left": [
+    [
+      180,
+      15,
+      221.66929133858267,
+      56.669291338582674
+    ],
+    [
+      180,
+      422.783,
+      221.66929133858267,
+      464.4522913385827
+    ]
+  ],
+  "boxes_mm_top_left": [
+    [
+      63.5,
+      5.292,
+      78.2,
+      19.992
+    ],
+    [
+      63.5,
+      149.148,
+      78.2,
+      163.848
+    ]
+  ],
+  "collision_check": {
+    "dpi": 288,
+    "ink_threshold": 250,
+    "extra_guard_pt": 1,
+    "ink_in_guarded_boxes": 0
+  },
+  "scan_checks": [
+    {
+      "dpi": 300,
+      "qr_read": 2,
+      "exact_payload_and_values": true
+    },
+    {
+      "dpi": 600,
+      "qr_read": 2,
+      "exact_payload_and_values": true
+    }
+  ],
+  "limitations": [
+    "one synthetic row only",
+    "current AdE template not certified",
+    "no physical print or phone scan",
+    "compact P0B demo profile is not the existing P0 array format",
+    "not a production export"
+  ],
+  "binary_layout": "P0B(3) | row count(1)=1 | ASCII CF(16) | UTF8 name length(1) | surname NUL first name(n) | section u8=0 ER | tax code u16 BE | year u16 BE | debit u32 BE cents | total u32 BE cents | CRC32C u32 BE; no optional fields in this sample"
+}
