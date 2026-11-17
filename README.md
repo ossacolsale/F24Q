@@ -35,8 +35,31 @@ Lo [studio successivo sui tre QR](docs/three-qr-study.md) include una
 Tre QR da 12,3 mm entrano senza collisioni su entrambe le copie e vengono letti
 nei raster a 300/600 dpi, usando però moduli sperimentali da 0,189 mm: il criterio
 iniziale di 0,30 mm non è soddisfatto e manca la prova fisica di stampa/scansione.
+La prova fisica successivamente riferita dall'utente ha rilevato una lettura non
+affidabile dei QR da 12,3 mm; quella demo non è una soluzione raccomandata.
 Il candidato binario C0 e i frammenti M0 preservano i dati e sono separati dal
 futuro protocollo v1. Riproduzione: `.venv/bin/python scripts/study_three_qr.py`.
+
+## Nuovo collaudo fisico: uno/due QR e compressione
+
+Eseguire `.venv/bin/python scripts/print_trial.py`: ricerca l'intera prima copia,
+con margini 5/7/10 mm e campi compilabili protetti, confronta C0 e zlib Z0,
+uno/due QR M/Q e moduli 0,30/0,35/0,40 mm; valuta anche rMQR, Data Matrix rettangolare
+e PDF417. C0/M0 rimangono compatibili; D0 gestisce esattamente due frammenti.
+
+I cinque PDF sono in `out/print-trial/`. **Provare prima `05-comparison-sheet.pdf`,
+QR singolo a destra (modulo 0,40 mm)**: un solo codice e moduli più grandi rendono
+il primo confronto più semplice. Stampare al 100% e misurare il segmento da 100 mm.
+Le istruzioni, il CSV per gli esiti reali e la verifica locale delle stringhe sono
+in [docs/print-trial.md](docs/print-trial.md).
+
+Il caso a dieci righe diversificate e quello esteso **non entrano nel modello**
+rispettando questi vincoli, anche con compressione e due QR. I PDF 01–04 adottano
+quindi allegati espliciti, senza fingere un overlay riuscito. La seconda copia
+del modello resta inalterata. Risultati e limiti in
+[docs/qr-layout-optimization.md](docs/qr-layout-optimization.md).
+La nuova leggibilità fisica resta da provare dall'utente; i controlli software
+non la certificano. Nessun lettore mobile o nuovo modello di pagamento implementato.
 
 ## Installazione
 

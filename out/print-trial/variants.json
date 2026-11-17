@@ -1,0 +1,95 @@
+[
+  {
+    "file": "01-single-qr.pdf",
+    "caseId": "piene-diverse",
+    "compressed": false,
+    "wire_bytes": 359,
+    "texts": [
+      "F24QC0:AM8JG0700L22AB8AB8%A8N46646%A8646.98HY8BY8X6AS:9 NAR+9IY8ZB9U2A400BMCIT7IRNAC10BWMB0QGAUHAE464VGDXQ881S7QD.UK5L.DWZ TIH00BWVB0%M0AM8KA74VGXGR/N1HDQLGN7NM.DWZ TIH00BW/B0UH1 59FL64VG3CT2S0GFUOZUM5V.DWZ TIH00BWOB0V%VKS90:64VGH6T4D3.0OT*OK*K.DWZ TIH00BWOB00UEDY9G%64VGKNT%Z4T R%UR*0M.DWZ TIH00BW/B0$744S86:64VGV0TTQ4OVHZ/JOZN.DWZ TIH00BW.B0+RLBY9HA74VGKNT.T3*9JPWV7QR.DWZ TIH00BWKB0O0C::8.Q64VGRRQ-C2YPS:UL1*J.DWZ TIH00BWTB0/:L%59IA74VGEYS2G4YNO58HELJ.DWZ TQH00BWKB0C*LGNAX474VGM*RCA1NIPEHP%VR.DWZ TQM0G9K44TCH0PQEG/D7$COED:BC1/DZQE2%EQCCI8D85"
+    ],
+    "symbols": 1,
+    "error": "Q",
+    "module_mm": 0.35,
+    "margin_mm": 5,
+    "sides_mm": [
+      33.949999999999996
+    ],
+    "placement": null,
+    "annex": true,
+    "reason": "Configurazione interna impossibile con i vincoli scelti: QR collocati su allegato.",
+    "fields_only_in_transcript": []
+  },
+  {
+    "file": "02-double-qr.pdf",
+    "caseId": "piene-diverse",
+    "compressed": false,
+    "wire_bytes": 359,
+    "texts": [
+      "F24QD0:-R8T8JIXC%*IHHM200:70AM8JG0700L22AB8AB8%A8N46646%A8646.98HY8BY8X6AS:9 NAR+9IY8ZB9U2A400BMCIT7IRNAC10BWMB0QGAUHAE464VGDXQ881S7QD.UK5L.DWZ TIH00BWVB0%M0AM8KA74VGXGR/N1HDQLGN7NM.DWZ TIH00BW/B0UH1 59FL64VG3CT2S0GFUOZUM5V.DWZ TIH00BWOB0V%VKS90:64VGH6T4D3.0OT*OK*K.DWZ TIH00BWOB00UEDY9G%64VGKNT%Z4TC0TBD",
+      "F24QD0:-R8T8JIXC%*IHHMX50:70T R%UR*0M.DWZ TIH00BW/B0$744S86:64VGV0TTQ4OVHZ/JOZN.DWZ TIH00BW.B0+RLBY9HA74VGKNT.T3*9JPWV7QR.DWZ TIH00BWKB0O0C::8.Q64VGRRQ-C2YPS:UL1*J.DWZ TIH00BWTB0/:L%59IA74VGEYS2G4YNO58HELJ.DWZ TQH00BWKB0C*LGNAX474VGM*RCA1NIPEHP%VR.DWZ TQM0G9K44TCH0PQEG/D7$COED:BC1/DZQE2%EQCCI8D6PTH4FT4"
+    ],
+    "symbols": 2,
+    "error": "Q",
+    "module_mm": 0.35,
+    "margin_mm": 5,
+    "sides_mm": [
+      26.95,
+      26.95
+    ],
+    "placement": null,
+    "annex": true,
+    "reason": "Configurazione interna impossibile con i vincoli scelti: QR collocati su allegato.",
+    "fields_only_in_transcript": []
+  },
+  {
+    "file": "03-compressed-qr.pdf",
+    "caseId": "piene-diverse",
+    "compressed": true,
+    "wire_bytes": 307,
+    "texts": [
+      "F24QZ0:3IB:70NCFJPE%8C *PU-5T01CY0B32YISO4UZ.TQN35PTLC31LTCQS*US:%TBHHUZ4$NL:BR5J0C:V.OVO8BN8BTR9ER5%ERP8NX-8P6DCPM3MN6FW*AM:56Q.SQ7BYWJ1R5MRBL5EZJUQ2C0MR%$C O0 -97VJ*XOSHRB.GRDF0YPK/1C7KYBO2NOLJRYGM/43SM3TCM.QDMUSU9PH-SXIA:WGD91N8M1HJ7N1FUP-:Q.3FI1E74C$QHIPA40PCOO7IT26LAI50X7+TEI5USAJ*KNM0P9+P741O4A+8SQ6V /3ZOT61TGXS% R9U9+LE.JBWZOTC6M7U5SL39JXFB%RS7EC*+R39WD 8.$TDTDDUMNUBZB7JDIU+MTLOQ 2/ANFHDG*RYPIJ%OAVR/M6Z*PANVX1JPTM1O6$S4.P4MC73X7Z/M-CN8:5QC5MBWM30842ZCGRI7Z4"
+    ],
+    "symbols": 1,
+    "error": "Q",
+    "module_mm": 0.35,
+    "margin_mm": 5,
+    "sides_mm": [
+      31.15
+    ],
+    "placement": null,
+    "annex": true,
+    "reason": "Configurazione interna impossibile con i vincoli scelti: QR collocati su allegato.",
+    "fields_only_in_transcript": []
+  },
+  {
+    "file": "04-extended-stress.pdf",
+    "caseId": "piene-globali-estesi",
+    "compressed": true,
+    "wire_bytes": 392,
+    "texts": [
+      "F24QZ0:3IBWD0NCFJPEZBC.CQW4C:62ON1M64MFOJ/ROIR727+XQ.O6IVQ9 OW*OXNRA.F5RCPAOJ7LZHPBY0R.2L*GW74T46/+G*V1$I3J%V/L7+TVKOGUS1L9HVNA5Q0QJKM*GX2M484EE6VE6K67XGGZ50L83KZ61:6V566K6XA0-N2L$0Z KC*66TNNCE FW63D6V1E71JZ6 8DLBO9OO*GFOPU18S6L8515A5ONQ1QXSFEC5-6BS63GCDNQ.L45GGIAPKX9J8EVA5MZ2FM6 SMR9V:V51BU*56Q9UN:KA6J0FW+RS49DG+Q 8WRZ8+NCQXQBJ11%IGJEOT5J$28$4S%TPOBF38.FCR1V8*JFPO1X84-2ZRE9QB54NBS0ZFMK3W:-0J4LNIDQ1CKM9QAIAIJ.O6C5GJFNJK0GQCL3D//68A0J B572%6GT%NG6G0H750I3X3/5H8-K7N1*VSS.K:O8*2UZ.C/IGL O:VVWMMZSJ-40BME8*GOYVZ:KI3DVP8V*VZFW5M6L$5%H09M6.L8PZBIM6.6QW*PDPI5PIQ%ST8V3-QGUS*%N-9HXVJV50LQPYR1Y8NGX0"
+    ],
+    "symbols": 1,
+    "error": "Q",
+    "module_mm": 0.35,
+    "margin_mm": 5,
+    "sides_mm": [
+      35.349999999999994
+    ],
+    "placement": null,
+    "annex": true,
+    "reason": "Configurazione interna impossibile con i vincoli scelti: QR collocati su allegato.",
+    "fields_only_in_transcript": [
+      "identificativoOperazione: supera le 18 caselle; valore integrale in allegato",
+      "coobbligato: riportato integralmente nelle pagine dati",
+      "codiceUfficio: riportato integralmente nelle pagine dati",
+      "codiceAtto: riportato integralmente nelle pagine dati",
+      "dataVersamento: riportato integralmente nelle pagine dati",
+      "contribuente.comuneNascita: riportato nelle pagine dati",
+      "contribuente.dataNascita: riportato nelle pagine dati",
+      "contribuente.denominazione: riportato nelle pagine dati",
+      "contribuente.provinciaNascita: riportato nelle pagine dati",
+      "contribuente.sesso: riportato nelle pagine dati"
+    ]
+  }
+]

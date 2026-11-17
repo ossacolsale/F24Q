@@ -1,0 +1,11 @@
+file,dpi,symbols,exact_data,second_copy_unchanged,printed_scalars_verified,pages
+01-single-qr.pdf,300,1,True,True,True,5
+01-single-qr.pdf,600,1,True,True,True,5
+02-double-qr.pdf,300,2,True,True,True,5
+02-double-qr.pdf,600,2,True,True,True,5
+03-compressed-qr.pdf,300,1,True,True,True,5
+03-compressed-qr.pdf,600,1,True,True,True,5
+04-extended-stress.pdf,300,1,True,True,True,5
+04-extended-stress.pdf,600,1,True,True,True,5
+05-comparison-sheet.pdf,300,9,True,n/a,n/a,1
+05-comparison-sheet.pdf,600,9,True,n/a,n/a,1
