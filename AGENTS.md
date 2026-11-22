@@ -5,7 +5,7 @@ Baseline adattata da [AgentForge](https://github.com/ossacolsale/AgentForge-Univ
 - Leggi `README.md` e i documenti pertinenti in `docs/`; controlla Git prima di modificare e conserva il lavoro esistente.
 - Implementa solo la fase autorizzata con modifiche locali, senza refactoring, dipendenze o astrazioni speculative. Nessun agente secondario per attività gestibili direttamente.
 - Java 17+ con Maven, sorgenti in `src/main/java/`. Mantieni riproducibili fixture, comandi e risultati.
-- F24Q è sperimentale e offline: nessun pagamento, trasmissione o API bancaria. XML F24Q non è un tracciato ufficiale; adapter AdE/CBI disabilitati finché fonti vigenti e validatori non sono verificati.
+- F24Q è sperimentale e offline: nessun pagamento, trasmissione o API bancaria. XML F24Q non è un tracciato ufficiale; profili AdE/CBI correnti disabilitati finché fonti vigenti e validatori non sono verificati; profili storici distinti utilizzabili per prove offline.
 - Mai perdere campi fiscali, troncare dati o includere IBAN nel QR. Importi esclusivamente in centesimi interi; identificatori testuali preservati. CRC e QR non provano autenticità.
 - Non inventare modulistica ufficiale. Allegato come scelta predefinita; overlay escluso senza verifica geometrica su entrambe le copie, quiet zone inclusa. Un'area bianca non autorizza a occupare un campo compilabile.
 - Usa solo dati sintetici nei test e report. Registra provenienza, hash e limiti delle fonti; distingui documenti correnti verificati, storici e indisponibili.

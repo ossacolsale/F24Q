@@ -1,2 +1,3 @@
 *.pdf binary
 src/test/resources/it/f24q/*.txt text eol=lf
+*.f24 binary

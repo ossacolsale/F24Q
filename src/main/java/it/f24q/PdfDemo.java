@@ -17,6 +17,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 final class PdfDemo {
@@ -25,6 +26,7 @@ final class PdfDemo {
     private static final String TEMPLATE = "/it/f24q/f24-demo-template.pdf";
     private static final String SUBJECT = "F24Q PDF DEMO v1";
     private static final Color WARNING = new Color(160, 25, 25);
+    private static final Set<String> METADATA = Set.of("contatti", "provenienza");
 
     static byte[] render(JsonNode data, String qrText) throws IOException {
         ByteMatrix matrix = Qr.matrix(qrText);
@@ -82,6 +84,74 @@ final class PdfDemo {
             }
             return Qr.readImage(new PDFRenderer(document).renderImageWithDPI(1, 220));
         }
+    }
+
+    static boolean recognizes(byte[] input) {
+        try (var document = Loader.loadPDF(input)) {
+            return SUBJECT.equals(document.getDocumentInformation().getSubject());
+        } catch (IOException error) {
+            return false;
+        }
+    }
+
+    static Conversion importDemo(byte[] input) throws IOException {
+        String text = readBack(input);
+        JsonNode data = Wire.decode(text);
+        var omissions = new LinkedHashSet<String>();
+        byte[] reference = render(data, text);
+        try (var actual = Loader.loadPDF(input); var expected = Loader.loadPDF(reference)) {
+            var page = actual.getPage(0);
+            if (page.getRotation() != 0 || !recognizesFront(page.getCropBox())) {
+                throw new ConversionError("PDF_FRONT_MISMATCH", "fronte",
+                        "Dimensioni o orientamento del fronte differenti dal modello demo");
+            }
+            var actualPixels = new PDFRenderer(actual).renderImageWithDPI(0, 120);
+            var expectedPixels = new PDFRenderer(expected).renderImageWithDPI(0, 120);
+            int width = expectedPixels.getWidth();
+            int height = expectedPixels.getHeight();
+            if (actualPixels.getWidth() != width || actualPixels.getHeight() != height
+                    || !java.util.Arrays.equals(actualPixels.getRGB(0, 0, width, height, null, 0, width),
+                    expectedPixels.getRGB(0, 0, width, height, null, 0, width))) {
+                throw new ConversionError("PDF_FRONT_MISMATCH", "fronte",
+                        "Il fronte visibile differisce dal fronte ricostruito dai dati del QR");
+            }
+            var reader = new org.apache.pdfbox.text.PDFTextStripper();
+            reader.setStartPage(2);
+            reader.setEndPage(2);
+            if (reader.getText(expected).contains("Fronte incompleto")) {
+                omissions.add("Sul fronte mancano campi fiscali presenti nel QR");
+            }
+        }
+        var recovered = new java.util.ArrayList<String>();
+        paths(data, "$", recovered);
+        var audit = Telematic.obj().put("origine", "QR e confronto raster del fronte")
+                .put("esito", "importato");
+        audit.set("recuperati", Payload.JSON.valueToTree(recovered));
+        audit.set("mancantiSulFronte", Payload.JSON.valueToTree(omissions));
+        audit.putArray("mancanti");
+        audit.putArray("ambigui");
+        audit.putArray("errori");
+        return new Conversion(List.of(data), Telematic.obj().set("reportImportazione", audit),
+                List.copyOf(omissions));
+    }
+
+    private static void paths(JsonNode node, String path, List<String> recovered) {
+        if (node.isObject() && !node.isEmpty()) {
+            for (var entry : node.properties()) {
+                paths(entry.getValue(), path + "." + entry.getKey(), recovered);
+            }
+        } else if (node.isArray() && !node.isEmpty()) {
+            for (int index = 0; index < node.size(); index++) {
+                paths(node.get(index), path + "[" + (index + 1) + "]", recovered);
+            }
+        } else {
+            recovered.add(path);
+        }
+    }
+
+    private static boolean recognizesFront(PDRectangle page) {
+        return page.getWidth() >= 590 && page.getWidth() <= 600
+                && page.getHeight() >= 838 && page.getHeight() <= 846;
     }
 
     private static void fill(JsonNode data, Fields form) throws IOException {
@@ -162,10 +232,22 @@ final class PdfDemo {
         stream.fill();
         if (!omitted.isEmpty()) {
             float y = top - side - 32;
-            drawText(stream, bold, 10, 56, y, "Campi riportati solo nel QR");
+            boolean missingFiscal = omitted.stream().anyMatch(key -> !METADATA.contains(key));
+            if (missingFiscal) {
+                stream.setNonStrokingColor(WARNING);
+                drawText(stream, bold, 10, 56, y, "Fronte incompleto - campi fiscali disponibili nel QR");
+                stream.setNonStrokingColor(Color.BLACK);
+            }
             for (String key : omitted) {
-                y -= 12;
-                drawText(stream, font, 9, 56, y, key);
+                if (!METADATA.contains(key)) {
+                    y -= 12;
+                    drawText(stream, font, 9, 56, y, key);
+                }
+            }
+            for (String key : List.of("contatti", "provenienza")) {
+                if (omitted.contains(key)) {
+                    drawText(stream, font, 9, 56, y -= 14, "Solo nel QR - " + key);
+                }
             }
         }
     }

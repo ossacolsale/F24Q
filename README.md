@@ -1,43 +1,34 @@
 # F24Q
 
-Protocollo sperimentale e CLI Java per codificare offline una delega F24
-semplificata in un solo QR. Questa versione candidata legge e scrive
-`F24Q1:`, PNG con QR e PDF dimostrativi. La conversione in formati di
-versamento è in attesa delle verifiche per ciascun tracciato ufficiale.
+CLI Java 17 offline per convertire le deleghe F24 semplificate tra QR, JSON
+e PDF dimostrativi. La versione `1.0.0-rc.2` aggiunge profili bidirezionali
+**storici e sperimentali** F24A0 2015 e CBI F4 6.15, e l'import di AcroForm
+con una mappa esplicita. Il protocollo QR F24Q v1 conserva i vettori esistenti.
+
+I profili telematici hanno test locali. La convalida con Desktop Telematico
+e con gli istituti resta aperta. F24Q lavora su file locali e il PDF demo
+riporta la dicitura di non pagabilità.
 
 ## Avvio
 
-Servono JDK 17 o successivo e Maven. Il primo build scarica le dipendenze.
+Servono Java 17 o successivo e Maven. Il primo build scarica le dipendenze.
 Il JAR risultante funziona offline.
 
 ```bash
 mvn package
-JAR=target/f24q-1.0.0-rc.1.jar
+JAR=target/f24q-1.0.0-rc.2.jar
 java -jar "$JAR" formats
-java -jar "$JAR" convert json examples/f24-semplificato.json qr-png f24.png
-java -jar "$JAR" convert qr-png f24.png pdf-demo f24-demo.pdf
-java -jar "$JAR" convert pdf-demo f24-demo.pdf qr-text acquisito.txt
-java -jar "$JAR" convert qr-text acquisito.txt json recuperato.json
+java -jar "$JAR" convert json examples/f24a0-contribuente.json qr-text prova-qr.txt
+java -jar "$JAR" convert qr-text prova-qr.txt f24a0-contribuente-2015 prova.f24
+java -jar "$JAR" convert f24a0-contribuente-2015 prova.f24 qr-png ritorno.png
 ```
 
-`json` contiene i dati del progetto. `pdf-demo` compila entrambe le copie
-dell'esemplare AdE e stampa il QR sul retro. In lettura recupera il QR del
-retro. Per una scansione telefonica, salva il testo esatto del QR in un file
-e usa `qr-text`, conservando eventuali spazi finali. La CLI rifiuta di
-sovrascrivere un file esistente.
+## Documentazione
 
-Per leggere una stringa storica del collaudo SX:
-
-```bash
-java -jar "$JAR" inspect-sx captured_duplex.txt collaudo-sx.json
-```
-
-## Specifica e stato
-
+- [Guida con esempi, forniture multiple e PDF](docs/user-guide.md)
 - [Specifica candidata F24Q v1](docs/protocol.md)
-- [Requisiti di interoperabilità](docs/decisions.md)
-- [Fonti e compatibilità](docs/sources.md)
+- [Matrice di interoperabilità](docs/interoperability-matrix.md)
+- [Registro delle specifiche](docs/format-specifications.md)
+- [Corrispondenza dei campi e limiti](docs/field-mapping.md)
+- [Procedura di convalida ufficiale](docs/official-validation.md)
 - [Verifiche e prove di stampa](docs/validation.md)
-
-Il progetto opera su file locali. L'output PDF è dimostrativo e identificato
-come non pagabile. Nessun comando esegue trasmissioni o versamenti.
