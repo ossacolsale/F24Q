@@ -28,7 +28,8 @@ singolo simbolo. Con correzione M entra in un QR versione 35, con moduli da
 0,50 mm e lato di 82,5 mm, quiet zone inclusa. Nel raster del PDF a 282, 300 e
 600 dpi, ZXing ha rilevato un solo QR sul retro e ha recuperato tutti i dati.
 Il raster a 282 dpi approssima il fattore di scala del 94% osservato nella
-stampa precedente. Resta da provare la leggibilità fisica del nuovo foglio.
+stampa precedente. La successiva prova su carta del QR da 82,5 mm ha restituito
+tutti i 2.577 caratteri, identici alla fixture.
 
 ```bash
 .venv/bin/python scripts/duplex_stress.py
@@ -42,3 +43,23 @@ Il fronte usa l'[esemplare locale con identificativo operazione](sources.md),
 SHA-256 `ff6548cec0dff819cd4b8c9dbf50eacf171d7f46b7243ae1c5bf1239f2506cb1`.
 SHA-256 del PDF di collaudo
 `2f8fc60db37aeca20164f32cc2fa6dbeccf8f8293090445dbea68214624a14f9`.
+
+## Prova di riduzione
+
+Il [foglio A4](../output/pdf/f24q-prova-riduzione.pdf) contiene quattro copie
+dello stesso QR 35-M, con lo stesso payload e quiet zone di quattro moduli.
+
+| Posizione | Modulo | Lato con quiet zone |
+|---|---:|---:|
+| In alto a sinistra | 0,45 mm | 74,25 mm |
+| In alto a destra | 0,40 mm | 66,00 mm |
+| In basso a sinistra | 0,35 mm | 57,75 mm |
+| In basso a destra | 0,30 mm | 49,50 mm |
+
+Tutte le copie risultano integre nei raster a 282, 300 e 600 dpi. Per il
+collaudo su carta, stampare al 100%, inquadrare un codice alla volta e annotare
+la posizione del più piccolo che il telefono riesce a leggere.
+
+```bash
+.venv/bin/python scripts/duplex_stress.py --reduction-sheet
+```

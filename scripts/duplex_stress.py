@@ -1,4 +1,4 @@
-"""Genera e verifica il PDF fronte-retro con il payload sintetico SX."""
+"""Genera i PDF di collaudo e verifica il payload sintetico SX."""
 
 import argparse
 import io
@@ -18,6 +18,7 @@ from f24q.trial_pdf import MM, PAGE, calibration, draw_qr, heading
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "fixtures/templates/f24-semplificato-identificativo-esemplare.pdf"
 OUTPUT = ROOT / "output/pdf/f24-semplificato-retro-stress.pdf"
+REDUCTION_OUTPUT = ROOT / "output/pdf/f24q-prova-riduzione.pdf"
 PREFIX = "F24QSX:"
 MODULE_MM = 0.50
 
@@ -142,10 +143,27 @@ def create_pdf(target, qr):
     writer.write(target)
 
 
+def create_reduction_sheet(target, qr):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    canvas = Canvas(str(target), pagesize=PAGE, invariant=1)
+    canvas.setTitle("F24Q - Prova di riduzione")
+    for x_center, y_center, module in (
+        (55, 78, 0.45),
+        (155, 78, 0.40),
+        (55, 215, 0.35),
+        (155, 215, 0.30),
+    ):
+        radius = (len(qr.matrix) + 8) * module / 2
+        draw_qr(canvas, qr, x_center - radius, y_center - radius, module)
+    canvas.save()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
-    parser.add_argument(
+    parser.add_argument("--output", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--reduction-sheet", action="store_true", help="Stampa solo quattro QR su A4")
+    mode.add_argument(
         "--verify", type=Path, help="File UTF-8 con il testo acquisito dal telefono"
     )
     args = parser.parse_args()
@@ -163,8 +181,13 @@ def main():
     if decode(text) != data:
         raise ValueError("Dati diversi dopo la ricodifica SX")
     qr = make_qr(text, "M")
-    create_pdf(args.output, qr)
-    print(f"{args.output} - QR {qr.designator}, {len(text)} caratteri")
+    if args.reduction_sheet:
+        target = args.output or REDUCTION_OUTPUT
+        create_reduction_sheet(target, qr)
+    else:
+        target = args.output or OUTPUT
+        create_pdf(target, qr)
+    print(f"{target} - QR {qr.designator}, {len(text)} caratteri")
 
 
 if __name__ == "__main__":
