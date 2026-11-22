@@ -1,4 +1,2 @@
 *.pdf binary
-*.png binary
-*.csv -text whitespace=cr-at-eol
-F24Q_piano_di_lavoro_Codex.md whitespace=-blank-at-eol
+src/test/resources/it/f24q/*.txt text eol=lf

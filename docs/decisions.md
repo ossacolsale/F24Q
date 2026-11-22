@@ -2,7 +2,10 @@
 
 ## D-002 — Conversione bidirezionale fra QR e formati ufficiali
 
-**Requisito approvato il 22 novembre 2026. Implementazione da pianificare.**
+**Requisito approvato il 22 novembre 2026.** La versione candidata
+implementa il protocollo QR e il PDF demo. Gli adapter verso i tracciati di
+versamento sono in attesa delle verifiche indicate nelle [fonti](sources.md).
+
 F24Q deve consentire di scegliere il formato ufficiale di destinazione quando
 si parte da un QR e di generare QR a partire da ciascun formato ufficiale
 supportato. Il catalogo deve indicare canale, variante, versione, direzioni

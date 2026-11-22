@@ -1,5 +1,0 @@
-error,version,module_mm,side_mm,raw_bytes_per_qr,fragment_overhead_bytes,document_bytes_in_three_qr
-L,4,0.3,12.3,71,18,159
-M,4,0.3,12.3,55,18,111
-Q,4,0.3,12.3,40,18,66
-H,4,0.3,12.3,28,18,30

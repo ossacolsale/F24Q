@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "contribuente": {
+    "codiceFiscale": "AAAAAA00A00A000A",
+    "cognome": "DELLA QUERCIA VENTURI BIANCHETTI ZANARDELLI D'AMBRÒSI",
+    "nome": "GIANDOMENICO BARTOLOMEO GIANFRANCESCO SALVATORE MASSIMILIANO",
+    "denominazione": "CONSORZIO SPERIMENTALE OFFICINE DELLE DOLOMITI, CARTOGRAFIA AERONAUTICA, RETI IDRICHE E RECUPERO DEL PATRIMONIO INDUSTRIALE COOPERATIVA PER AZIONI",
+    "comuneNascita": "BORGO DELLE SORGENTI DELL'ALTOPIANO DI SANT'ELIA",
+    "provinciaNascita": "XX",
+    "dataNascita": "1980-01-01",
+    "sesso": "M",
+    "partitaIva": "00000000000"
+  },
+  "identificativoOperazione": "00001234567890123456",
+  "righe": [
+    {
+      "sezione": "EL",
+      "codiceTributo": "1362",
+      "codiceEnte": "R508",
+      "annoRiferimento": "2003",
+      "rateazioneMeseRif": "2393",
+      "ravv": true,
+      "immobVariati": true,
+      "acconto": true,
+      "saldo": true,
+      "numeroImmobili": 207,
+      "detrazioneCentesimi": 698512034768295,
+      "debitoCentesimi": 999999999999999
+    },
+    {
+      "sezione": "EL",
+      "codiceTributo": "3588",
+      "codiceEnte": "C095",
+      "annoRiferimento": "2008",
+      "rateazioneMeseRif": "3103",
+      "ravv": true,
+      "immobVariati": true,
+      "acconto": true,
+      "saldo": true,
+      "numeroImmobili": 592,
+      "detrazioneCentesimi": 698477269639394,
+      "debitoCentesimi": 999987691253468
+    },
+    {
+      "sezione": "EL",
+      "codiceTributo": "6667",
+      "codiceEnte": "H636",
+      "annoRiferimento": "2023",
+      "rateazioneMeseRif": "1262",
+      "ravv": true,
+      "immobVariati": true,
+      "acconto": true,
+      "saldo": true,
+      "numeroImmobili": 240,
+      "detrazioneCentesimi": 698442504510493,
+      "debitoCentesimi": 999975382506937
+    },
+    {
+      "sezione": "EL",
+      "codiceTributo": "2044",
+      "codiceEnte": "L172",
+      "annoRiferimento": "2022",
+      "rateazioneMeseRif": "6664",
+      "ravv": true,
+      "immobVariati": true,
+      "acconto": true,
+      "saldo": true,
+      "numeroImmobili": 318,
+      "detrazioneCentesimi": 698407739381592,
+      "debitoCentesimi": 999963073760406
+    },
+    {
+      "sezione": "EL",
+      "codiceTributo": "1908",
+      "codiceEnte": "M864",
+      "annoRiferimento": "2025",
+      "rateazioneMeseRif": "9713",
+      "ravv": true,
+      "immobVariati": true,
+      "acconto": true,
+      "saldo": true,
+      "numeroImmobili": 604,
+      "detrazioneCentesimi": 698372974252691,
+      "debitoCentesimi": 999950765013875
+    },
+    {
+      "sezione": "EL",
+      "codiceTributo": "6689",
+      "codiceEnte": "D878",
+      "annoRiferimento": "2021",
+      "rateazioneMeseRif": "9299",
+      "ravv": true,
+      "immobVariati": true,
+      "acconto": true,
+      "saldo": true,
+      "numeroImmobili": 524,
+      "detrazioneCentesimi": 698338209123790,
+      "debitoCentesimi": 999938456267344
+    },
+    {
+      "sezione": "EL",
+      "codiceTributo": "6571",
+      "codiceEnte": "M692",
+      "annoRiferimento": "2025",
+      "rateazioneMeseRif": "7422",
+      "ravv": true,
+      "immobVariati": true,
+      "acconto": true,
+      "saldo": true,
+      "numeroImmobili": 920,
+      "detrazioneCentesimi": 698303443994889,
+      "debitoCentesimi": 999926147520813
+    },
+    {
+      "sezione": "EL",
+      "codiceTributo": "0863",
+      "codiceEnte": "G042",
+      "annoRiferimento": "2002",
+      "rateazioneMeseRif": "4631",
+      "ravv": true,
+      "immobVariati": true,
+      "acconto": true,
+      "saldo": true,
+      "numeroImmobili": 482,
+      "detrazioneCentesimi": 698268678865988,
+      "debitoCentesimi": 999913838774282
+    },
+    {
+      "sezione": "EL",
+      "codiceTributo": "3246",
+      "codiceEnte": "H893",
+      "annoRiferimento": "2019",
+      "rateazioneMeseRif": "8822",
+      "ravv": true,
+      "immobVariati": true,
+      "acconto": true,
+      "saldo": true,
+      "numeroImmobili": 706,
+      "detrazioneCentesimi": 698233913737087,
+      "creditoCentesimi": 978158005544659
+    },
+    {
+      "sezione": "EL",
+      "codiceTributo": "0941",
+      "codiceEnte": "S584",
+      "annoRiferimento": "2012",
+      "rateazioneMeseRif": "2487",
+      "ravv": true,
+      "immobVariati": true,
+      "acconto": true,
+      "saldo": true,
+      "numeroImmobili": 329,
+      "detrazioneCentesimi": 698199148608186,
+      "creditoCentesimi": 978134554725396
+    }
+  ],
+  "saldoFinaleCentesimi": 6043362794827069,
+  "provenienza": {
+    "tipo": "sintetica",
+    "attendibilita": "nessuna"
+  },
+  "codiceUfficio": "001",
+  "codiceAtto": "00000000001",
+  "dataVersamento": "2026-12-16",
+  "coobbligato": {
+    "codiceFiscale": "BBBBBB00B00B000B",
+    "codiceIdentificativo": "07"
+  },
+  "indirizzi": {
+    "sedeLegale": {
+      "via": "VIALE INTERCOMUNALE DELLE OFFICINE MECCANICHE E DEI MAGAZZINI DELLA VECCHIA FERROVIA DEL GRAN SAN BERNARDO",
+      "civico": "9876/BIS",
+      "dettaglio": "CORPO OVEST, PALAZZINA RAME, SCALA D, INTERNO 217, PIANO UNDICESIMO",
+      "frazione": "PIAN DELLE BETULLE E DELLE CASCINE DEL MULINO",
+      "comune": "CASTELNUOVO DELLE ROCCHE E DELLA VALLE CENTRALE",
+      "provincia": "XX",
+      "cap": "00000",
+      "paese": "IT"
+    },
+    "domicilioFiscale": {
+      "via": "STRADA PROVINCIALE DELLE ANTICHE SALINE, DELLA DARSENA COMMERCIALE E DEL PARCO COSTIERO DELLE GINESTRE",
+      "civico": "1234/TER",
+      "dettaglio": "EDIFICIO TORRE DEL FARO, SCALA H, INTERNO 349, PIANO DICIASSETTESIMO",
+      "frazione": "PORTO VECCHIO DI SANTA MARIA DELLE VELE",
+      "comune": "SAN VITALE DELLE LAGUNE E DEGLI ARGANI",
+      "provincia": "YY",
+      "cap": "00001",
+      "paese": "IT"
+    }
+  },
+  "contatti": {
+    "email": "amministrazione.contabilita.archivio.versamenti@officine-demo.example",
+    "pec": "ufficio.protocollo.adempimenti.direzione@consorzio-sintetico.example",
+    "telefono": "+390000000000"
+  }
+}

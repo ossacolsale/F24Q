@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "contribuente": {
+    "codiceFiscale": "AAAAAA00A00A000A",
+    "cognome": "SINTETICO",
+    "nome": "ESEMPIO",
+    "dataNascita": "1980-01-02",
+    "sesso": "F",
+    "comuneNascita": "LOCALITÀ DI PROVA",
+    "provinciaNascita": "XX"
+  },
+  "coobbligato": {
+    "codiceFiscale": "BBBBBB00B00B000B",
+    "codiceIdentificativo": "07"
+  },
+  "codiceAtto": "00000000001",
+  "codiceUfficio": "001",
+  "identificativoOperazione": "001234567890123456",
+  "righe": [
+    {
+      "sezione": "EL",
+      "codiceTributo": "3918",
+      "codiceEnte": "H501",
+      "annoRiferimento": "2026",
+      "rateazioneMeseRif": "0000",
+      "numeroImmobili": 1,
+      "acconto": false,
+      "saldo": true,
+      "detrazioneCentesimi": 0,
+      "debitoCentesimi": 12345
+    }
+  ],
+  "saldoFinaleCentesimi": 12345,
+  "provenienza": {
+    "tipo": "sintetica"
+  }
+}
