@@ -1,12 +1,15 @@
 # Lacune, versioni e gate
 
+Il requisito aggiornato per l'interscambio esterno è la
+[conversione bidirezionale con i formati ufficiali](decisions.md#d-002--conversione-bidirezionale-fra-qr-e-formati-ufficiali).
+
 ## Confronto dei canali
 
 | Canale | Evidenza disponibile | Cosa manca | Stato export |
 |---|---|---|---|
 | Agenzia F24A0 | Avviso ufficiale 7.4.0 del 23/09/2026; riferimento storico 2015 nel piano | Specifiche vigenti complete, regole aggiornate, installazione del validatore e golden file | Non implementato, nessun comando di export |
 | CBI F24 | Servizio individuato; riferimento storico 6.15 nel piano | Versione corrente autorizzata, specifica dell'istituto, validatore e casi accettati | Non implementato, nessun comando di export |
-| XML F24Q | Proposta progettuale | Modello tipizzato, XSD, contratto stabile e prove senza perdita (fase 2) | Non implementato; non formato ufficiale |
+| XML di progetto | Proposta storica del piano | L'interscambio richiesto usa i formati ufficiali indicati nella decisione D-002 | Proposta superata per l'interscambio esterno |
 
 F24A0 e CBI richiedono adapter distinti. Il piano descrive record posizionali AdE
 A/M/V/Z da 1900 caratteri, fornitura F24A0, e record bancari F4/A4/R4/Q4: sono
@@ -41,7 +44,7 @@ La compensazione può cambiare il canale ammesso: acquisire la normativa vigente
 e le eccezioni prima di codificare regole di instradamento. La circolare citata nel
 piano non è stata acquisita e questa versione non dà indicazioni sul canale legale.
 
-Le fasi 2–3 richiedono un nuovo contratto binario, RFC e test vector, JSON Schema,
-XSD con parser XML sicuro, encoder/decoder applicativo, compilazione del PDF e
-allegato. Le fasi 4–5 richiedono fonti/validatori ufficiali e sperimentazione fisica
-e istituzionale. Nessuna di queste attività è dichiarata completata.
+Le fasi 2–3 richiedono un contratto QR versionato, specifica e test vector,
+encoder/decoder applicativo e compilazione del PDF. Le fasi 4–5 richiedono
+specifiche e validatori ufficiali per gli adapter, oltre a sperimentazione
+fisica e istituzionale. Nessuna di queste attività è dichiarata completata.

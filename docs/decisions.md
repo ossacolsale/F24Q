@@ -1,5 +1,48 @@
 # Decisioni e opzioni di riserva
 
+## D-002 — Conversione bidirezionale fra QR e formati ufficiali
+
+**Requisito approvato il 22 novembre 2026. Implementazione da pianificare.**
+F24Q deve consentire di scegliere il formato ufficiale di destinazione quando
+si parte da un QR e di generare QR a partire da ciascun formato ufficiale
+supportato. Il catalogo deve indicare canale, variante, versione, direzioni
+disponibili e stato di convalida. Ogni nuova specifica ufficiale verificata può
+entrare nel catalogo tramite un adapter dedicato. L'interscambio esterno si
+basa sui formati pubblicati dai rispettivi titolari.
+
+| Formato o canale | Appunto per l'implementazione |
+|---|---|
+| F24A0 AdE | Supportare i tracciati posizionali per invio in proprio e per intermediari (Entratel, comprese le forniture cumulative). Verificare specifiche applicabili e controllo Desktop Telematico. |
+| Varianti F24 AdE | Censire F24 Accise, F24 Elementi Identificativi (ELIDE) e F24 Enti Pubblici (F24EP). Verificare per ciascuna il tracciato applicabile e i campi da aggiungere al modello dati del QR. |
+| F24 CBI | Supportare il tracciato bancario dopo acquisizione delle specifiche applicabili, tenendo conto delle eventuali varianti di istituto. |
+| XML F24 SISTER | Trattare l'XML come formato del servizio SISTER per lo specifico flusso documentato. Verificare specifica, esempi e compatibilità dei dati prima di abilitarlo. |
+| PDF F24 semplificato | Prevedere la conversione in entrambe le direzioni per modelli e revisioni verificati. In importazione, segnalare campi illeggibili o ambigui. La stampa dimostrativa è una modalità esplicita. |
+| F24 Web e servizi online | Censire eventuali file ufficiali importabili o esportabili dal servizio. Creare un adapter solo in presenza di un formato di scambio documentato. |
+
+### Criteri di accettazione
+
+- Importare ed esportare offline, con scelta del formato e della variante.
+  Se una fornitura contiene più deleghe, consentire di scegliere una delega
+  oppure produrre un QR per ciascuna delega rappresentabile.
+- Verificare in entrambe le direzioni che ogni dato rappresentabile rimanga
+  identico, inclusi importi in centesimi e identificativi con zeri iniziali.
+- Prima di completare la conversione, indicare i campi obbligatori mancanti,
+  quelli privi di corrispondenza e quelli oltre i limiti del formato scelto.
+  Bloccare le conversioni che perderebbero campi fiscali e rifiutare i payload
+  oltre capienza. Per eventuali coordinate di addebito richieste dal tracciato,
+  acquisire il valore localmente ed esplicitamente in fase di export. L'IBAN
+  resta escluso dal QR operativo secondo la regola del progetto.
+- Per ogni adapter documentare fonte, versione e limiti, confrontare esempi
+  sintetici nelle due direzioni e verificare l'output con il validatore
+  ufficiale applicabile prima di dichiarare la compatibilità. Nessuna
+  conversione avvia una trasmissione o un versamento.
+
+Fonti di partenza: [specifiche F24A0 del 2015](https://www.cgiamestre.com/wp-content/uploads/2015/03/Agenzia-delle-Entrate-Provvedimento-9-marzo-2015-n.-33665.pdf),
+[avviso AdE sul controllo F24A0 del 12 novembre 2026](https://telematici.agenziaentrate.gov.it/Main/Avviso?id=20261112135937),
+[guida di un gestionale con export Entratel e CBI](https://help.zucchetti.it/cms/kb/soluzioni/software-gestionali/tieni-il-conto-pro/supporto-e-risorse/aree-applicative/adempimenti-fiscali/modello-f24.html),
+[istruzioni XML SISTER](https://assistenzaipocat.agenziaentrate.gov.it/Knowledgebases/new_Sister_TP/attach/SISTER_Istruzioni%20Compilazione%20Modello%20F24.pdf)
+e [F24 Web](https://telematici.agenziaentrate.gov.it/Main/F24web.jsp).
+
 ## D-001 — F24 ultrasemplificato (proposta non implementata)
 
 Se il layout tradizionale non offre spazio per QR leggibili con dati completi,
