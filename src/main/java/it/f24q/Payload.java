@@ -158,7 +158,7 @@ final class Payload {
         Set<String> allowed = Set.of(keys);
         object.properties().iterator().forEachRemaining(entry -> {
             if (!allowed.contains(entry.getKey())) {
-                throw invalid(path + "." + entry.getKey(), "campo sconosciuto");
+                throw invalid(path, "campo sconosciuto");
             }
             if (entry.getValue().isNull()) {
                 throw invalid(path + "." + entry.getKey(), "omettere il campo se assente");

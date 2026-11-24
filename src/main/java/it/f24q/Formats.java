@@ -28,6 +28,7 @@ final class Formats {
                     bytes -> has(PDF).test(bytes) && PdfDemo.recognizes(bytes), PdfDemo::importDemo,
                     input -> PdfDemo.render(input.single(), Wire.encode(input.single()))),
             new PdfAcroForm(),
+            new PdfSemplificatoPiatto(),
             new PdfFlat(),
             new F24Xml(),
             simple("json", "F24Q v1", Payload.MAX_JSON, bytes -> initial(bytes) == '{',

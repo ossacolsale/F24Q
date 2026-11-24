@@ -4,7 +4,7 @@ Da una copia del repository con Java 17 e Maven:
 
 ```bash
 mvn package
-JAR=target/f24q-1.0.0-rc.3.jar
+JAR=target/f24q-1.0.0-rc.4.jar
 java -jar "$JAR" formats
 java -jar "$JAR" convert --help
 ```
@@ -165,3 +165,7 @@ conversioni riescono. Con `--partial` il manifest riporta gli indici
 riusciti e quelli falliti. Un tracciato sorgente strutturalmente
 invalido va risolto prima dell'estrazione. Per i formati telematici
 `context` conserva separatamente il contesto. [Schemi e API](rc3.md#xml-e-api)
+
+Il [profilo statico pdf-semplificato](rc4.md#semplificato-statico) legge
+le due copie del fondo AdE verificato anche senza QR. Il
+[lettore web/mobile](rc4.md#dimostratore-sul-dispositivo) scambia QR, JSON e XML v1.

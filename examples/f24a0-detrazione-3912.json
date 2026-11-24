@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "contribuente": {
+    "codiceFiscale": "SNTSMP80A42H501J",
+    "cognome": "SINTETICO",
+    "nome": "ESEMPIO",
+    "sesso": "F",
+    "dataNascita": "1980-01-02",
+    "comuneNascita": "ROMA",
+    "provinciaNascita": "RM"
+  },
+  "dataVersamento": "2026-12-16",
+  "righe": [
+    {
+      "sezione": "EL",
+      "codiceTributo": "3912",
+      "codiceEnte": "H501",
+      "annoRiferimento": "2025",
+      "rateazioneMeseRif": "0102",
+      "saldo": true,
+      "numeroImmobili": 1,
+      "detrazioneCentesimi": 7500,
+      "debitoCentesimi": 50000
+    }
+  ],
+  "saldoFinaleCentesimi": 50000
+}

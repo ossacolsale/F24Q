@@ -1,0 +1,6 @@
+{
+  "name": "f24q-web",
+  "private": true,
+  "scripts": {"test": "node --test test/*.test.mjs"},
+  "devDependencies": {"playwright": "1.58.2"}
+}

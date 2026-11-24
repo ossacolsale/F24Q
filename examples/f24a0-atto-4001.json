@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "contribuente": {
+    "codiceFiscale": "SNTSMP80A42H501J",
+    "cognome": "SINTETICO",
+    "nome": "ESEMPIO",
+    "sesso": "F",
+    "dataNascita": "1980-01-02",
+    "comuneNascita": "ROMA",
+    "provinciaNascita": "RM"
+  },
+  "dataVersamento": "2026-12-16",
+  "righe": [
+    {
+      "sezione": "ER",
+      "codiceTributo": "4001",
+      "rateazioneMeseRif": "0107",
+      "annoRiferimento": "2025",
+      "debitoCentesimi": 85714
+    }
+  ],
+  "saldoFinaleCentesimi": 85714,
+  "codiceAtto": "01068360021"
+}

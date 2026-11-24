@@ -69,3 +69,12 @@ Il [collaudo rc.3](rc3.md) aggiunge la batteria AdE deterministica,
 lo scambio XML/JSON/QR, il batch e la verifica delle copie Genzano.
 Il 24 novembre 2026 la build Maven con corpus e PDF sintetico Genzano
 ha eseguito 32 test, tutti superati.
+
+## Versione candidata 1.0.0-rc.4
+
+Il 24 novembre 2026 Maven ha superato 35 test con corpus e fixture
+Genzano, la suite Python ha superato 3 test e la suite web 2.
+La suite browser ha letto un PNG prodotto da Java e Java ha riletto
+PNG, testo, XML e JSON prodotti dal browser. Tre nuovi campioni
+sono risultati positivi nel modulo AdE 7.4.6 e i 14 diagnostici
+precedenti sono stati verificati in cache. [Dettagli e riproduzione](rc4.md)

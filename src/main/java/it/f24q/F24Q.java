@@ -18,6 +18,18 @@ public final class F24Q {
             avvisi = List.copyOf(avvisi);
         }
 
+        @Override public List<JsonNode> deleghe() {
+            return deleghe.stream().map(node -> (JsonNode) node.deepCopy()).toList();
+        }
+
+        @Override public ObjectNode contesto() {
+            return contesto.deepCopy();
+        }
+
+        @Override public String toString() {
+            return "Documenti[deleghe=" + deleghe.size() + ", avvisi=" + avvisi.size() + "]";
+        }
+
         private Conversion conversion() {
             return new Conversion(deleghe, contesto, avvisi);
         }
@@ -71,13 +83,13 @@ public final class F24Q {
                     entry.put("errore", message);
                     continue;
                 }
-                Files.write(staging.resolve(name + ".png"), png);
-                Files.write(staging.resolve(name + ".pdf"), pdf);
+                writePrivate(staging.resolve(name + ".png"), png);
+                writePrivate(staging.resolve(name + ".pdf"), pdf);
                 entry.put("qr", name + ".png").put("pdf", name + ".pdf");
                 successes++;
             }
             report.put("riuscite", successes).put("fallite", entries.size() - successes);
-            Files.write(staging.resolve("manifest.json"), Formats.json(report));
+            writePrivate(staging.resolve("manifest.json"), Formats.json(report));
             Files.move(staging, output);
             return report;
         } finally {
@@ -88,6 +100,16 @@ public final class F24Q {
                 Files.deleteIfExists(staging);
             }
         }
+    }
+
+    private static void writePrivate(Path path, byte[] bytes) throws IOException {
+        if (Files.getFileStore(path.getParent()).supportsFileAttributeView("posix")) {
+            var mode = java.nio.file.attribute.PosixFilePermissions.fromString("rw-------");
+            Files.createFile(path, java.nio.file.attribute.PosixFilePermissions.asFileAttribute(mode));
+        } else {
+            Files.createFile(path);
+        }
+        Files.write(path, bytes);
     }
 
     private F24Q() {}

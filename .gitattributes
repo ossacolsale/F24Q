@@ -1,3 +1,5 @@
 *.pdf binary
 src/test/resources/it/f24q/*.txt text eol=lf
 *.f24 binary
+web/vendor/* -text
+web/vendor/jsqr.LICENSE.txt whitespace=-blank-at-eof

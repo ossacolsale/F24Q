@@ -38,8 +38,10 @@ def limits():
 
 def parse_diagnostic(text, raw):
     version = re.search(r'Pagamenti con Modello F24\s+(\d+\.\d+\.\d+)', text)
+    raw_version = re.match(r"\s*F24A0 v\.(\d+\.\d+\.\d+) del ", raw)
+    consistent = raw_version is not None and (version is None or version[1] == raw_version[1])
     if version is None:
-        version = re.match(r"\s*F24A0 v\.(\d+\.\d+\.\d+) del ", raw)
+        version = raw_version
     outcomes = re.findall(r'ESITO DEI CONTROLLI\s*:\s*([^!<\r\n]+)', text)
     warnings = re.findall(r'^.*(?:ATTENZIONE!|AVVERTIMENTO!|ANOMALIA!).*$', text, re.M)
     errors = re.findall(r'^.*ERRORE!.*$', text, re.M)
@@ -53,18 +55,57 @@ def parse_diagnostic(text, raw):
             r"pagamento(?: con 'F24 Telematico')? del (\d\d-\d\d-\d{4}) di EURO ([\d.]+),(\d\d)", text, re.I), 1)
     ]
     outcome = 'indeterminato'
-    if len(outcomes) == 1 and version and version[1] == VERSION:
+    if len(outcomes) == 1 and consistent and version[1] == VERSION:
         if outcomes[0].strip() == 'VALIDAZIONE OK' and not errors and 'ERRORE BLOCCANTE' not in text.upper():
             outcome = 'avvertimenti' if warnings else 'positivo'
         elif 'ERRORI BLOCCANTI' in outcomes[0]:
             outcome = 'negativo'
-    if not outcomes and version and version[1] == VERSION and re.match(
+    if not outcomes and consistent and version[1] == VERSION and re.match(
             r"^\+>\*\*\* Controllo F24 Telematici \*\*\*(File non completo, mancano i dati di riepilo"
             r"|Dati anagrafici del fornitore mancanti\.)", text):
         outcome = 'negativo'
         errors.append(text.splitlines()[0].strip())
     return dict(esito=outcome, versione=version[1] if version else None, avvertimenti=warnings,
                 errori=errors, posizioni=positions, pagamentiElencati=payments)
+
+
+EVIDENCE = {'output.dgn', 'output.wri'}
+
+
+def verified_cache(path, work, key):
+    """Controlla sia il contenuto dei due file sia l'esito derivato dai loro byte."""
+    try:
+        if path.is_symlink():
+            return None
+        result = json.loads(read(path))
+        name = result['directory']
+        if (result['chiave'] != key or not re.fullmatch(r'controllo-[a-z0-9_]+', name)
+                or set(result['evidenze']) != EVIDENCE):
+            return None
+        directory = work / name
+        if directory.is_symlink():
+            return None
+        files = {name: directory / name for name in EVIDENCE | {'input.txt'}}
+        if any(item.is_symlink() or not item.is_file() for item in files.values()):
+            return None
+        if digest(read(files['input.txt'])) != key['sha256Input']:
+            return None
+        evidence = {name: read(files[name]) for name in EVIDENCE}
+        if any(digest(data) != result['evidenze'][name] for name, data in evidence.items()):
+            return None
+        replay = parse_diagnostic(evidence['output.wri'].decode('iso-8859-1'),
+                                  evidence['output.dgn'].decode('iso-8859-1'))
+        if replay['esito'] == 'indeterminato' or any(result.get(k) != v for k, v in replay.items()):
+            return None
+        return dict(replay, chiave=key, directory=name, evidenze=result['evidenze'], cache=True)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
+def public_result(result):
+    """Il report strutturato espone contatori e posizioni. Le prove grezze rimangono locali."""
+    return dict({k: v for k, v in result.items() if k not in ('errori', 'avvertimenti')},
+                numeroErrori=len(result.get('errori', [])), numeroAvvertimenti=len(result.get('avvertimenti', [])))
 
 
 class Oracle:
@@ -110,17 +151,9 @@ class Oracle:
         key = dict(self.identity, sha256Input=digest(source))
         cache_id = digest(json.dumps(key, sort_keys=True).encode())
         cached = self.work / (cache_id + '.json')
-        if cached.exists():
-            try:
-                result = json.loads(read(cached))
-                if (result['chiave'] == key and result['versione'] == VERSION
-                        and result['esito'] in {'positivo', 'negativo', 'avvertimenti'}
-                        and result['evidenze'] and all(
-                            digest(read(self.work / result['directory'] / name)) == sha
-                            for name, sha in result['evidenze'].items())):
-                    return dict(result, cache=True)
-            except (OSError, ValueError, KeyError, TypeError):
-                pass
+        verified = verified_cache(cached, self.work, key)
+        if verified is not None:
+            return verified
         directory = Path(tempfile.mkdtemp(prefix='controllo-', dir=self.work))
         (directory / 'input.txt').write_bytes(source)
         java = ['-Xmx256m', '-Djava.awt.headless=true', '-Duser.language=it', '-Duser.country=IT',
@@ -147,6 +180,7 @@ class Oracle:
 
 
 def main():
+    os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jar-dir', required=True, type=Path)
     parser.add_argument('--work', required=True, type=Path)
@@ -160,13 +194,13 @@ def main():
         results = []
         for item in args.inputs:
             result = oracle.check(read(item))
-            results.append(dict(file=item.name, **result))
+            results.append(dict(file=item.name, **public_result(result)))
             print(f"{item.name}: {result['esito']} ({result['versione'] or 'versione ignota'})")
         report = oracle.work / 'report.json'
         report.write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         print(report)
-        return 2 if any(r['esito'] == 'indeterminato' for r in results) else int(
-            any(r['esito'] == 'negativo' for r in results))
+        outcomes = {r['esito'] for r in results}
+        return 2 if 'indeterminato' in outcomes else 1 if 'negativo' in outcomes else 3 if 'avvertimenti' in outcomes else 0
     except (OSError, ValueError, TypeError, subprocess.TimeoutExpired) as failure:
         parser.exit(2, str(failure) + '\n')
 

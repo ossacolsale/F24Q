@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>F24Q · Lettore e compilatore</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./vendor/jsQR.js" defer></script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">Q</span><strong>F24Q</strong></div>
+    <span class="local"><span aria-hidden="true"></span> Elaborazione locale</span>
+  </header>
+  <main>
+    <h1>Leggi o compila un F24</h1>
+    <p class="intro">Apri una delega F24Q dal QR o dai suoi dati, oppure compilane una nuova.</p>
+    <nav aria-label="Attività">
+      <button type="button" data-tab="acquisizione" aria-current="true">Acquisisci</button>
+      <button type="button" data-tab="compilazione">Compila</button>
+      <button type="button" data-tab="documento" disabled>Documento</button>
+    </nav>
+    <p id="status" role="status" aria-live="polite" hidden></p>
+    <section class="panel" id="acquisizione" aria-labelledby="acquisizione-titolo">
+      <h2 id="acquisizione-titolo">Acquisisci una delega</h2>
+      <div class="choices">
+        <div>
+          <h3>Fotocamera</h3>
+          <p>Inquadra un singolo QR. Serve HTTPS o un’origine sicura.</p>
+          <button type="button" id="camera" class="primary">Attiva fotocamera</button>
+        </div>
+        <div>
+          <h3>Da immagine</h3>
+          <p>Scegli una foto o un’immagine QR in JPEG o PNG.</p>
+          <label class="button" for="photo">Scegli immagine</label>
+          <input class="visually-hidden" type="file" id="photo" accept="image/png,image/jpeg">
+        </div>
+      </div>
+      <video id="video" playsinline muted hidden></video>
+      <form id="paste">
+        <label for="qr-text">Testo QR</label>
+        <textarea id="qr-text" rows="3" maxlength="3393" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="F24Q1:…"></textarea>
+        <button type="submit">Decodifica testo</button>
+      </form>
+      <div class="file-row">
+        <label class="button" for="data-file">Importa JSON o XML</label>
+        <input class="visually-hidden" type="file" id="data-file" accept=".json,.xml,application/json,application/xml,text/xml">
+      </div>
+    </section>
+    <section class="panel" id="compilazione" aria-labelledby="compilazione-titolo" hidden>
+      <h2 id="compilazione-titolo">Compila il semplificato</h2>
+      <p>Inserisci gli importi in centesimi interi. Il saldo si calcola dai debiti e dai crediti.</p>
+      <form id="editor" autocomplete="off">
+        <div id="identity"></div>
+        <div id="rows"></div>
+        <div class="actions">
+          <button type="button" id="add">Aggiungi riga</button>
+          <button type="submit" class="primary">Rivedi documento</button>
+        </div>
+      </form>
+    </section>
+    <section class="panel" id="documento" aria-labelledby="documento-titolo" hidden>
+      <h2 id="documento-titolo">Verifica il documento</h2>
+      <p id="checks" class="checks"></p>
+      <p>Il CRC e il QR controllano l’integrità. L’origine del documento richiede una verifica separata.</p>
+      <div id="summary"></div>
+      <div class="review">
+        <label><input type="checkbox" id="reviewed"> Ho verificato i dati della delega prima di esportarli.</label>
+        <div class="actions">
+          <button type="button" id="make-qr" class="primary" data-export disabled>Genera QR</button>
+          <button type="button" id="save-json" data-export disabled>Scarica JSON</button>
+          <button type="button" id="save-xml" data-export disabled>Scarica XML</button>
+          <button type="button" id="edit">Modifica dati</button>
+        </div>
+      </div>
+      <div id="qr-result" hidden>
+        <canvas id="qr-image" aria-label="QR della delega" role="img"></canvas>
+        <div class="actions">
+          <button type="button" id="save-qr" data-export disabled>Scarica PNG</button>
+          <button type="button" id="save-text" data-export disabled>Scarica testo QR</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

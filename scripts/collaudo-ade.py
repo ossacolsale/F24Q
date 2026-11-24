@@ -3,6 +3,7 @@ import argparse
 import importlib.util
 import itertools
 import json
+import os
 from collections import Counter, defaultdict
 from pathlib import Path
 import random
@@ -104,6 +105,24 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
+def riscontro(groups, payments):
+    def date(document):
+        year, month, day = document['dataVersamento'].split('-')
+        return '-'.join((day, month, year))
+
+    def totals(subgroups):
+        return [(date(items[0]['documento']), sum(item['documento']['saldoFinaleCentesimi'] for item in items))
+                for items in subgroups]
+
+    received = [(payment['data'], payment['saldoCentesimi']) for payment in payments]
+    individual = [[item] for members in groups for item in members]
+    if received == totals(individual):
+        return 'delega', {items[0]['id'] for items in individual}
+    if received == totals(groups):
+        return 'gruppo-M', {members[0]['id'] for members in groups if len(members) == 1}
+    return 'non-riscontrato', set()
+
+
 class Suite:
     def __init__(self, oracle, jar):
         self.oracle = oracle
@@ -120,7 +139,8 @@ class Suite:
     def run_batch(self, cases, mode):
         groups = []
         for case in cases:
-            key = case['documento']['contribuente']['codiceFiscale'], case.get('versante', {}).get('codiceFiscale')
+            key = (case['documento']['contribuente']['codiceFiscale'], case['documento']['dataVersamento'],
+                   case.get('versante', {}).get('codiceFiscale'))
             if not groups or groups[-1][0] != key:
                 groups.append((key, []))
             groups[-1][1].append(case)
@@ -144,27 +164,26 @@ class Suite:
             prefix.with_suffix('.log').write_text(process.stdout)
             if len(cases) == 1:
                 self.results.append(dict(id=cases[0]['id'], confronto='indeterminato', locale='rifiutato',
-                                         motivo='Conversione locale', fornitura=wire.name))
+                                         motivo='Conversione locale', fornitura=wire.name, attesoAdE='positivo', conforme=False))
                 return
             return self.split(cases, mode)
         result = self.oracle.check(ade.read(wire))
-        self.runs.append(dict(fornitura=wire.name, casi=[c['id'] for c in cases], **result))
-        self.result(cases, mode, wire, result)
-
-    def result(self, cases, mode, wire, result):
+        self.runs.append(dict(fornitura=wire.name, casi=[c['id'] for c in cases], **ade.public_result(result)))
         outcome = result['esito']
-        payments = result.get('pagamentiElencati', [])
-        positive = outcome in ('positivo', 'avvertimenti')
-        amounts = [c['documento']['saldoFinaleCentesimi'] for c in cases]
+        matching = riscontro([members for _, members in groups], result.get('pagamentiElencati', []))
+        granularity, confirmed = matching if outcome == 'positivo' else ('non-riscontrato', set())
         if outcome == 'negativo' and len(cases) > 1:
-            # Senza un riferimento univoco all'indice, un elenco parziale non attribuisce uno scarto.
+            # Senza un indice univoco, l'elenco parziale non attribuisce uno scarto.
             return self.split(cases, mode)
-        full = len(payments) == len(cases) and amounts == [p['saldoCentesimi'] for p in payments]
+        self.runs[-1].update(granularita=granularity, gruppiM=len(groups), delegheEffettive=len(cases))
         for case in cases:
-            comparison = ('entrambi-accettano' if positive else 'solo-f24q-accetta'
-                          if outcome == 'negativo' else 'indeterminato')
+            comparison = {'positivo': 'entrambi-accettano', 'avvertimenti': 'ade-con-avvertimenti',
+                          'negativo': 'solo-f24q-accetta', 'indeterminato': 'indeterminato'}[outcome]
             self.results.append(dict(id=case['id'], confronto=comparison, fornitura=wire.name,
-                                     esitoAdE=outcome, riscontroDeleghe=full))
+                                     esitoAdE=outcome, attesoAdE='positivo', locale='accettato',
+                                     fornituraPositiva=outcome == 'positivo', granularita=granularity,
+                                     riscontroIndividuale=case['id'] in confirmed,
+                                     conforme=outcome == 'positivo' and granularity != 'non-riscontrato'))
 
     def split(self, cases, mode):
         half = len(cases) // 2
@@ -193,17 +212,34 @@ class Suite:
             wire.write_bytes(data)
             local = self.command(['-jar', self.jar, 'validate', DIRECT, str(wire), '--json'])
             result = self.oracle.check(data)
-            self.runs.append(dict(fornitura=wire.name, casi=[name], **result))
-            accepts = local.returncode == 0
+            self.runs.append(dict(fornitura=wire.name, casi=[name], **ade.public_result(result)))
+            local_state = 'accettato' if local.returncode == 0 else 'indeterminato'
+            if local.returncode == 2:
+                try:
+                    issue = json.loads(local.stdout)
+                    if issue.get('ok') is False and issue.get('codice') in {
+                        'INVALID_RECORD', 'INVALID_SEQUENCE', 'INVALID_FIELD', 'FISCAL_CHECK',
+                        'INCONSISTENT', 'UNREPRESENTABLE', 'INVALID_DATA'
+                    }:
+                        local_state = 'rifiutato'
+                except (ValueError, AttributeError):
+                    pass
             outcome = result['esito']
-            comparison = {'positivo': 'entrambi-accettano' if accepts else 'solo-ade-accetta',
-                          'negativo': 'solo-f24q-accetta' if accepts else 'entrambi-rifiutano',
-                          'indeterminato': 'indeterminato'}
-            self.results.append(dict(id=name, confronto=comparison.get(outcome, comparison['positivo']),
-                                     esitoAdE=outcome, locale='accettato' if accepts else 'rifiutato'))
+            expected = 'avvertimenti' if name == 'filler' else 'negativo'
+            if local_state == 'indeterminato' or outcome == 'indeterminato':
+                comparison = 'indeterminato'
+            elif outcome == 'avvertimenti':
+                comparison = 'ade-con-avvertimenti'
+            elif (outcome == 'positivo') == (local_state == 'accettato'):
+                comparison = 'entrambi-accettano' if outcome == 'positivo' else 'entrambi-rifiutano'
+            else:
+                comparison = 'solo-ade-accetta' if outcome == 'positivo' else 'solo-f24q-accetta'
+            self.results.append(dict(id=name, confronto=comparison, esitoAdE=outcome, attesoAdE=expected,
+                                     locale=local_state, conforme=local_state == 'rifiutato' and outcome == expected))
 
 
 def main():
+    os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jar-dir', required=True, type=Path)
     parser.add_argument('--jar', required=True, type=Path)
@@ -230,10 +266,12 @@ def main():
     suite.negatives()
     counts = Counter(result['confronto'] for result in suite.results)
     report = dict(seed=SEED, coppie=pair_count, candidatiPositivi=len(combinations)+1,
-                  riepilogo=counts, deleghe=suite.results, esecuzioni=suite.runs)
+                  riepilogo=counts, regressioni=sum(not result['conforme'] for result in suite.results),
+                  deleghe=suite.results, esecuzioni=suite.runs)
     write_json(suite.work / 'differenziale.json', report)
-    print(json.dumps(counts, ensure_ascii=False), suite.work / 'differenziale.json')
+    print(json.dumps(counts, ensure_ascii=False), 'regressioni:', report['regressioni'], suite.work / 'differenziale.json')
+    return int(report['regressioni'] != 0)
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

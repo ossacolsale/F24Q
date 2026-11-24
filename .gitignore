@@ -10,3 +10,6 @@ out/
 tmp/
 
 /target/
+
+/web/node_modules/
+/output/pdf/

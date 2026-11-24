@@ -1,0 +1,147 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+import {deflateSync} from 'node:zlib';
+import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {extname, join, resolve, sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {base45, crc32c, decodeQR, parseJSON, toJSON} from '../protocol.mjs';
+
+const require = createRequire(import.meta.url);
+const root = fileURLToPath(new URL('../..', import.meta.url));
+const jar = resolve(root, process.env.F24Q_JAR ?? 'target/f24q-1.0.0-rc.4.jar');
+const sample = join(root, 'src/test/resources/it/f24q/stress.json');
+const web = join(root, 'web');
+const cli = (...args) => execFileSync('java', ['-jar', jar, ...args], {encoding: 'utf8', timeout: 25000});
+
+test('Vettori v1, CRC, numeri esatti e rifiuto di stream malevoli', async () => {
+    const vectors = join(root, 'src/test/resources/it/f24q');
+    const valid = await readFile(join(vectors, 'reference-v1.txt'), 'utf8');
+    const expected = parseJSON(await readFile(join(root, 'examples/f24-semplificato.json'), 'utf8'));
+    assert.equal(toJSON(await decodeQR(valid)), toJSON(expected));
+    assert.equal(crc32c(Buffer.from('123456789')), 0xe3069283);
+    await assert.rejects(decodeQR(await readFile(join(vectors, 'invalid-v1.txt'), 'utf8')));
+    await assert.rejects(decodeQR(valid.trimEnd() + ' '));
+    const validJson = Buffer.from(toJSON(expected), 'utf8');
+    const frame = Buffer.alloc(validJson.length + 4);
+    validJson.copy(frame);
+    frame.writeUInt32BE(crc32c(validJson), validJson.length);
+    await assert.rejects(decodeQR('F24Q1:' + base45(Buffer.concat([deflateSync(frame), Buffer.from([0])]))));
+    await assert.rejects(decodeQR('F24Q1:' + base45(deflateSync(Buffer.alloc(32773)))), /limite/);
+    frame[0] ^= 1;
+    await assert.rejects(decodeQR('F24Q1:' + base45(deflateSync(frame))), /CRC/);
+    assert.throws(() => parseJSON('{"schemaVersion":1,"schemaVersion":1}'), /duplicata/);
+    assert.throws(() => parseJSON('{"schemaVersion":1,"\u005fsconosciuto":0}'), /sconosciuto/);
+    assert.throws(() => parseJSON(String.raw`{"schemaVersion":1,"\u0073chemaVersion":1}`), /duplicata/);
+});
+
+test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Java e XML', async () => {
+    const {firefox} = require('playwright');
+    const temp = await mkdtemp(join(tmpdir(), 'f24q-web-'));
+    const server = createServer(async (req, res) => {
+        const url = new URL(req.url, 'http://127.0.0.1');
+        const path = resolve(web, '.' + (url.pathname === '/' ? '/index.html' : url.pathname));
+        try {
+            if (!path.startsWith(web + sep)) throw new Error('invalid path');
+            const ext = extname(path);
+            const known = {'.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript'};
+            if (!Object.hasOwn(known, ext)) throw new Error('invalid type');
+            res.writeHead(200, {'Content-Type': known[ext] + '; charset=utf-8'});
+            res.end(await readFile(path));
+        } catch {
+            if (!res.headersSent) res.writeHead(404);
+            res.end();
+        }
+    });
+    let browser;
+    try {
+        await new Promise((ok, fail) => server.listen(0, '127.0.0.1', ok).on('error', fail));
+        const origin = 'http://127.0.0.1:' + server.address().port;
+        browser = await firefox.launch({executablePath: process.env.F24Q_FIREFOX});
+        const page = await browser.newPage({viewport: {width: 390, height: 844}, acceptDownloads: true});
+        const remote = [];
+        const errors = [];
+        page.on('request', request => {
+            if (!request.url().startsWith(origin + '/') && !request.url().startsWith('blob:')) remote.push(request.url());
+        });
+        page.on('pageerror', error => errors.push(error.message));
+        await page.goto(origin);
+        if (process.env.F24Q_WEB_SCREENSHOT) await page.screenshot({path: process.env.F24Q_WEB_SCREENSHOT, fullPage: true});
+
+        const image = join(temp, 'java.png');
+        const javaXml = join(temp, 'java.xml');
+        cli('convert', 'json', sample, 'qr-png', image);
+        cli('convert', 'json', sample, 'xml', javaXml);
+        await page.locator('#photo').setInputFiles(image);
+        await page.getByText('CRC-32C e saldo verificati.').waitFor();
+        assert.equal(await page.locator('#make-qr').isDisabled(), true);
+        assert.equal(await page.locator('#summary h3').filter({hasText: /^Riga /}).count(), 10);
+        await page.locator('#reviewed').check();
+        await page.locator('#make-qr').click();
+        const png = await Promise.all([page.waitForEvent('download'), page.locator('#save-qr').click()]).then(x => x[0]);
+        await png.saveAs(join(temp, 'js.png'));
+        cli('compare', 'json', sample, 'qr-png', join(temp, 'js.png'));
+        const wire = await Promise.all([page.waitForEvent('download'), page.locator('#save-text').click()]).then(x => x[0]);
+        await wire.saveAs(join(temp, 'js.txt'));
+        cli('compare', 'json', sample, 'qr-text', join(temp, 'js.txt'));
+
+        await page.getByRole('button', {name: 'Acquisisci', exact: true}).click();
+        await page.locator('#data-file').setInputFiles(javaXml);
+        await page.getByText('Struttura e saldo verificati.').waitFor();
+        assert.equal(await page.locator('#save-xml').isDisabled(), true);
+        await page.locator('#reviewed').check();
+        for (const kind of ['xml', 'json']) {
+            const download = await Promise.all([page.waitForEvent('download'), page.locator('#save-' + kind).click()]).then(x => x[0]);
+            const path = join(temp, 'js.' + kind);
+            await download.saveAs(path);
+            cli('compare', 'json', sample, kind, path);
+            if (kind === 'json') assert.equal(toJSON(parseJSON(await readFile(path, 'utf8'))),
+                toJSON(parseJSON(await readFile(sample, 'utf8'))));
+        }
+
+        const exact = await page.evaluate(async xml => {
+            const f = await import('/protocol.mjs');
+            const doc = f.parseXML(xml);
+            doc.righe = [{sezione: 'ER', codiceTributo: '0001', annoRiferimento: '0000', ravv: false,
+                detrazioneCentesimi: 0n, debitoCentesimi: 9223372036854775807n}];
+            doc.saldoFinaleCentesimi = 9223372036854775807n;
+            doc.provenienza.nota = 'Spazi  accènti 😀 \uffff';
+            const result = await f.decodeQR(await f.encodeQR(f.parseXML(f.toXML(doc))));
+            let hostile = false;
+            let unknown = false;
+            try { f.parseXML(xml.replace('<f24q', '<!DOCTYPE f24q SYSTEM "https://invalid.test/test"><f24q')); }
+            catch { hostile = true; }
+            try { f.parseXML(xml.replace('</f24q>', '<iban>0</iban></f24q>')); }
+            catch { unknown = true; }
+            return {json: f.toJSON(result), hostile, unknown};
+        }, await readFile(javaXml, 'utf8'));
+        assert.equal(exact.hostile && exact.unknown, true);
+        const document = parseJSON(exact.json);
+        assert.equal(document.saldoFinaleCentesimi, 9223372036854775807n);
+        assert.equal(document.righe[0].annoRiferimento, '0000');
+        assert.equal(document.righe[0].ravv, false);
+        assert.equal(document.provenienza.nota, 'Spazi  accènti 😀 \uffff');
+        const input = join(temp, 'exact.json');
+        await writeFile(input, exact.json);
+        cli('validate', 'json', input);
+
+        await page.getByRole('button', {name: 'Compila', exact: true}).click();
+        await page.locator('[data-field="codiceFiscale"]').first().fill('99999990585');
+        await page.locator('[data-field="sezione"]').first().selectOption('ER');
+        await page.locator('[data-field="codiceTributo"]').first().fill('4001');
+        await page.locator('[data-field="debitoCentesimi"]').first().fill('9007199254740993');
+        await page.getByRole('button', {name: 'Rivedi documento'}).click();
+        await page.getByText('9007199254740993', {exact: true}).first().waitFor();
+        assert.equal(await page.locator('#save-json').isDisabled(), true);
+        assert.deepEqual(remote, []);
+        assert.deepEqual(errors, []);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    } finally {
+        await browser?.close();
+        server.close();
+        await rm(temp, {recursive: true, force: true});
+    }
+});

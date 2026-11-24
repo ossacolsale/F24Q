@@ -1,0 +1,357 @@
+import {decodeQR, encodeQR, parseJSON, parseXML, rowShape, scalarIsInteger, shape, toJSON, toXML, validate} from './protocol.mjs';
+import {drawQR, sample, scanImage} from './qr-image.mjs';
+
+const $ = id => document.getElementById(id);
+const names = {
+    contribuente: 'Contribuente', coobbligato: 'Coobbligato', codiceFiscale: 'Codice fiscale',
+    partitaIva: 'Partita IVA', codiceAtto: 'Codice atto', identificativoOperazione: 'Identificativo operazione',
+    schemaVersion: 'Versione F24Q', codiceUfficio: 'Codice ufficio', detrazioneCentesimi: 'Detrazione (centesimi)',
+    debitoCentesimi: 'Debito (centesimi)', creditoCentesimi: 'Credito (centesimi)', saldoFinaleCentesimi: 'Saldo (centesimi)',
+    immobVariati: 'Immobili variati', ravv: 'Ravvedimento', rateazioneMeseRif: 'Rateazione / mese',
+    annoRiferimento: 'Anno di riferimento', numeroImmobili: 'Numero immobili', indirizzi: 'Indirizzi',
+    sedeLegale: 'Sede legale', pec: 'PEC', comuneNascita: 'Comune di nascita', provinciaNascita: 'Provincia di nascita',
+    dataVersamento: 'Data versamento', sesso: 'Sesso'
+};
+const title = key => names[key] ?? key[0].toUpperCase() + key.slice(1).replace(/[A-Z]/g, c => ' ' + c.toLowerCase());
+let recovered, encoded, camera, timer, cameraVersion = 0, request = 0;
+
+function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+}
+
+function status(text = '', error = false) {
+    const target = $('status');
+    target.hidden = !text;
+    target.textContent = text;
+    target.toggleAttribute('data-error', error);
+}
+
+function show(tab, focus = true) {
+    if (tab !== 'acquisizione') stopCamera();
+    for (const button of document.querySelectorAll('[data-tab]')) {
+        const active = button.dataset.tab === tab;
+        $(button.dataset.tab).hidden = !active;
+        if (active) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+    }
+    status();
+    if (focus) {
+        const heading = $(tab).querySelector('h2');
+        heading.tabIndex = -1;
+        heading.focus();
+    }
+}
+
+function exportsEnabled() {
+    for (const button of document.querySelectorAll('[data-export]')) button.disabled = !$('reviewed').checked;
+    $('qr-result').hidden = !encoded || !$('reviewed').checked;
+}
+
+function resetReview() {
+    $('reviewed').checked = false;
+    encoded = undefined;
+    $('qr-image').width = $('qr-image').height = 1;
+    exportsEnabled();
+}
+
+function inspect(data, where) {
+    recovered = validate(data);
+    resetReview();
+    $('checks').textContent = where === 'QR' ? 'CRC-32C e saldo verificati.' : 'Struttura e saldo verificati.';
+    const summary = $('summary');
+    summary.replaceChildren();
+    const general = Object.fromEntries(Object.entries(data).filter(([k, v]) => k !== 'righe' && typeof v !== 'object'));
+    summary.append(recap('Delega', general));
+    for (const [key, value] of Object.entries(data)) {
+        if (key === 'righe') {
+            value.forEach((row, index) => summary.append(recap(`Riga ${index + 1}`, row)));
+        } else if (typeof value === 'object') {
+            summary.append(recap(title(key), value));
+        }
+    }
+    document.querySelector('[data-tab=documento]').disabled = false;
+    show('documento');
+}
+
+function recap(heading, data) {
+    const section = element('section');
+    section.append(element('h3', heading));
+    const list = element('dl');
+    for (const [key, value] of Object.entries(data)) {
+        if (typeof value === 'object') {
+            section.append(recap(title(key), value));
+        } else {
+            list.append(element('dt', title(key)),
+                element('dd', typeof value === 'boolean' ? value ? 'Sì' : 'No' : String(value)));
+        }
+    }
+    if (!Object.keys(data).length) section.append(element('p', 'Oggetto presente senza campi'));
+    if (list.childElementCount) section.append(list);
+    return section;
+}
+
+async function acquire(action, format) {
+    const id = ++request;
+    resetReview();
+    try {
+        const data = await action();
+        if (id === request) inspect(data, format);
+    } catch (error) {
+        if (id === request) status(error.message || 'Acquisizione fallita', true);
+    }
+}
+
+function stopCamera() {
+    cameraVersion++;
+    clearTimeout(timer);
+    camera?.getTracks().forEach(track => track.stop());
+    camera = undefined;
+    $('video').srcObject = null;
+    $('video').hidden = true;
+    $('camera').textContent = 'Attiva fotocamera';
+}
+
+async function toggleCamera() {
+    if (camera) return stopCamera();
+    const version = ++cameraVersion;
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+        return status('La fotocamera richiede un’origine sicura. Puoi scegliere una foto o incollare il testo.', true);
+    }
+    $('camera').disabled = true;
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}}, audio: false});
+        if (version !== cameraVersion) return stream.getTracks().forEach(track => track.stop());
+        camera = stream;
+        const video = $('video');
+        video.srcObject = stream;
+        video.hidden = false;
+        await video.play();
+        if (version !== cameraVersion) return;
+        status('Fotocamera attiva. Inquadra il codice.');
+        $('camera').textContent = 'Ferma fotocamera';
+        const frame = () => {
+            if (version !== cameraVersion) return;
+            try {
+                const data = video.videoWidth && sample(video, video.videoWidth, video.videoHeight, 1050);
+                if (data) {
+                    stopCamera();
+                    return acquire(() => decodeQR(data), 'QR');
+                }
+                timer = setTimeout(frame, 210);
+            } catch {
+                stopCamera();
+                status('Fotocamera non leggibile. Prova con una foto.', true);
+            }
+        };
+        frame();
+    } catch {
+        if (version === cameraVersion) {
+            stopCamera();
+            status('Fotocamera non disponibile o accesso negato. Puoi scegliere una foto.', true);
+        }
+    } finally {
+        $('camera').disabled = false;
+    }
+}
+
+function inputFor(key, rule, value) {
+    const label = element('label', title(key));
+    let control;
+    if (rule === 'bool' || ['sezione', 'sesso'].includes(key)) {
+        control = element('select');
+        const choices = rule === 'bool' ? [['', 'Assente'], ['true', 'Sì'], ['false', 'No']]
+            : [['', 'Seleziona'], ...((key === 'sezione' ? ['ER', 'RG', 'EL'] : ['M', 'F']).map(v => [v, v]))];
+        for (const [id, display] of choices) {
+            const option = element('option', display);
+            option.value = id;
+            control.append(option);
+        }
+    } else {
+        control = element('input');
+        control.type = rule === 'date' ? 'date' : 'text';
+        control.maxLength = scalarIsInteger(rule) ? 19 : rule === 'text' ? 1024 : 20;
+        if (scalarIsInteger(rule)) control.inputMode = 'numeric';
+        control.spellcheck = false;
+    }
+    control.dataset.field = key;
+    control.value = value === undefined ? '' : String(value);
+    label.append(control);
+    return label;
+}
+
+function editorGroup(rule, values, group) {
+    const wrapper = element('div');
+    if (group) wrapper.dataset.group = group;
+    wrapper.toggleAttribute('data-presente', values !== undefined);
+    const grid = element('div', undefined, 'grid');
+    wrapper.append(grid);
+    for (const [key, field] of Object.entries(rule)) {
+        if (typeof field === 'object' && !(field instanceof RegExp)) {
+            const details = element('details');
+            details.append(element('summary', title(key)), editorGroup(field, values?.[key], key));
+            wrapper.append(details);
+        } else {
+            grid.append(inputFor(key, field, values?.[key]));
+        }
+    }
+    return wrapper;
+}
+
+const baseFields = Object.fromEntries(Object.entries(shape).filter(([key]) =>
+    !['schemaVersion', 'righe', 'saldoFinaleCentesimi'].includes(key)));
+
+function makeEditor(data) {
+    const box = $('identity');
+    // I campi del contribuente sono subito visibili per la compilazione manuale.
+    const payer = element('fieldset');
+    payer.append(element('legend', 'Contribuente'), editorGroup(shape.contribuente, data?.contribuente, 'contribuente'));
+    const rest = {...baseFields};
+    delete rest.contribuente;
+    const extra = element('details');
+    extra.append(element('summary', 'Coobbligato, riferimenti e altri campi'), editorGroup(rest, data));
+    box.replaceChildren(payer, extra);
+    $('rows').replaceChildren();
+    for (const row of data?.righe ?? [undefined]) addRow(row);
+}
+
+function renumber() {
+    const rows = Array.from($('rows').children);
+    rows.forEach((row, i) => {
+        row.querySelector('legend').textContent = `Riga ${i + 1}`;
+        row.querySelector('button').disabled = rows.length === 1;
+    });
+    $('add').disabled = rows.length >= 10;
+}
+
+function addRow(value) {
+    if ($('rows').childElementCount >= 10) return;
+    const row = element('fieldset');
+    const remove = element('button', 'Elimina riga', 'row-remove');
+    remove.type = 'button';
+    remove.addEventListener('click', () => { row.remove(); renumber(); $('add').focus(); });
+    row.append(element('legend'), editorGroup(rowShape, value), remove);
+    $('rows').append(row);
+    renumber();
+}
+
+function harvest(wrapper, rule) {
+    const result = Object.create(null);
+    for (const control of wrapper.firstElementChild.querySelectorAll('[data-field]')) {
+        const key = control.dataset.field;
+        const value = control.value;
+        if (value === '') continue;
+        if (scalarIsInteger(rule[key])) {
+            if (!/^[0-9]{1,19}$/.test(value)) throw new Error(`Atteso un intero · ${title(key)}`);
+            result[key] = BigInt(value);
+        } else {
+            result[key] = rule[key] === 'bool' ? value === 'true' : value;
+        }
+    }
+    for (const details of Array.from(wrapper.children).slice(1)) {
+        const group = details.lastElementChild;
+        const key = group.dataset.group;
+        const child = harvest(group, rule[key]);
+        if (Object.keys(child).length || group.hasAttribute('data-presente')) result[key] = child;
+    }
+    return result;
+}
+
+function download(file, blob) {
+    const url = URL.createObjectURL(blob);
+    const link = element('a');
+    link.href = url;
+    link.download = file;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => {
+    request++;
+    show(button.dataset.tab);
+}));
+$('paste').addEventListener('submit', event => {
+    event.preventDefault();
+    stopCamera();
+    acquire(() => decodeQR($('qr-text').value), 'QR');
+});
+$('camera').addEventListener('click', toggleCamera);
+window.addEventListener('pagehide', stopCamera);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopCamera(); });
+$('photo').addEventListener('change', event => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    stopCamera();
+    acquire(async () => decodeQR(await scanImage(file)), 'QR');
+});
+$('data-file').addEventListener('change', event => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    stopCamera();
+    acquire(async () => {
+        if (file.size > 128 * 1024) throw new Error('File oltre 128 KiB');
+        const content = new TextDecoder('utf-8', {fatal: true, ignoreBOM: true}).decode(await file.arrayBuffer());
+        return /^\s*</.test(content) ? parseXML(content) : parseJSON(content);
+    }, 'file');
+});
+$('add').addEventListener('click', () => {
+    addRow();
+    $('rows').lastElementChild.querySelector('[data-field]').focus();
+});
+$('edit').addEventListener('click', () => { makeEditor(recovered); show('compilazione'); });
+$('editor').addEventListener('submit', event => {
+    event.preventDefault();
+    try {
+        const data = harvest($('identity').lastElementChild.lastElementChild, baseFields);
+        data.contribuente = harvest($('identity').firstElementChild.lastElementChild, shape.contribuente);
+        data.schemaVersion = 1n;
+        data.righe = Array.from($('rows').children, row => harvest(row.children[1], rowShape));
+        data.saldoFinaleCentesimi = data.righe.reduce((sum, row) =>
+            sum + (row.debitoCentesimi ?? 0n) - (row.creditoCentesimi ?? 0n), 0n);
+        inspect(data, 'modulo');
+    } catch (error) {
+        status(error.message, true);
+    }
+});
+$('reviewed').addEventListener('change', exportsEnabled);
+$('make-qr').addEventListener('click', async () => {
+    if (!$('reviewed').checked) return;
+    const data = recovered;
+    try {
+        const text = await encodeQR(data);
+        if (data !== recovered || !$('reviewed').checked) return;
+        drawQR($('qr-image'), text);
+        encoded = text;
+        exportsEnabled();
+        status('QR F24Q generato.');
+    } catch (error) {
+        status(error.message || 'QR non generato', true);
+    }
+});
+for (const [button, file, mime, produce] of [
+    ['save-json', 'delega.json', 'application/json', () => toJSON(recovered)],
+    ['save-xml', 'delega.xml', 'application/xml', () => toXML(recovered)],
+    ['save-text', 'qr-f24q.txt', 'text/plain', () => encoded]
+]) {
+    $(button).addEventListener('click', () => {
+        if (!$('reviewed').checked) return;
+        try { download(file, new Blob([produce()], {type: mime})); }
+        catch (error) { status(error.message, true); }
+    });
+}
+$('save-qr').addEventListener('click', () => {
+    if (!$('reviewed').checked || !encoded) return;
+    const data = recovered;
+    $('qr-image').toBlob(blob => {
+        if (blob && recovered === data && $('reviewed').checked) download('qr-f24q.png', blob);
+    }, 'image/png');
+});
+
+makeEditor();
+show('acquisizione', false);

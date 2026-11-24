@@ -21,6 +21,9 @@ class CollaudoAde {
             var in = new F24Q.Documenti(List.of(original), JSON.createObjectNode(), List.of());
             byte[] qr = F24Q.scrivi("qr-text", in);
             var decoded = F24Q.leggi("qr-text", qr, null);
+            if (decoded.deleghe().size() != 1 || !F24Q.differenze(original, decoded.deleghe().get(0)).isEmpty()) {
+                throw new IllegalStateException("Dati originali non conservati nel QR");
+            }
             if (!Arrays.equals(qr, F24Q.scrivi("qr-text", decoded))) {
                 throw new IllegalStateException("Testo QR non conservato");
             }
@@ -30,6 +33,9 @@ class CollaudoAde {
         var batch = new F24Q.Documenti(roundTrips, context, List.of());
         byte[] wire = F24Q.scrivi(format, batch);
         var restored = F24Q.leggi(format, wire, null);
+        if (roundTrips.size() != plan.path("deleghe").size() || restored.deleghe().size() != roundTrips.size()) {
+            throw new IllegalStateException("Numero di deleghe variato al ritorno");
+        }
         for (int i = 0; i < roundTrips.size(); i++) {
             var differences = F24Q.differenze(roundTrips.get(i), restored.deleghe().get(i));
             if (!differences.isEmpty()) throw new IllegalStateException("Delega " + (i + 1) + " " + differences);

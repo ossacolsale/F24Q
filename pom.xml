@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>it.f24q</groupId>
     <artifactId>f24q</artifactId>
-    <version>1.0.0-rc.3</version>
+    <version>1.0.0-rc.4</version>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
