@@ -28,9 +28,21 @@ I controlli fiscali locali coprono forma, cifra di controllo, codice
 omocodico e coerenza con sesso/data quando presenti. Non consultano
 anagrafe, tabelle tributo o regole correnti di compensazione. I profili
 storici verificano anche le regole strutturali di tracciato descritte
-nella [mappatura](field-mapping.md). Il validatore ufficiale non è stato
-eseguito e nessun esito di accettazione o pagamento è stato prodotto.
-I motivi e la procedura sono in [Convalida ufficiale](official-validation.md).
+nella [mappatura](field-mapping.md).
+
+## Corpus esterno del 24 novembre 2026
+
+Le prove JUnit in `ExternalCorpusTest` confrontano gli export Tax
+Automation Lab con le posizioni della specifica e con l'output F24Q.
+Verificano i valori letti da quattro PDF del generatore e i rifiuti
+per campi fuori profilo, totale alterato, copie discordanti e layout
+estranei. Sono riproducibili con `mvn -Df24q.corpus=/percorso package`.
+Il 24 novembre 2026 su OpenJDK 17.0.21.1 e Maven 3.9.12 il comando
+ha superato tutti i 29 test, inclusi i cinque sul corpus.
+Senza la proprietà la suite esegue le prove che usano i file del progetto.
+Fonti, esiti e dati attesi sono nel [corpus](external-corpus.md).
+Il controllo autonomo AdE e i suoi diagnostici sono descritti in
+[Convalida ufficiale](official-validation.md).
 
 ## Esiti su carta precedenti alla versione Java
 

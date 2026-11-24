@@ -28,6 +28,7 @@ final class Formats {
                     bytes -> has(PDF).test(bytes) && PdfDemo.recognizes(bytes), PdfDemo::importDemo,
                     input -> PdfDemo.render(input.single(), Wire.encode(input.single()))),
             new PdfAcroForm(),
+            new PdfFlat(),
             simple("json", "F24Q v1", Payload.MAX_JSON, bytes -> initial(bytes) == '{',
                     bytes -> Conversion.single(Payload.parse(bytes)), input -> json(input.single())),
             simple("json-batch", "Array F24Q v1", MAX_MEDIA, bytes -> initial(bytes) == '[',
@@ -42,8 +43,7 @@ final class Formats {
             "f24-accise", "Campi specifici fuori dal modello QR v1",
             "f24-elide", "Elementi identificativi per rigo fuori dal modello QR v1",
             "f24ep", "Tracciato e modello Enti Pubblici distinti",
-            "f24-web", "Formato di scambio documentato da individuare",
-            "pdf-f24", "Layout compilati esterni da acquisire e verificare"
+            "f24-web", "Formato di scambio documentato da individuare"
     );
 
     static List<FormatSpec> catalogue() {

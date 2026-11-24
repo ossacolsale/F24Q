@@ -1,0 +1,243 @@
+{
+  "dataAcquisizione": "2026-11-24",
+  "fonti": [
+    {
+      "file": "bnl_s",
+      "url": "https://bnl.it/rsc/SupportingFiles/F24semplificato_F24online.pdf",
+      "sha256": "61536e29b791dc1f1073a3a209d739f2eb7d6eeea8da2d3151027ebdc13bccf4",
+      "tipologia": "PDF | 3 pagine raster | F24 semplificato e schermate",
+      "dati": "Esempi ER, EL e RG. Identità non verificata.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "bnl_e",
+      "url": "https://bnl.it/content/dam/rsc/bnl/documenti/f24/Esempi_pagamento_online_F24.pdf",
+      "sha256": "6a6be618a4d63e59ade88f4ea028abc6ec69728da2e50f306ffbbbce16f317d2",
+      "tipologia": "PDF | 2 pagine miste | guida con riquadri raster",
+      "dati": "Esempi semplificati ER/RG/EL a confronto con schermate. Segnaposto dimostrativi.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "fatt",
+      "url": "https://fatturenet.it/esempi/esempio-modello-f24-iva.pdf",
+      "sha256": "1dcdb8e1fb0c9c46354c9988aff1874d412ec45078bcd0cd5f3567b2ca2baa4a",
+      "tipologia": "PDF | 3 pagine piatte | F24 ordinario storico ICI, testo con immagine",
+      "dati": "Azienda dimostrativa dichiarata da FattureNet. Intestazione anno anomala.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "sella",
+      "url": "https://www.gruppobancasella.it/pdf/f24/ManualePagamentoIMUF24.pdf",
+      "sha256": "fc259ff6cc6f79447304afc0c6694ab8865774d1161bb8e643437ad551f6ae56",
+      "tipologia": "PDF | 5 pagine miste | guida e schermate F24/Accise",
+      "dati": "Esempi IMU e istruzioni, anagrafica incompleta.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "ven_imu",
+      "url": "https://www.comune.venezia.it/sites/comune.venezia.it/files/documenti/Tributi/istituti_tutela_contribuente/facsimile_F24_x_ravv.op_._acconto%20IMU%202012.pdf",
+      "sha256": "c3db6d53a0a352a9f098e186d5397d40729884179d9299a3be165e44caab2723",
+      "tipologia": "PDF | 1 pagina raster | F24 semplificato",
+      "dati": "Facsimile IMU 2012 dal Comune di Venezia. Identità non verificata.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "ven_tasi",
+      "url": "https://www.comune.venezia.it/sites/comune.venezia.it/files/documenti/Tributi/istituti_tutela_contribuente/facsimile_F24_x_ravv.op_._acconto%20TASI%202014.pdf",
+      "sha256": "c8d2d802d9549f566fc0ba258540c2f32a81c5f7425cc8f83cb884ec8e2210e7",
+      "tipologia": "PDF | 1 pagina raster | F24 semplificato",
+      "dati": "Facsimile TASI 2014 dal Comune di Venezia. Identità non verificata.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "veritas",
+      "url": "https://www.gruppoveritas.it/sites/default/files/allegati/fac%20simile%20F24.pdf",
+      "sha256": "0184f308bb371005265038a5319da3c794e02441c3eb8a190d923c0b9bfbaee3",
+      "tipologia": "PDF | 1 pagina mista | F24 semplificato annotato, dati raster",
+      "dati": "Facsimile con avvisi, anagrafica parziale. Identità non verificata.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "genzano",
+      "url": "https://www.comune.genzanodiroma.roma.it/sites/comune.genzanodiroma.roma.it/files/2024-04/Modello_F24_semplificato_editabile.pdf",
+      "sha256": "2ec5746770e6622cefeb62ad29682ba64557d55873850e05593d369d9d7bd6ce",
+      "tipologia": "PDF | 2 pagine AcroForm | F24 semplificato e istruzioni",
+      "dati": "Modello da compilare con default e controlli di interfaccia.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "mida",
+      "url": "https://specifiche.mida4.it/SpecificheImportazione_F24_da_file_di_testo_v_02_03.pdf",
+      "sha256": "a7f43ad173a70f27e5f99c1a6dd2583c64cdad941136b03bde8aab2789f49cc8",
+      "tipologia": "PDF | 1 pagina piatta testuale | specifica proprietaria 2.03",
+      "dati": "Specifiche di importazione senza deleghe di prova.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "iren",
+      "url": "https://www.gruppoiren.it/content/dam/iren/documents/it/i-nostri-servizi/ambiente/tari/202006%20-%20Esempio%20avviso%20pagamento%20tassa%20rifiuti.pdf",
+      "sha256": "0d616ae969ca9669b0f642b7e25929480dd107b29dcd6b75dc41247a6a191c26",
+      "tipologia": "PDF | 9 pagine miste | avviso TARI e facsimile semplificato",
+      "dati": "Guida dimostrativa, alcuni identificativi non verificati. Didascalia barcode a pagina 9.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "sei",
+      "url": "https://static.seitoscana.it/comuni-sportelli/MODELLO-F24-SEMPLIFICATO%20ESEMPIO%20AVVISO%20DI%20PAGAMENTO%20TASSA%20RIFIUTI_Uj0kK.pdf",
+      "sha256": "2eea4f01340b6cd3de298ea527f9837ab37981445efad4cd3bc2d8fb34f2f3d1",
+      "tipologia": "PDF | 4 pagine miste | AcroForm, istruzioni, facsimile raster",
+      "dati": "Modello vuoto e guida con dati oscurati. Didascalia barcode a pagina 4.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "tal",
+      "url": "https://taxautomationlab.com/tools/f24/",
+      "sha256": "8eac9ed397aba6d5c1f05d7a1d8e032df9a7f0467825f9e3d06aa31fd3381a8c",
+      "tipologia": "HTML | strumento pubblicato",
+      "dati": "Demo sintetica. Licenza proprietaria dichiarata.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "tal-source.html",
+      "url": "https://raw.githubusercontent.com/zeddariccardo/tax-automation-lab/7def9dc3e0f071573650481f3955852a09825229/tools/f24/index.html",
+      "sha256": "8eac9ed397aba6d5c1f05d7a1d8e032df9a7f0467825f9e3d06aa31fd3381a8c",
+      "tipologia": "HTML | commit 7def9dc3e0f071573650481f3955852a09825229",
+      "dati": "Identico allo strumento acquisito. package.json UNLICENSED.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "vbf",
+      "url": "https://www.luigimicco.altervista.org/vbf24/",
+      "sha256": "0553d66829cad6617aeff90e307073ab020b6d27b4eeac7283b871c9f9374c5b",
+      "tipologia": "HTML | scheda vbF24",
+      "dati": "Esempio VB6, nessun output binario di tracciato.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "vbf_payload",
+      "url": "https://www.luigimicco.altervista.org/download/vbf24_demo/?wpdmdl=1052&refresh=6b05588b379661795512459",
+      "sha256": "fe6aaea0c8801bb7474088ddab0f39ef4091a7ce3e884bc7fd80f003b04a5b3a",
+      "tipologia": "ZIP | demo vbF24",
+      "dati": "Eseguibile PE32 e archivio f24.dat. Identità del contenuto non verificata.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "cbis",
+      "url": "https://www.cbiservice.com/software.php",
+      "sha256": "24df143b99dc70f63566c2ad0668f46ec6972de52c3fd2296ffa14dff1d05b0b",
+      "tipologia": "HTML | scheda CbiXtractor",
+      "dati": "Video F24, versione del tracciato ed export non pubblicati nella scheda.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "cbis_download",
+      "url": "https://www.cbiservice.com/download.php",
+      "sha256": "e0310ccb236f1fc1f1345eb96619f89656b28d122fe4820e659c0ed09edf8a81",
+      "tipologia": "HTML | download CBIService",
+      "dati": "Richiesta demo commerciale, nessun pacchetto F24 pubblico.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "spec-f24",
+      "url": "https://www.cgiamestre.com/wp-content/uploads/2015/03/Agenzia-delle-Entrate-Provvedimento-9-marzo-2015-n.-33665.pdf",
+      "sha256": "228ec8967303658c65cf9ed3f3cdbd9129ee729039c51236e04bbc73b7471d8b",
+      "tipologia": "PDF | allegati AdE 1 e 2",
+      "dati": "Copia storica 2015, hash già registrato nel progetto.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "spec-cbi",
+      "url": "https://babons.it/wp-content/uploads/CBI-F24.pdf",
+      "sha256": "51b00d0e40a9e8b30be6e359c3ae5427fbd63cbf35634fc4485da4eeac9012a1",
+      "tipologia": "PDF | CBI-F24-001 6.15",
+      "dati": "Copia storica 2015, hash già registrato nel progetto.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "specdt",
+      "url": "https://telematici.agenziaentrate.gov.it/pdf/SpecificheTecnicheControlli.pdf",
+      "sha256": "2e91eff170fb744d67155c07ff67be80611e6bbfbd972ec32c383fa05bbe34da",
+      "tipologia": "PDF | specifiche procedure autonome AdE",
+      "dati": "Versione 1.3 del 9 agosto 2021.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "desk",
+      "url": "https://telematici.agenziaentrate.gov.it/Main/Desktop.jsp",
+      "sha256": "f779617ae896d417eccf809c9812d7ea21d2ccf512144652bb19b0549a1fb19b",
+      "tipologia": "HTML | Desktop Telematico",
+      "dati": "Pagina ufficiale con link di distribuzione 1.4.0.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "jws.agenziaentrate.it-TabellaAssociazioniControlli.json",
+      "url": "https://jws.agenziaentrate.it/telematicoControlliAssoSoftware/Documentazione/TabellaAssociazioniControlli.json",
+      "sha256": "16c9cc76620890c1cfa12c54e263cf24a9f5b1c0ae0867a9ad3aa3db3bbccdde",
+      "tipologia": "JSON | associazioni AdE",
+      "dati": "Chiavi F24A0 e punti di ingresso del controllo.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "jws.agenziaentrate.it-indice.json",
+      "url": "https://jws.agenziaentrate.it/telematicoControlliAssoSoftware/indice.json",
+      "sha256": "81b855ee5afdcea41f386ed4b1d2e7cd834ea5d62ff6b694f4e7320ece836029",
+      "tipologia": "JSON | indice AdE",
+      "dati": "Indica 7.4.7 per F24A0, diversa dal binario disponibile.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "ControlliF24A0.jar",
+      "url": "https://jws.agenziaentrate.it/telematicoControlliAssoSoftware/Versamenti/ControlliF24A0.jar",
+      "sha256": "d0e8465d4d00bd2186ab413acdce9048ca3612d2dac0decbcfaafdc3a3acf491",
+      "tipologia": "JAR | controllo AdE autonomo",
+      "dati": "Diagnostico del binario 7.4.6 del 12 novembre 2026.",
+      "redistribuzione": "solo acquisizione locale"
+    },
+    {
+      "file": "SuppTelem.jar",
+      "url": "https://jws.agenziaentrate.it/telematicoControlliAssoSoftware/SupportoTelematico/SuppTelem.jar",
+      "sha256": "5d14ddea3542495e67fc1b46fb06d217e2a0870ddac82f55fa9dd9f4a0218559",
+      "tipologia": "JAR | supporto AdE",
+      "dati": "Libreria di supporto per il controllore autonomo.",
+      "redistribuzione": "solo acquisizione locale"
+    }
+  ],
+  "artefattiTal": [
+    {
+      "file": "tal-demo-0.pdf",
+      "sha256": "648a36379b6fc85beeeef18d8ac0c27f3fdadbbc9bf05b75b1c8285ace77bd71"
+    },
+    {
+      "file": "tal-demo-1.pdf",
+      "sha256": "d7f6407ac15ad868f1169a6e0b46b9f6a9f41c420707a3008d1779f4eb08841c"
+    },
+    {
+      "file": "tal-demo-2.pdf",
+      "sha256": "774cda1f3dc9fe561d3703bca3cd804521e3b82018a110fb7315e3a64dc187d3"
+    },
+    {
+      "file": "tal-demo-3.pdf",
+      "sha256": "71dac8107b30bdbc77da01e1bc3f3d019b21369edfa1d2eacee3e737dd516f7d"
+    },
+    {
+      "file": "tal-demo.json",
+      "sha256": "b3e381feed7b203d4d3fa5201fd6764f4a5d5924d6dfa6f195b3d4e9c1d6818a"
+    },
+    {
+      "file": "tal-direct-0.txt",
+      "sha256": "dcc2093cdbc2b95aae2e3669ea173749705a988d80087ba2268d86bdbdf180e6"
+    },
+    {
+      "file": "tal-direct-1.txt",
+      "sha256": "4ecea51f100ba3ec06a273cd05de43ff5021ff98b4959cb3932bc43b69968629"
+    },
+    {
+      "file": "tal-inter.txt",
+      "sha256": "6fff98899ae8d59095dc9d90afb5c6a8b671ebba4cfe61357bc3e50851b50a9d"
+    },
+    {
+      "file": "tal-mixed.pdf",
+      "sha256": "8313025347e887e938c2a2899b566718347b667254ec08b79a16033a0773de9f"
+    }
+  ]
+}

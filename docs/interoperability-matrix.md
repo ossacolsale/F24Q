@@ -6,12 +6,14 @@
 | `qr-text`, `qr-png` | Entrambe | F24Q v1, testato localmente | Una delega per simbolo, nessun dato di addebito. Limiti di capienza v1. |
 | `pdf-demo` | Entrambe | F24Q demo v1, testato localmente | Il QR conserva il documento v1. Il fronte è confrontato con la ricostruzione dal QR. |
 | `pdf-acroform` | Import | Profilo mappa F24Q, testato localmente | Richiede una mappa dei campi e valori visuali verificabili. Risultato e avvisi disponibili in JSON. |
-| `f24a0-contribuente-2015` | Entrambe | 2015 allegato 1, storico | Modello A, ER/RG/EL, un M con uno o più V, data e anagrafica. Contesto per versante o addebito, se previsto. |
-| `f24a0-intermediario-2015` | Entrambe | 2015 allegato 2, storico | Modello A, ER/RG/EL, gruppi M/V. Fornitore, origine e coordinate quando richieste. |
-| `cbi-f24-f4-2015` | Entrambe | CBI-F24-001 6.15, storico | F4/EF, ER/RG/EL, saldo positivo, progressivi e coordinate separati. |
+| `pdf-f24` | Import | Tax Automation Lab F24 1.0.1, quattro PDF importabili | F24 ordinario digitale con tre copie concordanti, ER/RG/EL, anagrafica, domicilio, data, righi e totali. Limiti nel [corpus](external-corpus.md). |
+| `f24a0-contribuente-2015` | Entrambe | 2015 allegato 1, storico. Un campione sintetico passato in AdE 7.4.6 | Modello A, ER/RG/EL, un M con uno o più V, data e anagrafica. Export Tax Automation Lab rifiutato per campi numerici a spazi. |
+| `f24a0-intermediario-2015` | Entrambe | 2015 allegato 2, storico. Un campione sintetico Y passato in AdE 7.4.6 | Modello A, ER/RG/EL, gruppi M/V. Export cumulativo E di Tax Automation Lab rifiutato per campi numerici a spazi. |
+| `cbi-f24-f4-2015` | Entrambe | CBI-F24-001 6.15, storico. Test locali | F4/EF, ER/RG/EL, saldo positivo, progressivi e coordinate separati. Campione F4 indipendente assente. |
 | `f24a0-contribuente`, `f24a0-intermediario`, `cbi-f24` | Nessuna | Bloccati per il canale corrente | Specifiche/controlli correnti da verificare. |
-| `sister-xml`, `f24-accise`, `f24-elide`, `f24ep`, `f24-web`, `pdf-f24` | Nessuna | Bloccati | Requisiti mancanti nel [registro](format-specifications.md). |
+| `sister-xml`, `f24-accise`, `f24-elide`, `f24ep`, `f24-web` | Nessuna | Bloccati | Requisiti mancanti nel [registro](format-specifications.md). |
+| Mida4 2.03, barcode Iren e SEI Toscana | Nessuna | Documentati | Formato proprietario dipendente dal gestionale e riferimenti al barcode in guide TARI. [Analisi](external-corpus.md) |
 
-Nessun formato telematico è marcato `externally-validated`. La variante
-storica è selezionabile esplicitamente per collaudi offline. Per i campi
-coperti e le esclusioni consultare la [mappatura](field-mapping.md).
+I profili telematici sono sperimentali. La prova su un singolo campione
+indica l'esito di quel file nel modulo usato. Per campi e limiti consultare
+la [mappatura](field-mapping.md) e gli [esiti AdE](official-validation.md).

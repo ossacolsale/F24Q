@@ -2,14 +2,71 @@
 
 ## Esito della sessione
 
-Il 22 novembre 2026 l'avviso AdE del 12 novembre identificava il controllo
-F24A0 **7.4.6**. Nell'ambiente Linux disponibile entrambi gli indirizzi ufficiali
-del pacchetto Desktop Telematico 1.4.0 hanno restituito un errore di verifica
-del certificato TLS. Anche gli endpoint HTTPS della tabella di associazione
-dei moduli autonomi (`ws.agenziaentrate.it` per il PDF,
-`iws.agenziaentrate.it` per il JSON) erano irraggiungibili. I controlli TLS
-sono stati mantenuti attivi. Il modulo non è stato eseguito e nessun file
-è stato sottoposto all'Agenzia. [Avviso 7.4.6](https://telematici.agenziaentrate.gov.it/Main/Avviso?id=20261112135937) · [Distribuzione Desktop Telematico](https://telematici.agenziaentrate.gov.it/Main/Desktop.jsp) · [Specifiche di distribuzione dei controlli](https://telematici.agenziaentrate.gov.it/pdf/SpecificheTecnicheControlli.pdf)
+Il 24 novembre 2026 i due mirror HTTPS Linux di Desktop Telematico 1.4.0
+hanno fallito la verifica della catena di certificazione TLS
+(`curl` 60, emittente locale non reperibile). Gli endpoint
+`ws.agenziaentrate.it` e `iws.agenziaentrate.it` non hanno accettato
+la connessione sulla porta 443. Il repository ufficiale
+`jws.agenziaentrate.it` ha invece fornito la tabella delle associazioni,
+l'indice, il JAR F24A0 e la libreria di supporto con TLS verificato.
+URL e SHA-256 sono nel [manifest](external-corpus.json).
+[Distribuzione Desktop Telematico](https://telematici.agenziaentrate.gov.it/Main/Desktop.jsp)
+· [Specifiche dei controlli autonomi § 4 e § 7](https://telematici.agenziaentrate.gov.it/pdf/SpecificheTecnicheControlli.pdf)
+
+L'indice dichiarava **7.4.7 del 16 novembre 2026**. Il diagnostico
+e la classe del binario ricevuto riportano **7.4.6 del 12 novembre 2026**.
+Un nuovo download con richiesta senza cache ha restituito gli stessi
+byte. `jarsigner -verify` ha verificato il JAR con avvisi sul timestamp
+e sulla lettura di alcune voci via JarInputStream. I risultati sotto
+riguardano la versione eseguita. L'interfaccia grafica Desktop Telematico
+e il binario 7.4.7 restano da verificare.
+[Indice ufficiale](https://jws.agenziaentrate.it/telematicoControlliAssoSoftware/indice.json)
+· [Avviso AdE 7.4.6](https://telematici.agenziaentrate.gov.it/Main/Avviso?id=20261112135937)
+
+## Esiti del controllo autonomo 7.4.6
+
+Linux, OpenJDK 25.0.5.1. Solo diagnostico con due argomenti
+(`input` e `dgn`). Nessuna trasmissione, login o autenticazione completata.
+Il primo tentativo con il terzo argomento `.dcm` ha attivato internamente
+la preparazione del file controllato. La scrittura del file hash è stata
+bloccata dal filesystem e quel risultato è stato scartato. I controlli
+qui registrati usano la modalità di solo diagnostico.
+
+| Campione | Risultato | SHA-256 fornitura | SHA-256 diagnostico |
+|---|---|---|---|
+| `f24q-golden.txt`, F24Q contribuente | Positivo. Una delega, saldo 123450 centesimi. | `4645b9c514ed2e081b512fe0ff29ac128e0b04ef1e2865898911da7e99a022b4` | `bf49a75c5fe6a536f09c3106cefceff1ee42c69f9a6e43ac91def293c62b6039` |
+| `f24q-cum.txt`, F24Q intermediario Y | Positivo. Due gruppi con una delega ciascuno, saldo aggregato 246900 centesimi, coordinate da impostare in fase successiva. | `d6d38af622119ff6f511782ebdd42ecb2986effefd21400901ca157340d2a2d5` | `00b10a389ae55f2e522f7119c275a418cd02b523e02214e6077760df407c974a` |
+| `tal-direct-0.txt` | Negativo. A 84 e A 211 a spazi anziché in formato numerico. | `dcc2093cdbc2b95aae2e3669ea173749705a988d80087ba2268d86bdbdf180e6` | `b4771c4190f37c86d680f405ad37e3ff785a8402de7303e9dcdc3517b9156738` |
+| `tal-direct-1.txt` | Negativo. Stessi campi della testata A. | `4ecea51f100ba3ec06a273cd05de43ff5021ff98b4959cb3932bc43b69968629` | `a088ef4683e253c03236a997b2c51eaf9ce9c64376b86198522c7beafede1a5d` |
+| `tal-inter.txt` | Negativo. Stessi campi della testata A. | `6fff98899ae8d59095dc9d90afb5c6a8b671ebba4cfe61357bc3e50851b50a9d` | `9af8b61f4736a6c19f46886814877ee48ceabbfc9d94a3319aec908d1d72b55c` |
+
+Per riprodurre le prove, partire dai file nel [corpus locale](external-corpus.md).
+Acquisire `ControlliF24A0.jar` e `SuppTelem.jar` dal manifest.
+Il campione contribuente si ottiene copiando
+`src/test/resources/it/f24q/f24a0-2015-golden.f24`
+in `f24q-golden.txt`. Per il cumulativo usare due copie di
+`examples/f24a0-contribuente.json` come array JSON. Nel secondo elemento
+sostituire soltanto l'anagrafica con il contribuente sintetico
+`SNTCLD80A02H501P`, cognome SINTETICO, nome COLLAUDO, sesso M,
+nato il 2 gennaio 1980 a ROMA (RM). Il contesto ha il contribuente
+del primo elemento come `fornitore`, `origine: "Y"`,
+`accettaAddebitoIntermediario: true` e due `gruppi` con
+`numeroDeleghe: 1` ciascuno. Convertire l'array da `json-batch` a
+`f24a0-intermediario-2015` con il contesto.
+
+```bash
+cd "$CORPUS"
+CP=ControlliF24A0.jar:SuppTelem.jar
+java -Djava.awt.headless=true -cp "$CP" finanze.BQJCB102.main.CtrlFile \
+  f24q-golden.txt f24q-solo.dgn
+java -Djava.awt.headless=true -cp "$CP" finanze.BQJCB102.generale.MakeDgn f24q-solo.dgn
+```
+
+Per gli altri campioni cambiare nome del file in ingresso e del
+diagnostico. Leggere l'esito nel `.wri` generato da `MakeDgn`.
+I due positivi motivano `sample-passed` nel catalogo sperimentale.
+Rimangono aperti il controllo sui profili completi, l'accettazione
+da parte dei canali e la corrispondenza con le specifiche correnti.
 
 ## Procedura su una postazione con Desktop Telematico
 

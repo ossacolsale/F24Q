@@ -123,13 +123,27 @@ I tipi sono `testo`, `intero` (anche per importi già in centesimi),
 Un rigo usa percorsi come `righe.1.codiceTributo`.
 La CLI verifica che i valori nei campi coincidano con l'aspetto e rifiuta
 campi ignoti, ambigui e dati fiscali essenziali mancanti. Il report indica
-i percorsi coinvolti. Restano fuori i PDF piatti di terzi, firmati,
-cifrati, XFA e le scansioni da sottoporre a OCR.
+i percorsi coinvolti. I PDF firmati, cifrati, XFA e le scansioni sono fuori
+dal profilo AcroForm.
 
 ```bash
 java -jar "$JAR" convert pdf-acroform compilato.pdf qr-png da-acroform.png \
   --map mappa.json --json
 ```
+
+Per il PDF ordinario piatto di **Tax Automation Lab F24 1.0.1** è disponibile
+`pdf-f24`, riconoscibile anche con `auto`. La CLI legge le tre copie e
+verifica importi, subtotali, saldo finale e coerenza tra le pagine.
+
+```bash
+java -jar "$JAR" convert pdf-f24 tal-demo-0.pdf json da-pdf-piatto.json --json
+```
+
+Il profilo copre anagrafica e righi ER/RG/EL nei campi verificati.
+Gli altri layout, le scansioni, le sezioni INPS/INAIL, le detrazioni
+aggregate, le coordinate bancarie e i dati senza una corrispondenza
+verificata causano un rifiuto. I limiti e gli esempi sono nel
+[collaudo con corpus esterno](external-corpus.md).
 
 `inspect`, `validate`, `convert`, `extract`, `compare`, `context` e
 `check-report` hanno una guida `--help` e output strutturato `--json`.

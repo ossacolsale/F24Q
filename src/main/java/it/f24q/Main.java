@@ -36,7 +36,8 @@ public final class Main {
     private static final String LEGEND = """
             Stati: implemented = adapter disponibile; locally-validated = verificato in F24Q;
             externally-validated = esito ufficiale attestato; experimental-historical = specifica storica;
-            blocked = formato indisponibile. 'not-run' indica controllo esterno non eseguito.
+            blocked = formato indisponibile. 'sample-passed' indica un campione del profilo superato,
+            'not-run' indica controllo esterno del profilo non eseguito.
             """.strip();
 
     public static void main(String[] args) {

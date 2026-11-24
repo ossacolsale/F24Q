@@ -28,7 +28,8 @@ final class F24A0 implements FormatAdapter {
         this.intermediary = intermediary;
         spec = new FormatSpec(intermediary ? "f24a0-intermediario-2015" : "f24a0-contribuente-2015",
                 "2015/33665 · allegato " + (intermediary ? "2" : "1"), "experimental-historical",
-                "not-run", "import/export", "Modello A; ER, RG e EL; convalida AdE pendente", 8 * 1024 * 1024);
+                "sample-passed", "import/export",
+                "Modello A, ER/RG/EL. Convalida del profilo pendente", 8 * 1024 * 1024);
     }
 
     @Override public FormatSpec spec() {
