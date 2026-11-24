@@ -48,6 +48,12 @@ final class PdfAcroForm implements FormatAdapter {
         fields(options, "mappa PDF", "campi");
         JsonNode mapping = options.path("campi");
         if (!mapping.isObject() || mapping.isEmpty()) {
+            if (options.isEmpty()) {
+                try (var document = Loader.loadPDF(bytes)) {
+                    Conversion known = PdfSemplificato.readIfKnown(document);
+                    if (known != null) return known;
+                }
+            }
             throw error("MISSING_PDF_MAPPING", "campi", "Serve --map con una mappa AcroForm esplicita");
         }
         if (mapping.size() > 400) {

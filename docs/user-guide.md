@@ -4,7 +4,7 @@ Da una copia del repository con Java 17 e Maven:
 
 ```bash
 mvn package
-JAR=target/f24q-1.0.0-rc.2.jar
+JAR=target/f24q-1.0.0-rc.3.jar
 java -jar "$JAR" formats
 java -jar "$JAR" convert --help
 ```
@@ -106,7 +106,7 @@ java -jar "$JAR" convert qr-text prova-qr.txt pdf-demo demo.pdf
 java -jar "$JAR" convert pdf-demo demo.pdf json da-pdf.json --json
 ```
 
-Un AcroForm esterno richiede `--map mappa.json`. La mappa associa il nome
+Un AcroForm esterno richiede `--map mappa.json`, salvo il [layout Genzano riconosciuto](rc3.md#semplificato-editabile). La mappa associa il nome
 completo di ciascun campo PDF a un percorso F24Q e a un tipo.
 L'esempio mostra una voce della mappa:
 
@@ -149,3 +149,19 @@ verificata causano un rifiuto. I limiti e gli esempi sono nel
 `check-report` hanno una guida `--help` e output strutturato `--json`.
 I codici di uscita sono 0 per successo, 2 per errore, 3 per confronto
 fiscale con differenze. Gli output esistenti sono protetti da sovrascrittura.
+
+
+## XML e conversione multipla
+
+```bash
+java -jar "$JAR" convert json examples/f24a0-contribuente.json xml delega.xml
+java -jar "$JAR" batch auto fornitura.f24 risultati
+java -jar "$JAR" batch json-batch deleghe.json risultati-parziali --partial
+```
+
+`batch` scrive un QR PNG e un PDF demo per delega, più `manifest.json`.
+La modalità rigorosa pubblica la directory solo quando tutte le
+conversioni riescono. Con `--partial` il manifest riporta gli indici
+riusciti e quelli falliti. Un tracciato sorgente strutturalmente
+invalido va risolto prima dell'estrazione. Per i formati telematici
+`context` conserva separatamente il contesto. [Schemi e API](rc3.md#xml-e-api)

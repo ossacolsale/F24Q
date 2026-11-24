@@ -62,3 +62,10 @@ descritte nelle [fonti](sources.md).
 Il prototipo Python, la modulistica storica, la documentazione del benchmark
 e gli artefatti di collaudo restano consultabili nella revisione
 [9a46384](https://github.com/ossacolsale/F24Q/tree/9a46384).
+
+## Versione candidata 1.0.0-rc.3
+
+Il [collaudo rc.3](rc3.md) aggiunge la batteria AdE deterministica,
+lo scambio XML/JSON/QR, il batch e la verifica delle copie Genzano.
+Il 24 novembre 2026 la build Maven con corpus e PDF sintetico Genzano
+ha eseguito 32 test, tutti superati.

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "contribuente": {
+    "codiceFiscale": "SNTSMP80A42H501J",
+    "cognome": "SINTETICO",
+    "nome": "ESEMPIO",
+    "sesso": "F",
+    "dataNascita": "1980-01-02",
+    "comuneNascita": "ROMA",
+    "provinciaNascita": "RM"
+  },
+  "dataVersamento": "2026-12-16",
+  "righe": [
+    {
+      "sezione": "ER",
+      "codiceTributo": "4001",
+      "annoRiferimento": "2025",
+      "debitoCentesimi": 13916,
+      "rateazioneMeseRif": "0101"
+    },
+    {
+      "sezione": "ER",
+      "codiceTributo": "4001",
+      "annoRiferimento": "2024",
+      "debitoCentesimi": 34083,
+      "rateazioneMeseRif": "0101"
+    },
+    {
+      "sezione": "ER",
+      "codiceTributo": "4001",
+      "annoRiferimento": "2023",
+      "debitoCentesimi": 30139,
+      "rateazioneMeseRif": "0101"
+    },
+    {
+      "sezione": "ER",
+      "codiceTributo": "4001",
+      "annoRiferimento": "2022",
+      "debitoCentesimi": 62104,
+      "rateazioneMeseRif": "0101"
+    },
+    {
+      "sezione": "ER",
+      "codiceTributo": "4001",
+      "annoRiferimento": "2021",
+      "debitoCentesimi": 53800,
+      "rateazioneMeseRif": "0101"
+    },
+    {
+      "sezione": "RG",
+      "codiceTributo": "3801",
+      "annoRiferimento": "2025",
+      "debitoCentesimi": 32580,
+      "rateazioneMeseRif": "0101",
+      "codiceEnte": "12"
+    },
+    {
+      "sezione": "RG",
+      "codiceTributo": "3801",
+      "annoRiferimento": "2024",
+      "debitoCentesimi": 69520,
+      "rateazioneMeseRif": "0101",
+      "codiceEnte": "12"
+    },
+    {
+      "sezione": "RG",
+      "codiceTributo": "3801",
+      "annoRiferimento": "2023",
+      "debitoCentesimi": 62142,
+      "rateazioneMeseRif": "0101",
+      "codiceEnte": "12"
+    },
+    {
+      "sezione": "EL",
+      "codiceTributo": "3918",
+      "annoRiferimento": "2026",
+      "debitoCentesimi": 69855,
+      "numeroImmobili": 1,
+      "saldo": true,
+      "codiceEnte": "H501"
+    },
+    {
+      "sezione": "EL",
+      "codiceTributo": "3918",
+      "annoRiferimento": "2026",
+      "debitoCentesimi": 46652,
+      "numeroImmobili": 1,
+      "saldo": true,
+      "codiceEnte": "F205"
+    }
+  ],
+  "saldoFinaleCentesimi": 474791
+}

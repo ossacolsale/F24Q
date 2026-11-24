@@ -217,7 +217,17 @@ final class PdfDemo {
         stream.setNonStrokingColor(WARNING);
         drawText(stream, bold, 15, 56, height - 56, "F24Q - Documento dimostrativo");
         stream.setNonStrokingColor(Color.BLACK);
-        drawText(stream, font, 10, 56, height - 74, "Stampa A4 fronte-retro al 100%, lato lungo.");
+        drawText(stream, font, 10, 56, height - 74, "NON PAGABILE - Stampa A4 fronte-retro al 100%, lato lungo.");
+        float length = 100 * MM;
+        stream.setLineWidth(0.5f);
+        stream.moveTo(56, 56);
+        stream.lineTo(56 + length, 56);
+        for (float x : new float[]{56, 56 + length}) {
+            stream.moveTo(x, 53);
+            stream.lineTo(x, 59);
+        }
+        stream.stroke();
+        drawText(stream, font, 9, 56, 66, "Riferimento di stampa: 100 mm tra le tacche");
         float side = (matrix.getWidth() + 2 * Qr.QUIET) * MODULE;
         float left = (width - side) / 2;
         float top = height - 125;

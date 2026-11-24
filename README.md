@@ -1,15 +1,10 @@
 # F24Q
 
 CLI Java 17 offline per convertire le deleghe F24 semplificate tra QR, JSON
-e PDF dimostrativi. La versione `1.0.0-rc.2` aggiunge profili bidirezionali
-**storici e sperimentali** F24A0 2015 e CBI F4 6.15, e l'import di AcroForm
-con una mappa esplicita. `pdf-f24` importa il layout digitale di Tax Automation Lab
-verificato nel corpus esterno. Il protocollo QR F24Q v1 conserva i vettori esistenti.
-
-I profili telematici hanno test locali. Il modulo autonomo AdE 7.4.6 ha
-superato il controllo su un campione sintetico per profilo F24A0. La convalida
-dei profili e le verifiche con gli istituti restano aperte. F24Q lavora su
-file locali e il PDF demo riporta la dicitura di non pagabilità.
+XML e PDF dimostrativi. La versione `1.0.0-rc.3` include batch, API Java,
+importazione del semplificato editabile Genzano e collaudo automatico AdE.
+Il QR conserva il protocollo candidato v1. I profili F24A0 e CBI rimangono
+storici e sperimentali. Gli esiti AdE riguardano i singoli campioni.
 
 ## Avvio
 
@@ -18,7 +13,7 @@ Il JAR risultante funziona offline.
 
 ```bash
 mvn package
-JAR=target/f24q-1.0.0-rc.2.jar
+JAR=target/f24q-1.0.0-rc.3.jar
 java -jar "$JAR" formats
 java -jar "$JAR" convert json examples/f24a0-contribuente.json qr-text prova-qr.txt
 java -jar "$JAR" convert qr-text prova-qr.txt f24a0-contribuente-2015 prova.f24
@@ -27,6 +22,7 @@ java -jar "$JAR" convert f24a0-contribuente-2015 prova.f24 qr-png ritorno.png
 
 ## Documentazione
 
+- [rc.3, API, schemi, collaudo e stampa](docs/rc3.md)
 - [Guida con esempi, forniture multiple e PDF](docs/user-guide.md)
 - [Specifica candidata F24Q v1](docs/protocol.md)
 - [Matrice di interoperabilità](docs/interoperability-matrix.md)

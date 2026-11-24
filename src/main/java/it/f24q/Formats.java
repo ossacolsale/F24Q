@@ -29,6 +29,7 @@ final class Formats {
                     input -> PdfDemo.render(input.single(), Wire.encode(input.single()))),
             new PdfAcroForm(),
             new PdfFlat(),
+            new F24Xml(),
             simple("json", "F24Q v1", Payload.MAX_JSON, bytes -> initial(bytes) == '{',
                     bytes -> Conversion.single(Payload.parse(bytes)), input -> json(input.single())),
             simple("json-batch", "Array F24Q v1", MAX_MEDIA, bytes -> initial(bytes) == '[',
