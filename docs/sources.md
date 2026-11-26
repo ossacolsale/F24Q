@@ -6,6 +6,4 @@ riporta le direzioni effettivamente disponibili. Le modalità di acquisizione
 e i tentativi di esecuzione del validatore F24A0 sono registrati nella
 [procedura di convalida](official-validation.md).
 
-Il template incluso deriva dal download AdE del 22 novembre 2026. I diritti e le
-attribuzioni del documento restano dei rispettivi titolari. La release
-candidata usa il template come base grafica del solo PDF dimostrativo.
+Il modello statico AdE acquisito il 22 novembre 2026 è conservato nel checkout per riprodurre i collaudi. Il pacchetto distribuibile carica su richiesta una copia verificata localmente. [Provenienza e condizioni dei materiali](dependencies.md)

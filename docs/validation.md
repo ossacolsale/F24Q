@@ -1,5 +1,50 @@
 # Verifiche
 
+## Consolidamento software 1.0.0 · 26 novembre 2026
+
+Il maintainer ha riferito che nello stressogeno reale il QR doveva superare di molto i bordi del mirino rc.5. La nuova anteprima usa tutto il video con proporzioni conservate. Le letture complete e i tentativi centrali elaborano le dimensioni native del video. La scena resta interamente visibile anche durante il tentativo centrale.
+
+| Controllo locale | Esito |
+|---|---|
+| Maven con corpus e fixture Genzano | 37 test Java superati, zero saltati. Include PDF sintetici compilati, PDF Tax Automation Lab, confronti delle copie, vettori storici e rifiuti. |
+| Python | 5 test superati sul server statico e sugli strumenti di controllo. |
+| Firefox 146.0.1, Playwright 1.58.2 | 2 test web superati. Nove scene da 1920 × 1080 hanno restituito l’intero testo con i percorsi fotocamera e foto, inclusi simboli di 1064 e 1040 pixel ai bordi. Il caso stressogeno al bordo richiede un ulteriore tentativo fotografico a 1050 pixel. |
+| Ciclo acquisizione e scambio | In un flusso video sintetico un QR estraneo e uno con prefisso valido ma dati corrotti sono seguiti da una delega valida e la traccia viene chiusa all’acquisizione. PNG, testo, XML e JSON riletti da Java. Verificate revisione, importi oltre 2⁵³, errori di inserimento e assenza di richieste remote della pagina. |
+| Distribuzione estratta | Verificati SHA-256 di ogni file e sei confronti integrali con gli originali (due deleghe × PNG, testo QR e XML). Il profilo PDF richiede il fondo giusto e rifiuta copie assenti o diverse. Il server HTTPS dell’archivio ha servito nove risorse identiche ai file e ha respinto tre percorsi non pubblici. |
+| Allegati e licenze | Verificati i riferimenti interni e le ancore Markdown, la corrispondenza tra campi, tipi e obbligatorietà dei due schemi, le fixture JSON/XML e le risorse SVG. Controllate visivamente le due pagine PDF e la copertina. |
+| Controllo dei materiali | Esaminati l’elenco esplicito dei file, la provenienza delle fixture e il JAR annidato. Ricercati chiavi private, certificati, token riconoscibili e coordinate bancarie italiane. L’unica coordinata in chiaro rilevata appartiene al generatore di test con identificativi bancari a zero. Le firme testuali e la revisione della provenienza hanno portata circoscritta. |
+
+Per riprodurre dal checkout eseguire i comandi seguenti. Per includere i test esterni nella build Maven, usare le proprietà indicate nel [corpus](external-corpus.md) e nel [collaudo Genzano](rc3.md#semplificato-editabile). Playwright richiede Firefox nella versione del lockfile. La CI installa il browser e verifica il pacchetto senza pubblicarlo.
+
+```sh
+mvn package
+python3 -m unittest discover -s scripts/tests
+npm ci --ignore-scripts --prefix web
+npm test --prefix web
+python3 scripts/assembla-release.py
+(cd target && sha256sum -c f24q-1.0.0.sha256)
+```
+
+Lo ZIP contiene un JAR eseguibile e un’app web già pronta. Per ricompilare Java usare il checkout completo. Dopo l’estrazione `sha256sum -c SHA256SUMS` verifica i singoli file. Il kit in `output/pdf/f24q-1.0.0/` contiene i due QR e fogli HTML stampabili al 100%. Il maintainer può riusare direttamente i due PDF già stampati della rc.5.
+
+### Ultimo collaudo su smartphone
+
+1. Sul computer avvia `python3 scripts/serve-web.py --bind 192.168.1.10 --port 8443`, sostituendo l’IP LAN coperto dal certificato. Sul telefono apri l’URL HTTPS indicato, ricarica la pagina e scegli **Attiva fotocamera**.
+2. Acquisisci dal vivo prima il normale, poi lo stressogeno. Avvicinati lentamente mantenendo tutto il bordo bianco, attendi la messa a fuoco e limita riflessi e movimento. Per ciascuno verifica le dieci righe e salva il JSON come `normale-letto.json` e `stress-letto.json`. Annota telefono, browser, supporto, numero di tentativi ed esito. Una foto riuscita dopo un insuccesso dal vivo va registrata separatamente.
+3. Copia i due JSON sul computer. Dalla radice del pacchetto esegui il confronto integrale qui sotto in una shell POSIX. La CLI valida ogni documento e lo riscrive in forma canonica. Il comando deve stampare due conferme, inclusi i campi facoltativi e la provenienza. Registra eventuali difficoltà d’inquadratura prima di autorizzare tag e pubblicazione.
+
+```sh
+staging=$(mktemp -d)
+verifica() {
+  java -jar target/f24q-1.0.0.jar convert json "$2" json "$staging/$1-atteso.json" &&
+  java -jar target/f24q-1.0.0.jar convert json "$3" json "$staging/$1-letto.json" &&
+  cmp "$staging/$1-atteso.json" "$staging/$1-letto.json" &&
+  echo "$1 verificato integralmente"
+}
+verifica normale examples/f24-semplificato-10.json normale-letto.json &&
+verifica stress src/test/resources/it/f24q/stress.json stress-letto.json
+```
+
 ## Versione candidata 1.0.0-rc.2
 
 Il 22 novembre 2026, con Java 17 e Maven 3.9.12, `mvn clean verify` e

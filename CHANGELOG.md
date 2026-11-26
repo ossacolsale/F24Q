@@ -1,0 +1,19 @@
+# Evoluzione di F24Q
+
+## Software 1.0.0 · note per la release
+
+Una proposta aperta per rappresentare una delega F24 semplificata in un QR. Enti e gestionali possono produrre e leggere autonomamente i simboli. Il software comprende un lettore e compilatore web offline, una CLI Java e un kit per il confronto su carta e schermo.
+
+- La specifica v1 riunisce il dizionario dei campi, i limiti numerici, le procedure di rifiuto e un esempio IMU verificabile. Prefisso, schema e formato dei QR prodotti in precedenza restano compatibili.
+- L’anteprima mobile mostra l’intero fotogramma. La scansione prosegue dopo un QR estraneo, gli importi si compilano in euro con virgola e la revisione precede l’esportazione.
+- Lo ZIP comprende schemi, vettori, materiale per integratori e una presentazione istituzionale. I test di stampa usano due deleghe sintetiche. Per i profili che richiedono il fondo AdE, il JAR usa una copia locale verificata per hash.
+- CBI e F24A0 storici restano disponibili per prove offline. I canali correnti, il pagamento e l’autenticazione del mittente esulano dalle capacità della release.
+
+Stato al 26 novembre 2026: pacchetto predisposto per il riscontro finale del maintainer. [Esiti e procedura mobile](docs/validation.md) · [Licenze](LICENSE.md)
+
+## Evidenze delle versioni candidate
+
+- [rc.5 · acquisizione adattiva e ispezione CBI](docs/rc5.md)
+- [rc.4 · browser offline, import PDF e collaudi](docs/rc4.md)
+- [rc.3 · schemi, API e controlli AdE](docs/rc3.md)
+- [Versioni precedenti e verifiche di stampa](docs/validation.md)

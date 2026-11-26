@@ -58,3 +58,7 @@ Non sarebbe automaticamente un modello valido per pagamenti: adozione e impiego
 andrebbero valutati separatamente con i soggetti competenti e le fonti normative
 vigenti. L'attuale studio conserva la modulistica acquisita e produce allegati
 quando non trova una configurazione interna compatibile con i vincoli.
+
+## Consolidamento 1.0.0
+
+Il formato wire v1 e i suoi vettori storici sono congelati. La presentazione in euro appartiene al solo editor. La fotocamera espone tutto il fotogramma e conserva il campionamento adattivo. Il fondo AdE rimane disponibile per confronti locali tramite copia verificata per SHA-256. Il kit distribuibile stampa due allegati autonomi senza riprodurre il modulo. [Specifica](protocol.md) · [Condizioni dei materiali](dependencies.md)

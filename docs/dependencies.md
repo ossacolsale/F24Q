@@ -22,23 +22,10 @@ e non è richiesto dal dimostratore.
 | `web/vendor/qrcode.mjs` | [qrcode-generator 2.0.4](https://www.npmjs.com/package/qrcode-generator/v/2.0.4), `dist/qrcode.mjs`, SHA-256 `ea91d7118a5395289170da848b7c6758b996163bfbccf312591ab65a4911b7c0` | [MIT](../web/vendor/qrcode.LICENSE.txt) |
 | Playwright | [Lockfile dei test](../web/package-lock.json) | Apache-2.0 |
 
-## Licenze da deliberare prima della release stabile
+## Materiale originale e opere di terzi
 
-Il repository non contiene una licenza dichiarata per il codice o
-per la specifica F24Q. Per il software originale, Apache-2.0 è una
-scelta da sottoporre al titolare, compatibile con il riuso delle
-dipendenze principali e con avvisi di copyright, attribuzioni e
-concessione in materia di brevetti. Per la specifica e la
-documentazione originali, valutare CC BY 4.0 per rendere esplicito
-il riuso con attribuzione. Le due decisioni richiedono la conferma
-del titolare e degli eventuali altri aventi diritto.
+Software, schemi e fixture originali sono Apache-2.0. Specifica, testi e grafica originali sono CC BY 4.0. Le condizioni e le eccezioni sono nella [licenza del progetto](../LICENSE.md). La presentazione PDF incorpora sottoinsiemi dei font DejaVu. [Avvisi DejaVu](../LICENSES/DejaVu.txt)
 
-Il [registro delle fonti](format-specifications.md) identifica il
-modello statico AdE SHA-256
-`54d19bde466846da94579ef7bf7609e20f70146401e9fc3df324861461146167`.
-Il fondo è già incluso nella baseline del progetto e nel suo JAR.
-Il kit locale usa quel fondo nelle copie dimostrative. Prima di una
-distribuzione pubblica occorre chiarire i diritti di redistribuzione
-del template e delle copie derivate. Gli originali del corpus esterno
-e i JAR ministeriali restano esclusi dallo ZIP. Il [manifest del corpus](external-corpus.json)
-registra condizioni note, provenienza e hash.
+Il JAR conserva i LICENSE e NOTICE aggregati, incluse le condizioni per font e profili colore di PDFBox, gli avvisi FastDoubleParser e Schubfach e il testo Apache-2.0. Sono presenti anche i moduli transitivi Jackson, FontBox, pdfbox-io e Commons Logging (Apache-2.0). I componenti di test restano esterni al runtime.
+
+Il fondo AdE preesistente nel checkout ha SHA-256 `54d19bde466846da94579ef7bf7609e20f70146401e9fc3df324861461146167`. Il provvedimento attesta la disponibilità gratuita del modello sul sito dell’Agenzia. Non abbiamo verificato una licenza di ridistribuzione del PDF. JAR distribuibile, ZIP e archivi sorgente prodotti con `git archive` lo escludono. Il kit distribuibile usa esclusivamente allegati F24Q originali. Per il collaudo locale con il fronte dimostrativo si può indicare la copia identificata nel registro. I PDF esterni e i JAR ministeriali sono esclusi dalla distribuzione. [Registro dei formati e download del modello](format-specifications.md) · [Provvedimento 2012/74461, punto 1.2](https://def.finanze.it/DocTribFrontend/getContent.do?id=%7B178C882C-D254-4B2B-BD1A-A612976801B1%7D) · [Manifest del corpus](external-corpus.json)

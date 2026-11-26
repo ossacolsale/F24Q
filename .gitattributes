@@ -3,3 +3,6 @@ src/test/resources/it/f24q/*.txt text eol=lf
 *.f24 binary
 web/vendor/* -text
 web/vendor/jsqr.LICENSE.txt whitespace=-blank-at-eof
+src/main/resources/it/f24q/f24-demo-template.pdf export-ignore
+LICENSES/CC-BY-4.0.txt whitespace=-blank-at-eof
+LICENSES/DejaVu.txt whitespace=-blank-at-eol

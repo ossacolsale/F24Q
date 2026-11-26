@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><title>F24Q — Una proposta aperta per l’interoperabilità digitale delle deleghe F24</title>
+<style>
+@page { size:A4; margin:0 }
+* {box-sizing:border-box}
+body {margin:0;background:#ecefed;color:#183953;font:12pt/1.47 "DejaVu Sans",sans-serif}
+article {position:relative;width:210mm;min-height:297mm;margin:0 auto;background:white;padding:17mm 20mm 22mm;break-after:page}
+article:last-child {break-after:auto}
+header,footer {display:flex;align-items:center;justify-content:space-between;font-size:9pt}
+header {border-bottom:1.5pt solid #086861;padding-bottom:4mm}
+header img {width:31mm}
+h1,h2 {font-family:"DejaVu Serif",serif;font-weight:normal;line-height:1.13}
+h1 {font-size:27pt;margin:13mm 0 6mm}
+h2 {font-size:24pt;margin:13mm 0 6mm}
+h3 {color:#086861;margin:6mm 0 1mm;font-size:13pt}
+p {margin:0 0 3mm}
+.lead {font-size:14pt}
+ol {padding-left:7mm;margin:3mm 0}
+li {padding-left:2mm;margin-bottom:3mm}
+.box {border-left:3pt solid #086861;padding:3mm 5mm;background:#eef5f3;margin:6mm 0}
+footer {position:absolute;bottom:13mm;left:20mm;right:20mm;border-top:1px solid #a5b8ba;padding-top:3mm}
+a {color:#086861}
+@media print {body {background:white} article {margin:0}}
+</style>
+<article>
+<header><img src="../web/brand/logo.svg" alt="F24Q"><span>Proposta di interoperabilità · novembre 2026</span></header>
+<h1>Una proposta aperta per l’interoperabilità digitale delle deleghe F24</h1>
+<p class="lead">Un comune che ha già calcolato un tributo può consegnare al cittadino i dati del modello semplificato anche in un QR leggibile offline.</p>
+<h3>Il costo di una seconda compilazione</h3>
+<p>Chi riceve un F24 precompilato spesso deve copiare codice fiscale, tributo, anno e importo in un altro sistema. Un solo zero omesso può cambiare il riferimento. Anche imprese e studi professionali devono ricontrollare informazioni già disponibili in forma digitale.</p>
+<h3>Dal comune al contribuente</h3>
+<ol>
+<li>Il gestionale del comune prepara la delega e genera un QR dalla specifica pubblica. Può stamparlo su un allegato distinto dal modello. Tutto avviene presso l’ente, senza un intermediario F24Q.</li>
+<li>Il contribuente acquisisce il QR, confronta i righi e il saldo con l’avviso ricevuto e controlla la provenienza attraverso un canale fidato.</li>
+<li>Una banca o un prestatore interessato potrebbe scrivere un proprio lettore e proporre la compilazione assistita nel proprio ambiente, per i soli casi ammessi dal canale. L’autorizzazione e il pagamento seguirebbero le procedure dell’intermediario.</li>
+</ol>
+<p class="box">Il flusso descritto è una proposta per un pilota. Il progetto oggi fornisce la specifica e due implementazioni di riferimento, senza integrazioni bancarie attive.</p>
+<footer><span>F24Q · Protocollo aperto per gli F24</span><span>1 / 2</span></footer>
+</article>
+<article>
+<header><img src="../web/brand/logo.svg" alt="F24Q"><span>Per enti, intermediari e produttori di software</span></header>
+<h2>Come sperimentare la proposta</h2>
+<p class="lead">Due organizzazioni possono sviluppare separatamente un produttore e un lettore, poi confrontare il documento ricostruito campo per campo.</p>
+<h3>Che cosa si può provare oggi</h3>
+<p>Il protocollo v1 trasporta una sola delega semplificata, fino a dieci righi nelle sezioni Erario, Regioni ed Enti locali. Preserva l’ordine, gli identificativi con zeri iniziali e gli importi in centesimi. Il lettore web e la CLI Java scambiano QR, JSON e XML. La CLI importa anche alcuni profili PDF documentati.</p>
+<h3>Quali garanzie offre la lettura</h3>
+<p>Il lettore controlla struttura, integrità dei dati e saldo. Chiunque disponga del QR può leggerne i dati fiscali. Mancano una firma del mittente e una prova della legittimità della richiesta. L’IBAN resta esterno al protocollo. La validità fiscale e la scelta del canale spettano ai soggetti competenti.</p>
+<h3>Un pilota con risultati confrontabili</h3>
+<ol>
+<li>Scegliere un caso sintetico del kit e generare il QR con il gestionale dell’ente, conservando il documento di partenza.</li>
+<li>Leggere lo stesso QR con un secondo sistema, da schermo e da carta. Verificare ogni campo, inclusi quelli assenti, e registrare dispositivo, tentativi ed eventuali rifiuti.</li>
+<li>Ripetere con il caso denso e il vettore danneggiato. Condividere risultati riproducibili e proposte tramite il repository, usando esclusivamente dati sintetici.</li>
+</ol>
+<p class="box">Il gruppo di progetto invita enti, intermediari e software house a contribuire con lettori indipendenti, prove di stampa e riscontri di accessibilità.</p>
+<p><a href="https://github.com/ossacolsale/F24Q">github.com/ossacolsale/F24Q</a> · <a href="https://github.com/ossacolsale/F24Q/blob/main/docs/protocol.md">Specifica F24Q v1</a></p>
+<footer><span>F24Q · Deleghe F24 semplificate</span><span>2 / 2</span></footer>
+</article>
+</html>

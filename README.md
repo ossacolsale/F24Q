@@ -1,63 +1,38 @@
-# F24Q
+<img src="web/brand/logo.svg" alt="F24Q" width="220">
 
-CLI Java 17 e dimostratore web per lavorare offline su deleghe F24
-semplificate. F24Q converte QR v1, JSON, XML e PDF con il motore Java.
-La rc.5 migliora l'acquisizione da smartphone e aggiunge l'ispezione CBI
-F4/EF, inclusi i righi Accise. I profili F24A0 e CBI restano storici e
-sperimentali. Il QR v1 rappresenta il F24 semplificato.
+# Protocollo aperto per gli F24
 
-## Avvio
+F24Q è una proposta aperta per scambiare tramite QR i dati di una delega **F24 semplificata**. Un comune può allegare il QR a un avviso IMU. Il cittadino, il suo professionista o un gestionale compatibile possono rileggere tributi, riferimenti e importi senza trascriverli.
 
-Servono Java 17 o successivo e Maven. Il primo build scarica le dipendenze.
-Il JAR risultante funziona offline.
+Il protocollo **v1** descrive una delega con un massimo di dieci righi ER, RG ed EL. Un ente può generare il QR e un terzo può leggerlo offline, senza un intermediario F24Q. Il versamento avviene separatamente sui canali ammessi. F24Q è indipendente dall’Agenzia delle Entrate e dai prestatori di pagamento.
 
-```bash
-mvn package
-JAR=target/f24q-1.0.0-rc.5.jar
-java -jar "$JAR" formats
-java -jar "$JAR" convert json examples/f24a0-contribuente.json qr-text prova-qr.txt
-java -jar "$JAR" convert qr-text prova-qr.txt f24a0-contribuente-2015 prova.f24
-java -jar "$JAR" convert f24a0-contribuente-2015 prova.f24 qr-png ritorno.png
+## Provalo con una delega sintetica
+
+Dal pacchetto estratto, con Java 17 o successivo, genera un QR e confronta i dati riletti con l’originale. Da un checkout dei sorgenti, esegui prima `mvn package`.
+
+```sh
+JAR=target/f24q-1.0.0.jar
+java -jar "$JAR" convert json examples/f24-semplificato.json qr-png imu.png
+java -jar "$JAR" compare json examples/f24-semplificato.json qr-png imu.png
 ```
 
-Avvia il dimostratore HTTPS con Python 3.14. Per impostazione predefinita
-ascolta su `127.0.0.1:8443` e usa la coppia TLS già disponibile in
-`${XDG_CONFIG_HOME:-$HOME/.config}/f24q/tls/`.
+Nel browser puoi acquisire il PNG, compilare il semplificato, verificare i dati ed esportare QR, JSON o XML. Per una prova sul computer, dalla radice del pacchetto avvia il server qui sotto e apri `http://127.0.0.1:8000/`. Per lo smartphone usa il server HTTPS descritto nella guida. [Guida utente](docs/user-guide.md)
 
-```bash
-python3 scripts/serve-web.py
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Per il telefono, indica esplicitamente l'IP LAN del computer e apri dal
-telefono l'indirizzo HTTPS corrispondente. Il certificato deve essere già
-attendibile sul telefono e includere quell'IP nel SAN. Puoi impostare i
-percorsi esterni con `--cert` e `--key`.
+## Scegli il percorso
 
-```bash
-python3 scripts/serve-web.py --bind 192.168.1.10 --port 8443
-```
+| A chi serve | Dove iniziare |
+|---|---|
+| Cittadini, imprese e studi | [Acquisire, compilare e verificare una delega](docs/user-guide.md) |
+| Comuni, banche e software house | [Proposta per un pilota · PDF di due pagine](docs/presentazione.pdf) |
+| Sviluppatori | [Specifica v1 con esempio completo](docs/protocol.md) · [Integrazione, schemi e vettori](docs/integration-guide.md) |
+| Chi valuta un’adozione | [Capacità verificate e profili sperimentali](docs/interoperability-matrix.md) · [Sicurezza](docs/security.md) · [Collaudi](docs/validation.md) |
 
-Se la coppia è ancora nella cartella del progetto, trasferiscila
-senza sovrascrivere i file già presenti. Su Linux, dalla radice del repo:
+La CLI Java e l’applicazione web sono implementazioni di riferimento. La CLI offre anche import da profili PDF specifici. I tracciati telematici storici restano sperimentali e lo sviluppo è sospeso. L’IBAN è escluso dal QR. Chi riceve il QR può leggerne i dati fiscali e deve verificare la provenienza della delega.
 
-```bash
-tls="${XDG_CONFIG_HOME:-$HOME/.config}/f24q/tls"
-install -d -m 700 -- "$tls"
-chmod 700 -- "$tls"
-chmod 600 -- key.pem
-mv -n -- cert.pem key.pem "$tls/"
-```
+**Per contribuire**, apri una issue o una pull request con un esempio sintetico, versione del lettore, esito atteso ed esito osservato. Sono particolarmente utili confronti con altri encoder, lettori e dispositivi. [Licenze](LICENSE.md) · [Changelog](CHANGELOG.md)
 
-## Documentazione
-
-- [rc.3, API e schemi](docs/rc3.md)
-- [Collaudo, lettura da telefono e kit rc.5](docs/rc5.md)
-- [Ispezione CBI e lettura Accise](docs/cbi-ispezione.md)
-- [Guida con esempi, forniture multiple e PDF](docs/user-guide.md)
-- [Specifica candidata F24Q v1](docs/protocol.md)
-- [Matrice di interoperabilità](docs/interoperability-matrix.md)
-- [Corpus esterno e riproduzione del collaudo](docs/external-corpus.md)
-- [Registro delle specifiche](docs/format-specifications.md)
-- [Corrispondenza dei campi e limiti](docs/field-mapping.md)
-- [Procedura di convalida ufficiale](docs/official-validation.md)
-- [Verifiche e prove di stampa](docs/validation.md)
+**English.** F24Q is an open, offline protocol for exchanging one simplified Italian F24 tax form through a QR code. Public bodies and software vendors can implement both ends independently. The Java and browser tools read and write the same data. Payment, authentication and acceptance by a payment provider are outside the protocol. [Integrator guide](docs/integration-guide.md)
