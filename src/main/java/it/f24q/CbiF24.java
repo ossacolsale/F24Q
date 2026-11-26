@@ -14,7 +14,7 @@ import static it.f24q.Telematic.*;
 /** Profilo storico, sezione 7.1 CBI-F24-001 v6.15. */
 final class CbiF24 implements FormatAdapter {
     static final String ID = "cbi-f24-f4-2015";
-    private static final int WIDTH = 120;
+    static final int WIDTH = 120;
     private static final DateTimeFormatter YMD = DateTimeFormatter.BASIC_ISO_DATE;
     private static final FormatSpec SPEC = new FormatSpec(ID, "CBI-F24-001 6.15 · F4/EF",
             "experimental-historical", "not-run", "import/export",
@@ -167,7 +167,7 @@ final class CbiF24 implements FormatAdapter {
         batch.delegations().forEach(FiscalChecks::validate);
     }
 
-    private static String lineSeparator(byte[] input) {
+    static String lineSeparator(byte[] input) {
         return input.length > WIDTH + 1 && input[WIDTH] == '\r' && input[WIDTH + 1] == '\n' ? "\r\n" : "";
     }
 

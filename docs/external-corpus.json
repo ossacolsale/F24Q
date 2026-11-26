@@ -202,6 +202,13 @@
       "redistribuzione": "solo acquisizione locale"
     }
   ],
+  "versioniControlloF24A0": {
+    "7.4.8": {
+      "sha256": "10139d842cf63665d76a38c370cbf2cfa407af49fbef91647da32a4cfce7a987",
+      "dataVersione": "2026-11-25",
+      "sha256Indice": "6b8c81bc5028a62b5d40df60402116c72e7900661b8a355671e877139a23afc1"
+    }
+  },
   "artefattiTal": [
     {
       "file": "tal-demo-0.pdf",

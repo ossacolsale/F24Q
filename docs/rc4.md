@@ -125,7 +125,7 @@ java -jar "$JAR" convert qr-text target/piatto-prova.txt f24a0-contribuente-2015
 
 ```bash
 mvn package
-python3 scripts/assembla-rc4.py
+python3 scripts/assembla-rc4.py  # nella revisione 6c48cb7 della rc.4
 ```
 
 Il comando crea `output/pdf/f24q-rc.4/` e

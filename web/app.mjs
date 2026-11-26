@@ -1,5 +1,5 @@
 import {decodeQR, encodeQR, parseJSON, parseXML, rowShape, scalarIsInteger, shape, toJSON, toXML, validate} from './protocol.mjs';
-import {drawQR, sample, scanImage} from './qr-image.mjs';
+import {drawQR, sampler, scanFrame, scanImage} from './qr-image.mjs';
 
 const $ = id => document.getElementById(id);
 const names = {
@@ -14,6 +14,9 @@ const names = {
 };
 const title = key => names[key] ?? key[0].toUpperCase() + key.slice(1).replace(/[A-Z]/g, c => ' ' + c.toLowerCase());
 let recovered, encoded, camera, timer, cameraVersion = 0, request = 0;
+let cameraSettings = {};
+let cameraAdjustments = Promise.resolve();
+const videoPreferences = {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1080}};
 
 function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -109,9 +112,46 @@ function stopCamera() {
     clearTimeout(timer);
     camera?.getTracks().forEach(track => track.stop());
     camera = undefined;
+    cameraSettings = {};
     $('video').srcObject = null;
-    $('video').hidden = true;
+    $('camera-preview').hidden = true;
+    $('torch').hidden = true;
+    $('torch').setAttribute('aria-pressed', 'false');
+    $('zoom-control').hidden = true;
     $('camera').textContent = 'Attiva fotocamera';
+}
+
+function adjustCamera(change, version = cameraVersion) {
+    cameraAdjustments = cameraAdjustments.then(async () => {
+        if (version !== cameraVersion || !camera) return;
+        const track = camera.getVideoTracks()[0];
+        const settings = {...cameraSettings, ...change};
+        try {
+            await track.applyConstraints({...videoPreferences, advanced: [settings]});
+            if (version !== cameraVersion) return;
+            const active = track.getSettings();
+            cameraSettings = settings;
+            $('torch').setAttribute('aria-pressed', String(active.torch ?? settings.torch ?? false));
+            if (Number.isFinite(active.zoom)) $('zoom').value = active.zoom;
+        } catch {
+            if (version === cameraVersion) status('Regolazione della fotocamera non disponibile.', true);
+        }
+    });
+}
+
+function showCameraControls(track, version) {
+    const caps = track.getCapabilities?.() ?? {};
+    $('torch').hidden = caps.torch !== true && !(Array.isArray(caps.torch) && caps.torch.includes(true));
+    const zoom = caps.zoom;
+    if (zoom && Number.isFinite(zoom.min) && Number.isFinite(zoom.max) && zoom.max > zoom.min) {
+        const input = $('zoom');
+        input.min = zoom.min;
+        input.max = zoom.max;
+        input.step = zoom.step > 0 ? zoom.step : 'any';
+        input.value = track.getSettings().zoom ?? zoom.min;
+        $('zoom-control').hidden = false;
+    }
+    if (caps.focusMode?.includes('continuous')) adjustCamera({focusMode: 'continuous'}, version);
 }
 
 async function toggleCamera() {
@@ -122,25 +162,31 @@ async function toggleCamera() {
     }
     $('camera').disabled = true;
     try {
-        const stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}}, audio: false});
+        const stream = await navigator.mediaDevices.getUserMedia({video: videoPreferences, audio: false});
         if (version !== cameraVersion) return stream.getTracks().forEach(track => track.stop());
         camera = stream;
         const video = $('video');
         video.srcObject = stream;
-        video.hidden = false;
+        $('camera-preview').hidden = false;
         await video.play();
         if (version !== cameraVersion) return;
-        status('Fotocamera attiva. Inquadra il codice.');
+        status('Fotocamera attiva. Tieni il QR al centro del riquadro.');
         $('camera').textContent = 'Ferma fotocamera';
+        const track = stream.getVideoTracks()[0];
+        showCameraControls(track, version);
+        track.addEventListener('ended', () => { if (version === cameraVersion) stopCamera(); });
+        const read = sampler();
+        let attempt = 0;
         const frame = () => {
             if (version !== cameraVersion) return;
             try {
-                const data = video.videoWidth && sample(video, video.videoWidth, video.videoHeight, 1050);
+                const data = video.videoWidth && video.videoHeight
+                    && scanFrame(read, video, video.videoWidth, video.videoHeight, attempt++);
                 if (data) {
                     stopCamera();
                     return acquire(() => decodeQR(data), 'QR');
                 }
-                timer = setTimeout(frame, 210);
+                timer = setTimeout(frame, attempt % 4 === 0 ? 360 : 210);
             } catch {
                 stopCamera();
                 status('Fotocamera non leggibile. Prova con una foto.', true);
@@ -280,15 +326,19 @@ $('paste').addEventListener('submit', event => {
     acquire(() => decodeQR($('qr-text').value), 'QR');
 });
 $('camera').addEventListener('click', toggleCamera);
+$('torch').addEventListener('click', () => adjustCamera({torch: $('torch').getAttribute('aria-pressed') !== 'true'}));
+$('zoom').addEventListener('change', () => adjustCamera({zoom: $('zoom').valueAsNumber}));
 window.addEventListener('pagehide', stopCamera);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopCamera(); });
-$('photo').addEventListener('change', event => {
+function acquireImage(event) {
     const file = event.target.files[0];
     event.target.value = '';
     if (!file) return;
     stopCamera();
     acquire(async () => decodeQR(await scanImage(file)), 'QR');
-});
+}
+$('photo').addEventListener('change', acquireImage);
+$('capture').addEventListener('change', acquireImage);
 $('data-file').addEventListener('change', event => {
     const file = event.target.files[0];
     event.target.value = '';

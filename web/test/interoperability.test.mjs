@@ -12,7 +12,7 @@ import {base45, crc32c, decodeQR, parseJSON, toJSON} from '../protocol.mjs';
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL('../..', import.meta.url));
-const jar = resolve(root, process.env.F24Q_JAR ?? 'target/f24q-1.0.0-rc.4.jar');
+const jar = resolve(root, process.env.F24Q_JAR ?? 'target/f24q-1.0.0-rc.5.jar');
 const sample = join(root, 'src/test/resources/it/f24q/stress.json');
 const web = join(root, 'web');
 const cli = (...args) => execFileSync('java', ['-jar', jar, ...args], {encoding: 'utf8', timeout: 25000});
@@ -71,6 +71,57 @@ test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Jav
         await page.goto(origin);
         if (process.env.F24Q_WEB_SCREENSHOT) await page.screenshot({path: process.env.F24Q_WEB_SCREENSHOT, fullPage: true});
 
+        const inputs = {};
+        for (const [name, source] of Object.entries({normale: join(root, 'examples/f24-semplificato-10.json'), stress: sample})) {
+            const path = join(temp, name + '.txt');
+            cli('convert', 'json', source, 'qr-text', path);
+            inputs[name] = (await readFile(path, 'utf8')).trimEnd();
+        }
+        const scanResults = await page.evaluate(async texts => {
+            const {drawQR, sampler, scanFrame, scanStill} = await import('/qr-image.mjs');
+            const read = sampler();
+            const cases = [
+                ['normale', 'integro', 650, 0, 0, 0, 0],
+                ['stress', 'integro', 620, 0, 0, 0, 0],
+                ['stress', 'ridotto', 302, 0, 0, 0, 0],
+                ['normale', 'inclinato', 470, 8, 0, 0, 0],
+                ['stress', 'sfocato', 530, 0, 0.8, 0, 0],
+                ['stress', 'luce ridotta', 530, 0, 0, 0.36, 0],
+                ['stress', 'decentrato', 350, 0, 0, 0, 520],
+            ];
+            return cases.map(([name, condition, size, angle, blur, dim, offset]) => {
+                const source = document.createElement('canvas');
+                drawQR(source, texts[name]);
+                const scene = document.createElement('canvas');
+                scene.width = 1920;
+                scene.height = 1080;
+                const ctx = scene.getContext('2d');
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, scene.width, scene.height);
+                ctx.save();
+                ctx.translate(scene.width / 2 + offset, scene.height / 2);
+                ctx.rotate(angle * Math.PI / 180);
+                if (blur) ctx.filter = 'blur(' + blur + 'px)';
+                ctx.drawImage(source, -size / 2, -size / 2, size, size);
+                ctx.restore();
+                if (dim) {
+                    ctx.fillStyle = 'rgba(30, 25, 20, ' + dim + ')';
+                    ctx.fillRect(0, 0, scene.width, scene.height);
+                }
+                const dimensions = [scene, scene.width, scene.height];
+                // Stessi pixel e stessa decodifica jsQR, con i limiti di campionamento della rc.4.
+                const oldCamera = read(...dimensions, 1050) === texts[name];
+                const oldPhoto = read(...dimensions, 1500) === texts[name];
+                const camera = [0, 1, 3].some(attempt => scanFrame(read, ...dimensions, attempt) === texts[name]);
+                const photo = scanStill(...dimensions) === texts[name];
+                return {name, condition, oldCamera, camera, oldPhoto, photo};
+            });
+        }, inputs);
+        console.log(JSON.stringify(scanResults));
+        assert.ok(scanResults.every(row => row.camera && row.photo));
+        assert.ok(scanResults.some(row => !row.oldCamera && row.camera));
+        assert.ok(scanResults.some(row => !row.oldPhoto && row.photo));
+
         const image = join(temp, 'java.png');
         const javaXml = join(temp, 'java.xml');
         cli('convert', 'json', sample, 'qr-png', image);
@@ -87,6 +138,11 @@ test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Jav
         const wire = await Promise.all([page.waitForEvent('download'), page.locator('#save-text').click()]).then(x => x[0]);
         await wire.saveAs(join(temp, 'js.txt'));
         cli('compare', 'json', sample, 'qr-text', join(temp, 'js.txt'));
+
+        await page.getByRole('button', {name: 'Acquisisci', exact: true}).click();
+        assert.equal(await page.locator('#capture').getAttribute('capture'), 'environment');
+        await page.locator('#capture').setInputFiles(image);
+        await page.getByText('CRC-32C e saldo verificati.').waitFor();
 
         await page.getByRole('button', {name: 'Acquisisci', exact: true}).click();
         await page.locator('#data-file').setInputFiles(javaXml);

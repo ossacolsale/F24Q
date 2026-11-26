@@ -228,6 +228,10 @@ final class InteroperabilityTest {
         assertEquals("000000000000000020", field(encoded, 5 * 122, 83, 18));
         assertEquals("000000000000123", field(encoded, 6 * 122, 17, 15));
         assertTrue(differences(data, adapter.read(encoded).single()).isEmpty());
+        var inspected = CbiInspection.inspect(java.util.Arrays.copyOf(encoded, encoded.length - 2), false);
+        assertEquals("compatibile-con-adapter-storico", inspected.at("/modelloV1/stato").asText());
+        assertEquals(-23, inspected.at("/deleghe/0/sezioni/RG/saldoDichiaratoCentesimi").asLong());
+        assertFalse(inspected.at("/contenitore/terminatoreFinale").asBoolean());
         ((ObjectNode) rows.get(1)).put("debitoCentesimi", 23);
         data.put("saldoFinaleCentesimi", 0);
         assertEquals("UNREPRESENTABLE", assertThrows(ConversionError.class, () ->

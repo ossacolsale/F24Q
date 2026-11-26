@@ -36,7 +36,7 @@ def limits():
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
 
-def parse_diagnostic(text, raw):
+def parse_diagnostic(text, raw, expected_version=VERSION):
     version = re.search(r'Pagamenti con Modello F24\s+(\d+\.\d+\.\d+)', text)
     raw_version = re.match(r"\s*F24A0 v\.(\d+\.\d+\.\d+) del ", raw)
     consistent = raw_version is not None and (version is None or version[1] == raw_version[1])
@@ -55,12 +55,12 @@ def parse_diagnostic(text, raw):
             r"pagamento(?: con 'F24 Telematico')? del (\d\d-\d\d-\d{4}) di EURO ([\d.]+),(\d\d)", text, re.I), 1)
     ]
     outcome = 'indeterminato'
-    if len(outcomes) == 1 and consistent and version[1] == VERSION:
+    if len(outcomes) == 1 and consistent and version[1] == expected_version:
         if outcomes[0].strip() == 'VALIDAZIONE OK' and not errors and 'ERRORE BLOCCANTE' not in text.upper():
             outcome = 'avvertimenti' if warnings else 'positivo'
         elif 'ERRORI BLOCCANTI' in outcomes[0]:
             outcome = 'negativo'
-    if not outcomes and consistent and version[1] == VERSION and re.match(
+    if not outcomes and consistent and version[1] == expected_version and re.match(
             r"^\+>\*\*\* Controllo F24 Telematici \*\*\*(File non completo, mancano i dati di riepilo"
             r"|Dati anagrafici del fornitore mancanti\.)", text):
         outcome = 'negativo'
@@ -94,7 +94,7 @@ def verified_cache(path, work, key):
         if any(digest(data) != result['evidenze'][name] for name, data in evidence.items()):
             return None
         replay = parse_diagnostic(evidence['output.wri'].decode('iso-8859-1'),
-                                  evidence['output.dgn'].decode('iso-8859-1'))
+                                  evidence['output.dgn'].decode('iso-8859-1'), key['versioneAttesa'])
         if replay['esito'] == 'indeterminato' or any(result.get(k) != v for k, v in replay.items()):
             return None
         return dict(replay, chiave=key, directory=name, evidenze=result['evidenze'], cache=True)
@@ -117,10 +117,19 @@ class Oracle:
         self.env = dict(PATH=os.defpath, TZ='Europe/Rome', LC_ALL='C.UTF-8', HOME=str(self.work))
         manifest = json.loads((ROOT / 'docs/external-corpus.json').read_text())
         expected = {source['file']: source for source in manifest['fonti'] if source['file'] in JARS}
+        module = read(jars / JARS[0])
+        module_hash = digest(module)
+        version = VERSION
+        if module_hash != expected[JARS[0]]['sha256']:
+            versions = manifest['versioniControlloF24A0']
+            version = next((v for v, info in versions.items() if info['sha256'] == module_hash), None)
+            if version is None:
+                raise ValueError(f'Hash del JAR ufficiale non riconosciuto: {JARS[0]}')
+            expected[JARS[0]] = dict(expected[JARS[0]], sha256=module_hash, dati=f'Modulo {version}')
         self.private = tempfile.TemporaryDirectory(prefix='jar-', dir=self.work)
         self.jar_dir = Path(self.private.name)
         for name in JARS:
-            data = read(jars / name)
+            data = module if name == JARS[0] else read(jars / name)
             if digest(data) != expected[name]['sha256']:
                 raise ValueError(f'Hash del JAR ufficiale non riconosciuto: {name}')
             (self.jar_dir / name).write_bytes(data)
@@ -130,11 +139,11 @@ class Oracle:
                               name + '.signer.log')
             if signature[0] or signer[0] or 'jar verified' not in signature[1] or SIGNER not in signer[1]:
                 raise ValueError(f'Firma SOGEI del JAR non verificata: {name}')
-        status, version = self.run('java', ['-version'], self.jar_dir, 'version.log')
+        status, java_version = self.run('java', ['-version'], self.jar_dir, 'version.log')
         if status:
             raise ValueError('Versione Java non verificata')
-        self.identity = dict(modalita='solo-diagnostico', versioneAttesa=VERSION, interprete=INTERPRETER,
-                             ambiente=dict(java=version.strip(), binario=str(self.tools['java']),
+        self.identity = dict(modalita='solo-diagnostico', versioneAttesa=version, interprete=INTERPRETER,
+                             ambiente=dict(java=java_version.strip(), binario=str(self.tools['java']),
                                            sistema=list(os.uname())[0:3:2], architettura=os.uname().machine,
                                            locale='it_IT', codifica='ISO-8859-1', tz=self.env['TZ']),
                              jar=expected, firmaSogei=SIGNER)
@@ -164,7 +173,7 @@ class Oracle:
             rendered, _ = self.run('java', java + ['finanze.BQJCB102.generale.MakeDgn', 'output.dgn'],
                                    directory, 'interprete.log')
             result = parse_diagnostic(read(directory / 'output.wri').decode('iso-8859-1'),
-                                      read(directory / 'output.dgn').decode('iso-8859-1'))
+                                      read(directory / 'output.dgn').decode('iso-8859-1'), key['versioneAttesa'])
             if status or rendered or list(directory.glob('*.dcm')):
                 result.update(esito='indeterminato', motivo='Errore di esecuzione o output inatteso')
         except (OSError, ValueError, subprocess.TimeoutExpired) as failure:

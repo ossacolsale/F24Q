@@ -31,6 +31,7 @@ class Diagnostics(unittest.TestCase):
         ]:
             self.assertEqual(ade.parse_diagnostic(content, RAW)['esito'], expected)
         self.assertEqual(ade.parse_diagnostic(POSITIVE, RAW.replace('7.4.6', '7.4.7'))['esito'], 'indeterminato')
+        self.assertEqual(ade.parse_diagnostic(POSITIVE, RAW.replace('7.4.6', '7.4.8'), '7.4.8')['esito'], 'positivo')
         mixed = ade.parse_diagnostic('Pagamenti con Modello F24 7.4.6\n' + POSITIVE,
                                      RAW.replace('7.4.6', '7.4.7'))
         self.assertEqual(mixed['esito'], 'indeterminato')

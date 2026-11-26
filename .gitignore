@@ -13,3 +13,5 @@ tmp/
 
 /web/node_modules/
 /output/pdf/
+/cert.pem
+/key.pem

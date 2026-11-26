@@ -49,16 +49,38 @@ function imageSize(bytes) {
     throw new Error('Dimensioni JPEG non verificabili');
 }
 
-export function sample(source, width, height, maxSide = 1500) {
+export function sampler() {
     const canvas = document.createElement('canvas');
-    const factor = Math.min(1, maxSide / Math.max(width, height));
-    canvas.width = Math.max(1, Math.round(width * factor));
-    canvas.height = Math.max(1, Math.round(height * factor));
     const ctx = canvas.getContext('2d', {willReadFrequently: true});
-    ctx.fillStyle = 'white';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
-    return fromPixels(canvas);
+    return (source, width, height, maxSide, center = false) => {
+        const side = Math.max(1, Math.floor(Math.min(width, height) * 0.78));
+        const sw = center ? side : width;
+        const sh = center ? side : height;
+        const factor = Math.min(1, maxSide / Math.max(sw, sh));
+        const tw = Math.max(1, Math.round(sw * factor));
+        const th = Math.max(1, Math.round(sh * factor));
+        if (canvas.width !== tw) canvas.width = tw;
+        if (canvas.height !== th) canvas.height = th;
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, tw, th);
+        ctx.drawImage(source, (width - sw) / 2, (height - sh) / 2, sw, sh, 0, 0, tw, th);
+        return fromPixels(canvas);
+    };
+}
+
+export function scanFrame(read, source, width, height, attempt) {
+    switch (attempt % 4) {
+        case 1: return read(source, width, height, 1150, true);
+        case 3: return read(source, width, height, 1800);
+        default: return read(source, width, height, 1050);
+    }
+}
+
+export function scanStill(source, width, height) {
+    const read = sampler();
+    return read(source, width, height, 1500)
+        ?? read(source, width, height, 1500, true)
+        ?? (Math.max(width, height) > 1500 ? read(source, width, height, 2100) : null);
 }
 
 export async function scanImage(file) {
@@ -72,7 +94,7 @@ export async function scanImage(file) {
         if (!bitmap.width || !bitmap.height || bitmap.width * bitmap.height > PIXEL_LIMIT) {
             throw new Error('Dimensioni dell’immagine non valide');
         }
-        const data = sample(bitmap, bitmap.width, bitmap.height);
+        const data = scanStill(bitmap, bitmap.width, bitmap.height);
         if (!data) throw new Error('Nessun QR leggibile nell’immagine');
         return data;
     } finally {

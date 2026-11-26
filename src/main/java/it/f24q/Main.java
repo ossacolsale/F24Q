@@ -20,10 +20,11 @@ import static it.f24q.Telematic.*;
 
 public final class Main {
     private static final int MAX_INPUT = 16 * 1024 * 1024;
-    private static final String VERSION = "1.0.0-rc.4";
+    private static final String VERSION = "1.0.0-rc.5";
     private static final Map<String, String> USAGE = Map.ofEntries(
             Map.entry("formats", "formats"),
             Map.entry("inspect", "inspect <file> [--map file.json]"),
+            Map.entry("inspect-cbi", "inspect-cbi <file> [--fiscal]"),
             Map.entry("validate", "validate <formato|auto> <file> [--fiscal] [--map file.json]"),
             Map.entry("convert", "convert <formato-in> <input> <formato-out> <output> [--context file.json] [--map file.json]"),
             Map.entry("extract", "extract <formato|auto> <input> <indice 1..N> <formato-out> <output> [--context file.json]"),
@@ -110,6 +111,13 @@ public final class Main {
                 }
                 report(out, json, result, selected.format().spec().id() + " · "
                         + selected.data().delegations().size() + " deleghe");
+            }
+            case "inspect-cbi" -> {
+                args.expect(2, Set.of("--fiscal"));
+                var result = CbiInspection.inspect(read(Path.of(values.get(1)), new CbiF24().spec().maxBytes()),
+                        args.flags().contains("--fiscal"));
+                print(out, result);
+                return result.path("contenitore").path("stato").asText().equals("riconosciuto") ? 0 : 3;
             }
             case "convert", "extract" -> {
                 boolean extract = command.equals("extract");

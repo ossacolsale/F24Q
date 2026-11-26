@@ -102,3 +102,44 @@ F24Q conserva l'esito come `declared` perché il contenuto del diagnostico
 è interpretato dall'operatore. La convalida strutturale F24Q, il controllo
 formale AdE, l'accettazione di una delega da parte del canale e l'effettivo
 addebito sono esiti distinti. F24Q si limita alla preparazione offline.
+
+## Caso A196 in rc.5
+
+Il 26 novembre 2026 l'indice ufficiale e il binario scaricato due volte con
+TLS verificato concordano su **7.4.8 del 25 novembre 2026**. La firma SOGEI
+è stata verificata con lo stesso fingerprint bloccato nello script. Gli
+hash ammessi per 7.4.8 e il supporto sono nel [manifest](external-corpus.json).
+Restano validi gli esiti precedentemente documentati per 7.4.6.
+[Indice dei controlli AdE](https://jws.agenziaentrate.it/telematicoControlliAssoSoftware/indice.json)
+
+Il vettore sintetico usa A196, RCB, atto `01068360021`, anno 2024,
+debito e saldo di 600000 centesimi, rateazione assente. L'anagrafica e
+la data di versamento dimostrativa (16 dicembre 2026) provengono
+dall'esempio F24Q.
+[Scheda AdE A196](https://www1.agenziaentrate.gov.it/servizi/codici/ricerca/SezioneErario.php?CT=A196&Ord=0111&Q1=&Q2=PER+DEFINIZIONE+DELL%27ACCERTAMENTO&Q3=&Q4=)
+
+```bash
+java -jar "$JAR" convert json examples/f24a0-atto-a196.json qr-text a196.qr
+java -jar "$JAR" convert qr-text a196.qr f24a0-contribuente-2015 a196.f24
+java -jar "$JAR" compare json examples/f24a0-atto-a196.json f24a0-contribuente-2015 a196.f24 --json
+python3 scripts/check-ade.py --jar-dir "$JARS" --work "$DIAGNOSTICA" a196.f24
+```
+
+`JARS` e `DIAGNOSTICA` indicano directory private esterne. Acquisire
+`ControlliF24A0.jar` e `SuppTelem.jar` dai due URL ufficiali nel manifest.
+In presenza di un hash nuovo, ricontrollare fonte, versione e firma prima
+di aggiornare il manifest. Lo script seleziona l'interprete atteso in base
+all'hash del modulo e verifica entrambi i diagnostici.
+
+| Controllo | Riscontro |
+| --- | --- |
+| JSON → QR → F24A0 → confronto | Dati coincidenti |
+| Solo diagnostico, OpenJDK 25.0.5.1 | Positivo. Zero errori e avvertimenti. Una delega elencata per il 16 dicembre 2026, 600000 centesimi. |
+| SHA-256 fornitura | `e3adde21c12069501eacd9c2696a64a5e3a5bdde9af7d64a2f3a669a346d4320` |
+| SHA-256 DGN | `717546b1cd1a20c0812594a3b746b7dd9e6d5bc38ab6388cca933209ccfa9129` |
+| SHA-256 WRI | `48d8bb7b218ffafbdc3a166a711a73ee14d38f921632dd783811220fa83f8ac7` |
+
+La prova ha usato solo il modulo autonomo in modalità diagnostica.
+L'interfaccia Desktop Telematico e la batteria precedente con 7.4.8
+restano da eseguire quando pertinenti. Il caso intermediario E con
+saldo positivo richiede coordinate dimostrative autorizzate.

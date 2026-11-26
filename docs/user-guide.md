@@ -4,7 +4,7 @@ Da una copia del repository con Java 17 e Maven:
 
 ```bash
 mvn package
-JAR=target/f24q-1.0.0-rc.4.jar
+JAR=target/f24q-1.0.0-rc.5.jar
 java -jar "$JAR" formats
 java -jar "$JAR" convert --help
 ```

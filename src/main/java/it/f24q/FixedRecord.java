@@ -25,8 +25,13 @@ final class FixedRecord {
     }
 
     static List<FixedRecord> read(byte[] bytes, int width, String separator) {
+        return read(bytes, width, separator, false);
+    }
+
+    static List<FixedRecord> read(byte[] bytes, int width, String separator, boolean finalDelimiterAbsent) {
         int stride = width + separator.length();
-        if (bytes.length == 0 || bytes.length % stride != 0) {
+        int remainder = finalDelimiterAbsent ? width : 0;
+        if (bytes.length < width || bytes.length % stride != remainder) {
             throw bad("fornitura", "Lunghezza in byte o terminatori non conformi");
         }
         var records = new ArrayList<FixedRecord>();
@@ -40,7 +45,8 @@ final class FixedRecord {
                 }
                 content[index] = (char) value;
             }
-            for (int index = 0; index < separator.length(); index++) {
+            int length = finalDelimiterAbsent && start + width == bytes.length ? 0 : separator.length();
+            for (int index = 0; index < length; index++) {
                 if (bytes[start + width + index] != separator.charAt(index)) {
                     throw bad(label, "Terminatore non conforme");
                 }

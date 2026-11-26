@@ -28,8 +28,10 @@
       <div class="choices">
         <div>
           <h3>Fotocamera</h3>
-          <p>Inquadra un singolo QR. Serve HTTPS o un’origine sicura.</p>
+          <p>Centra un solo QR nel riquadro, lasciando visibile il bordo bianco. Illumina il codice in modo uniforme.</p>
           <button type="button" id="camera" class="primary">Attiva fotocamera</button>
+          <label class="button" for="capture">Scatta una foto</label>
+          <input class="visually-hidden" type="file" id="capture" accept="image/png,image/jpeg" capture="environment">
         </div>
         <div>
           <h3>Da immagine</h3>
@@ -38,7 +40,14 @@
           <input class="visually-hidden" type="file" id="photo" accept="image/png,image/jpeg">
         </div>
       </div>
-      <video id="video" playsinline muted hidden></video>
+      <div id="camera-preview" hidden>
+        <div class="viewfinder">
+          <video id="video" playsinline muted></video>
+          <div class="qr-guide" aria-hidden="true"></div>
+        </div>
+        <button type="button" id="torch" aria-pressed="false" hidden>Torcia</button>
+        <label id="zoom-control" hidden>Zoom <input type="range" id="zoom"></label>
+      </div>
       <form id="paste">
         <label for="qr-text">Testo QR</label>
         <textarea id="qr-text" rows="3" maxlength="3393" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="F24Q1:…"></textarea>

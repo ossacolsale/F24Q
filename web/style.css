@@ -42,9 +42,11 @@ label { display: block; font-size: .9rem; font-weight: 640; }
 label.button { display: inline-flex; }
 input:not([type=checkbox], [type=file]), select, textarea { display: block; width: 100%; min-width: 0; margin-top: .25rem; border: 1px solid #b6c6df; border-radius: .4rem; padding: .54rem .65rem; font: inherit; background: white; color: var(--navy); }
 textarea { resize: vertical; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
-#paste, .file-row, #video, #rows, .review, #qr-result { margin-top: 1rem; }
+#paste, .file-row, #camera-preview, #rows, .review, #qr-result { margin-top: 1rem; }
 #paste button { margin-top: .55rem; }
+.viewfinder { position: relative; display: grid; place-items: center; margin-bottom: .5rem; }
 video { width: 100%; max-height: 28rem; border-radius: .5rem; background: var(--navy); }
+.qr-guide { position: absolute; width: min(52%, 14rem); aspect-ratio: 1; max-height: 78%; border: 2px solid white; border-radius: .6rem; box-shadow: 0 0 0 1px #111; pointer-events: none; }
 fieldset { margin: 0 0 .75rem; border: 1px solid var(--line); border-radius: .65rem; min-width: 0; padding: .8rem; }
 .grid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
 details { margin-top: .65rem; }

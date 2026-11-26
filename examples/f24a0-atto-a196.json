@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "contribuente": {
+    "codiceFiscale": "SNTSMP80A42H501J",
+    "cognome": "SINTETICO",
+    "nome": "ESEMPIO",
+    "sesso": "F",
+    "dataNascita": "1980-01-02",
+    "comuneNascita": "ROMA",
+    "provinciaNascita": "RM"
+  },
+  "dataVersamento": "2026-12-16",
+  "righe": [
+    {
+      "sezione": "ER",
+      "codiceTributo": "A196",
+      "annoRiferimento": "2024",
+      "debitoCentesimi": 600000
+    }
+  ],
+  "saldoFinaleCentesimi": 600000,
+  "codiceUfficio": "RCB",
+  "codiceAtto": "01068360021"
+}
