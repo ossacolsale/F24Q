@@ -241,8 +241,8 @@ export async function encodeQR(document) {
     return 'F24Q1:' + base45(compressed);
 }
 
-export async function decodeQR(input) {
-    const text = input.replace(/\r?\n$/, '');
+export async function decodeQR(input, fileDelimiter = true) {
+    const text = fileDelimiter ? input.replace(/\r?\n$/, '') : input;
     requireThat(text.startsWith('F24Q1:') && text.length <= MAX_QR, 'Prefisso o capienza QR F24Q1 non validi');
     const compressed = unbase45(text.slice(6));
     requireThat(compressed.length >= 6 && (compressed[0] & 15) === 8 && (compressed[1] & 32) === 0,
@@ -288,15 +288,17 @@ function xmlValue(element, rule, depth) {
     requireThat(Array.from(element.childNodes).every(n => [3, 4, 8].includes(n.nodeType)), 'Contenuto XML inatteso');
     const value = element.textContent;
     if (scalarIsInteger(rule)) {
-        requireThat(value.length <= 64 && matches(/[+-]?[0-9]+/, value.trim()), 'Intero XML non valido');
-        return BigInt(value.trim());
+        const number = value.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '').replace(/^([+-]?)0+(?=[0-9])/, '$1');
+        requireThat(number.length <= 20 && matches(/[+-]?[0-9]+/, number), 'Intero XML non valido');
+        return BigInt(number);
     }
     if (rule === 'bool') {
-        requireThat(['0', '1', 'true', 'false'].includes(value.trim()), 'Booleano XML non valido');
-        return value.trim() === '1' || value.trim() === 'true';
+        const flag = value.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '');
+        requireThat(['0', '1', 'true', 'false'].includes(flag), 'Booleano XML non valido');
+        return flag === '1' || flag === 'true';
     }
     if (!encoded) return value;
-    requireThat(value.length <= 5500 && matches(/[A-Za-z0-9+/]+={0,2}/, value) && value.length % 4 === 0,
+    requireThat(value.length <= 5500 && matches(/[A-Za-z0-9+/]+={0,2}/, value),
         'Codifica Base64 XML non valida');
     return decoder.decode(Uint8Array.from(atob(value), char => char.charCodeAt(0)));
 }

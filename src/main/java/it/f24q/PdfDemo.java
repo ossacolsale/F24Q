@@ -30,43 +30,52 @@ final class PdfDemo {
 
     static byte[] render(JsonNode data, String qrText) throws IOException {
         ByteMatrix matrix = Qr.matrix(qrText);
-        try (var input = PdfDemo.class.getResourceAsStream(TEMPLATE)) {
-            if (input == null) {
-                throw new IOException("Modello PDF dimostrativo non disponibile");
-            }
-            try (var document = Loader.loadPDF(input.readAllBytes())) {
-                var font = new PDType1Font(Standard14Fonts.FontName.HELVETICA);
-                var bold = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
-                var omitted = new LinkedHashSet<String>();
-                var front = document.getPage(0);
-                try (var stream = new PDPageContentStream(document, front,
-                        PDPageContentStream.AppendMode.APPEND, true, true)) {
-                    float height = front.getMediaBox().getHeight();
-                    for (float offset : new float[]{0, 408}) {
-                        stream.setNonStrokingColor(WARNING);
-                        drawText(stream, bold, 8, 274, height - 24 - offset,
-                                "DEMO F24Q - NON PAGABILE");
-                        stream.setNonStrokingColor(Color.BLACK);
-                        fill(data, new Fields(stream, font, height - offset, omitted));
-                    }
+        try (var document = openTemplate()) {
+            var font = new PDType1Font(Standard14Fonts.FontName.HELVETICA);
+            var bold = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
+            var omitted = new LinkedHashSet<String>();
+            var front = document.getPage(0);
+            try (var stream = new PDPageContentStream(document, front,
+                    PDPageContentStream.AppendMode.APPEND, true, true)) {
+                float height = front.getMediaBox().getHeight();
+                for (float offset : new float[]{0, 408}) {
+                    stream.setNonStrokingColor(WARNING);
+                    drawText(stream, bold, 8, 274, height - 24 - offset,
+                            "DEMO F24Q - NON PAGABILE");
+                    stream.setNonStrokingColor(Color.BLACK);
+                    fill(data, new Fields(stream, font, height - offset, omitted));
                 }
+            }
 
-                for (String key : new String[]{"dataVersamento", "indirizzi", "contatti", "provenienza"}) {
-                    if (data.has(key)) {
-                        omitted.add(key);
-                    }
+            for (String key : new String[]{"dataVersamento", "indirizzi", "contatti", "provenienza"}) {
+                if (data.has(key)) {
+                    omitted.add(key);
                 }
-                var back = new PDPage(PDRectangle.A4);
-                document.addPage(back);
-                try (var stream = new PDPageContentStream(document, back)) {
-                    drawBack(stream, back, matrix, omitted, font, bold);
-                }
-                document.getDocumentInformation().setTitle("F24 semplificato - Demo F24Q");
-                document.getDocumentInformation().setSubject(SUBJECT);
-                var output = new ByteArrayOutputStream();
-                document.save(output);
-                return output.toByteArray();
             }
+            var back = new PDPage(PDRectangle.A4);
+            document.addPage(back);
+            try (var stream = new PDPageContentStream(document, back)) {
+                drawBack(stream, back, matrix, omitted, font, bold);
+            }
+            document.getDocumentInformation().setTitle("F24 semplificato - Demo F24Q");
+            document.getDocumentInformation().setSubject(SUBJECT);
+            var output = new ByteArrayOutputStream();
+            document.save(output);
+            return output.toByteArray();
+        }
+    }
+
+    static PDDocument openTemplate() throws IOException {
+        String path = System.getProperty("f24q.template");
+        try (var input = path == null ? PdfDemo.class.getResourceAsStream(TEMPLATE)
+                : java.nio.file.Files.newInputStream(java.nio.file.Path.of(path))) {
+            if (input == null) throw new IOException("Per questo profilo PDF indicare -Df24q.template=/percorso/modello.pdf prima di -jar");
+            byte[] bytes = input.readNBytes(53_165);
+            if (bytes.length != 53_164 || !OfficialReport.hash(bytes).equals(
+                    "54d19bde466846da94579ef7bf7609e20f70146401e9fc3df324861461146167")) {
+                throw new IOException("Il modello PDF differisce dal fondo AdE verificato");
+            }
+            return Loader.loadPDF(bytes);
         }
     }
 

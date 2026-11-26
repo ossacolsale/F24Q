@@ -80,6 +80,8 @@ export function scanStill(source, width, height) {
     const read = sampler();
     return read(source, width, height, 1500)
         ?? read(source, width, height, 1500, true)
+        // Un simbolo grande al bordo può essere più leggibile a scala ridotta.
+        ?? (Math.max(width, height) > 1050 ? read(source, width, height, 1050) : null)
         ?? (Math.max(width, height) > 1500 ? read(source, width, height, 2100) : null);
 }
 

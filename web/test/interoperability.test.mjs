@@ -12,7 +12,7 @@ import {base45, crc32c, decodeQR, parseJSON, toJSON} from '../protocol.mjs';
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL('../..', import.meta.url));
-const jar = resolve(root, process.env.F24Q_JAR ?? 'target/f24q-1.0.0-rc.5.jar');
+const jar = resolve(root, process.env.F24Q_JAR ?? 'target/f24q-1.0.0.jar');
 const sample = join(root, 'src/test/resources/it/f24q/stress.json');
 const web = join(root, 'web');
 const cli = (...args) => execFileSync('java', ['-jar', jar, ...args], {encoding: 'utf8', timeout: 25000});
@@ -47,7 +47,7 @@ test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Jav
         try {
             if (!path.startsWith(web + sep)) throw new Error('invalid path');
             const ext = extname(path);
-            const known = {'.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript'};
+            const known = {'.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.js': 'text/javascript', '.mjs': 'text/javascript'};
             if (!Object.hasOwn(known, ext)) throw new Error('invalid type');
             res.writeHead(200, {'Content-Type': known[ext] + '; charset=utf-8'});
             res.end(await readFile(path));
@@ -69,13 +69,14 @@ test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Jav
         });
         page.on('pageerror', error => errors.push(error.message));
         await page.goto(origin);
+        assert.ok(await page.locator('.brand').evaluate(img => img.complete && img.naturalWidth > 0));
         if (process.env.F24Q_WEB_SCREENSHOT) await page.screenshot({path: process.env.F24Q_WEB_SCREENSHOT, fullPage: true});
 
         const inputs = {};
         for (const [name, source] of Object.entries({normale: join(root, 'examples/f24-semplificato-10.json'), stress: sample})) {
             const path = join(temp, name + '.txt');
             cli('convert', 'json', source, 'qr-text', path);
-            inputs[name] = (await readFile(path, 'utf8')).trimEnd();
+            inputs[name] = (await readFile(path, 'utf8')).replace(/\r?\n$/, '');
         }
         const scanResults = await page.evaluate(async texts => {
             const {drawQR, sampler, scanFrame, scanStill} = await import('/qr-image.mjs');
@@ -88,6 +89,8 @@ test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Jav
                 ['stress', 'sfocato', 530, 0, 0.8, 0, 0],
                 ['stress', 'luce ridotta', 530, 0, 0, 0.36, 0],
                 ['stress', 'decentrato', 350, 0, 0, 0, 520],
+                ['stress', 'grande al bordo destro', 1064, 0, 0, 0, 424],
+                ['normale', 'grande al bordo sinistro', 1040, 0, 0, 0, -438],
             ];
             return cases.map(([name, condition, size, angle, blur, dim, offset]) => {
                 const source = document.createElement('canvas');
@@ -122,6 +125,40 @@ test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Jav
         assert.ok(scanResults.some(row => !row.oldCamera && row.camera));
         assert.ok(scanResults.some(row => !row.oldPhoto && row.photo));
 
+        await page.evaluate(async () => {
+            const {drawQR} = await import('/qr-image.mjs');
+            const canvas = document.createElement('canvas');
+            canvas.width = canvas.height = 800;
+            const buffer = document.createElement('canvas');
+            window.showTestCode = text => {
+                drawQR(buffer, text);
+                canvas.getContext('2d').drawImage(buffer, 0, 0, 800, 800);
+            };
+            const stream = canvas.captureStream(8);
+            navigator.mediaDevices.getUserMedia = async () => stream;
+            window.showTestCode('ESTRANEO');
+            window.testTrack = stream.getVideoTracks()[0];
+        });
+        await page.locator('#camera').click();
+        await page.getByText('Ferma fotocamera').waitFor();
+        await page.waitForFunction(() => document.querySelector('video').currentTime > 0);
+        // Attende che il lettore elabori realmente il primo simbolo.
+        await page.evaluate(() => {
+            const jsQR = window.jsQR;
+            window.jsQR = (...args) => {
+                const result = jsQR(...args);
+                if (result?.data === 'ESTRANEO') window.foreignSeen = true;
+                return result;
+            };
+        });
+        await page.waitForFunction(() => window.foreignSeen);
+        assert.equal(await page.locator('video').evaluate(video => getComputedStyle(video).objectFit), 'contain');
+        await page.evaluate(() => window.showTestCode('F24Q1:000'));
+        await page.getByText('QR F24Q non valido. La scansione continua.').waitFor();
+        await page.evaluate(text => window.showTestCode(text), inputs.normale);
+        await page.getByText('CRC-32C e saldo verificati.').waitFor();
+        assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
+        await page.getByRole('button', {name: 'Acquisisci', exact: true}).click();
         const image = join(temp, 'java.png');
         const javaXml = join(temp, 'java.xml');
         cli('convert', 'json', sample, 'qr-png', image);
@@ -188,10 +225,21 @@ test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Jav
         await page.locator('[data-field="codiceFiscale"]').first().fill('99999990585');
         await page.locator('[data-field="sezione"]').first().selectOption('ER');
         await page.locator('[data-field="codiceTributo"]').first().fill('4001');
-        await page.locator('[data-field="debitoCentesimi"]').first().fill('9007199254740993');
+        await page.locator('[data-field="debitoCentesimi"]').first().fill('90071992547409,93');
         await page.getByRole('button', {name: 'Rivedi documento'}).click();
-        await page.getByText('9007199254740993', {exact: true}).first().waitFor();
+        await page.getByText('90071992547409,93 €', {exact: true}).first().waitFor();
         assert.equal(await page.locator('#save-json').isDisabled(), true);
+        await page.locator('#edit').click();
+        const amount = page.locator('[data-field="debitoCentesimi"]').first();
+        assert.equal(await amount.inputValue(), '90071992547409,93');
+        for (const invalid of ['1,001', '1.000', '1e3', '92233720368547758,08']) {
+            await amount.fill(invalid);
+            await page.getByRole('button', {name: 'Rivedi documento'}).click();
+            assert.ok(await page.locator('#status[data-error]').isVisible());
+        }
+        await amount.fill('0,1');
+        await page.getByRole('button', {name: 'Rivedi documento'}).click();
+        await page.getByText('0,10 €', {exact: true}).first().waitFor();
         assert.deepEqual(remote, []);
         assert.deepEqual(errors, []);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);

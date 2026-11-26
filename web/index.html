@@ -5,30 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>F24Q · Lettore e compilatore</title>
+  <link rel="icon" href="./brand/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script src="./vendor/jsQR.js" defer></script>
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
   <header class="top">
-    <div class="brand"><span class="mark" aria-hidden="true">Q</span><strong>F24Q</strong></div>
+    <img class="brand" src="./brand/logo.svg" alt="F24Q" width="128" height="40">
     <span class="local"><span aria-hidden="true"></span> Elaborazione locale</span>
   </header>
   <main>
-    <h1>Leggi o compila un F24</h1>
+    <h1>Leggi o compila un F24 semplificato</h1>
     <p class="intro">Apri una delega F24Q dal QR o dai suoi dati, oppure compilane una nuova.</p>
     <nav aria-label="Attività">
       <button type="button" data-tab="acquisizione" aria-current="true">Acquisisci</button>
       <button type="button" data-tab="compilazione">Compila</button>
-      <button type="button" data-tab="documento" disabled>Documento</button>
+      <button type="button" data-tab="documento" disabled>Verifica ed esporta</button>
     </nav>
     <p id="status" role="status" aria-live="polite" hidden></p>
     <section class="panel" id="acquisizione" aria-labelledby="acquisizione-titolo">
       <h2 id="acquisizione-titolo">Acquisisci una delega</h2>
+      <div id="camera-preview" hidden>
+        <div class="viewfinder">
+          <video id="video" playsinline muted></video>
+        </div>
+        <button type="button" id="torch" aria-pressed="false" hidden>Torcia</button>
+        <label id="zoom-control" hidden>Zoom <input type="range" id="zoom"></label>
+      </div>
       <div class="choices">
         <div>
           <h3>Fotocamera</h3>
-          <p>Centra un solo QR nel riquadro, lasciando visibile il bordo bianco. Illumina il codice in modo uniforme.</p>
+          <p>Avvicinati progressivamente tenendo visibile tutto il QR, compreso il bordo bianco. Tieni fermo il telefono, evita i riflessi e attendi la messa a fuoco.</p>
           <button type="button" id="camera" class="primary">Attiva fotocamera</button>
           <label class="button" for="capture">Scatta una foto</label>
           <input class="visually-hidden" type="file" id="capture" accept="image/png,image/jpeg" capture="environment">
@@ -39,14 +47,6 @@
           <label class="button" for="photo">Scegli immagine</label>
           <input class="visually-hidden" type="file" id="photo" accept="image/png,image/jpeg">
         </div>
-      </div>
-      <div id="camera-preview" hidden>
-        <div class="viewfinder">
-          <video id="video" playsinline muted></video>
-          <div class="qr-guide" aria-hidden="true"></div>
-        </div>
-        <button type="button" id="torch" aria-pressed="false" hidden>Torcia</button>
-        <label id="zoom-control" hidden>Zoom <input type="range" id="zoom"></label>
       </div>
       <form id="paste">
         <label for="qr-text">Testo QR</label>
@@ -60,7 +60,7 @@
     </section>
     <section class="panel" id="compilazione" aria-labelledby="compilazione-titolo" hidden>
       <h2 id="compilazione-titolo">Compila il semplificato</h2>
-      <p>Inserisci gli importi in centesimi interi. Il saldo si calcola dai debiti e dai crediti.</p>
+      <p>Inserisci gli importi in euro, ad esempio 123,45. Il saldo si calcola dai debiti e dai crediti.</p>
       <form id="editor" autocomplete="off">
         <div id="identity"></div>
         <div id="rows"></div>
@@ -76,6 +76,7 @@
       <p>Il CRC e il QR controllano l’integrità. L’origine del documento richiede una verifica separata.</p>
       <div id="summary"></div>
       <div class="review">
+        <h3>Esporta la delega</h3>
         <label><input type="checkbox" id="reviewed"> Ho verificato i dati della delega prima di esportarli.</label>
         <div class="actions">
           <button type="button" id="make-qr" class="primary" data-export disabled>Genera QR</button>

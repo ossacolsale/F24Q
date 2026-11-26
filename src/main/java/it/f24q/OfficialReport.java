@@ -42,7 +42,7 @@ final class OfficialReport {
                 .put("esitoDichiarato", result.path("esitoDichiarato").asText());
     }
 
-    private static String hash(byte[] source) {
+    static String hash(byte[] source) {
         try {
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(source));
         } catch (NoSuchAlgorithmException error) {

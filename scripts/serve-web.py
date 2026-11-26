@@ -15,6 +15,8 @@ TLS = Path(os.environ.get('XDG_CONFIG_HOME') or Path.home() / '.config') / 'f24q
 ASSETS = {
     '/': ('index.html', 'text/html'),
     '/index.html': ('index.html', 'text/html'),
+    '/brand/logo.svg': ('brand/logo.svg', 'image/svg+xml'),
+    '/brand/favicon.svg': ('brand/favicon.svg', 'image/svg+xml'),
     '/style.css': ('style.css', 'text/css'),
     '/app.mjs': ('app.mjs', 'text/javascript'),
     '/protocol.mjs': ('protocol.mjs', 'text/javascript'),

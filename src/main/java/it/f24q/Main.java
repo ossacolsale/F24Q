@@ -20,7 +20,7 @@ import static it.f24q.Telematic.*;
 
 public final class Main {
     private static final int MAX_INPUT = 16 * 1024 * 1024;
-    private static final String VERSION = "1.0.0-rc.5";
+    private static final String VERSION = "1.0.0";
     private static final Map<String, String> USAGE = Map.ofEntries(
             Map.entry("formats", "formats"),
             Map.entry("inspect", "inspect <file> [--map file.json]"),

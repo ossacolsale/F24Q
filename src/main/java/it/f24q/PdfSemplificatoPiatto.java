@@ -34,7 +34,7 @@ final class PdfSemplificatoPiatto implements FormatAdapter {
     @Override public boolean recognizes(byte[] bytes) {
         if (bytes.length < 5 || bytes.length > SPEC.maxBytes() || bytes[0] != '%'
                 || bytes[1] != 'P' || bytes[2] != 'D' || bytes[3] != 'F' || bytes[4] != '-') return false;
-        try (var document = Loader.loadPDF(bytes); var template = template()) {
+        try (var document = Loader.loadPDF(bytes); var template = PdfDemo.openTemplate()) {
             return match(document, template) != null;
         } catch (IOException | ConversionError failure) {
             return false;
@@ -42,7 +42,7 @@ final class PdfSemplificatoPiatto implements FormatAdapter {
     }
 
     @Override public Conversion read(byte[] bytes) throws IOException {
-        try (var document = Loader.loadPDF(bytes); var template = template()) {
+        try (var document = Loader.loadPDF(bytes); var template = PdfDemo.openTemplate()) {
             var layer = match(document, template);
             if (layer == null) throw unsupported("Revisione del fondo o struttura PDF non riconosciuta");
             var page = document.getPage(0);
@@ -58,13 +58,6 @@ final class PdfSemplificatoPiatto implements FormatAdapter {
 
     @Override public byte[] write(Conversion input) {
         throw error("UNSUPPORTED_DIRECTION", SPEC.id(), "Importazione in sola lettura");
-    }
-
-    private static PDDocument template() throws IOException {
-        try (var source = PdfSemplificatoPiatto.class.getResourceAsStream("f24-demo-template.pdf")) {
-            if (source == null) throw new IOException("Modello AdE non disponibile");
-            return Loader.loadPDF(source.readAllBytes());
-        }
     }
 
     private static PDStream match(PDDocument document, PDDocument template) throws IOException {

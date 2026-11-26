@@ -32,3 +32,12 @@ jobs:
         working-directory: web
       - run: npm test
         working-directory: web
+      - run: python3 scripts/assembla-release.py
+      - run: sha256sum -c f24q-1.0.0.sha256
+        working-directory: target
+      - name: Verifica il kit estratto
+        run: |
+          unzip -q target/f24q-1.0.0.zip -d "$RUNNER_TEMP/f24q"
+          cd "$RUNNER_TEMP/f24q"
+          sha256sum --quiet -c SHA256SUMS
+          java -jar target/f24q-1.0.0.jar compare json examples/f24-semplificato-10.json qr-png output/pdf/f24q-1.0.0/semplificato-10.png
