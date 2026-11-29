@@ -18,10 +18,11 @@ final class Formats {
     private static final byte[] PNG = {(byte) 0x89, 'P', 'N', 'G', 13, 10, 26, 10};
     private static final byte[] PDF = ascii("%PDF-");
     private static final List<FormatAdapter> ADAPTERS = List.of(
-            simple("qr-text", "F24Q v1", Wire.MAX_TEXT + 2, has(ascii("F24Q1:")),
+            simple("qr-text", "F24Q2 · lettura F24Q1", Wire.MAX_TEXT + 2,
+                    has(ascii(Wire.PREFIX)).or(has(ascii(Wire.LEGACY_PREFIX))),
                     bytes -> Conversion.single(Wire.decode(qrText(bytes))),
                     input -> ascii(Wire.encode(input.single()) + "\n")),
-            simple("qr-png", "F24Q v1 / PNG", MAX_MEDIA, has(PNG),
+            simple("qr-png", "F24Q2 / PNG · lettura F24Q1", MAX_MEDIA, has(PNG),
                     bytes -> Conversion.single(Wire.decode(Qr.readPng(bytes))),
                     input -> Qr.png(Wire.encode(input.single()))),
             simple("pdf-demo", "F24Q demo v1", MAX_MEDIA,

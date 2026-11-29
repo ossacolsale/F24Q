@@ -1,14 +1,16 @@
-# F24Q v1 · Specifica di interoperabilità
+# F24Q · Modello dati e codifica storica v1
 
 Proposta di protocollo di Giancarlo Mangiagli. [Attribuzione e genesi](../AUTHORS.md) · [Citazione](../CITATION.cff)
 
+Il wire raccomandato per nuovi QR è [F24Q2](wire-v2.md). Il modello dati riportato qui si applica a entrambe le versioni. Le sezioni sulla codifica v1 documentano la lettura dei simboli storici.
+
 ## Scopo e terminologia
 
-F24Q rappresenta una singola delega F24 semplificata in un QR leggibile offline. Un **produttore** parte dai dati della delega. Un **lettore** restituisce il documento strutturato o un errore. Il **payload** è il JSON UTF-8. Il **testo QR** comprende prefisso e Base45. Il modello comprende le sezioni Erario (ER), Regioni (RG) ed Enti locali (EL).
+F24Q rappresenta una singola delega F24 semplificata in un QR leggibile offline. Un **produttore** parte dai dati della delega. Un **lettore** restituisce il documento strutturato o un errore. Per F24Q1 il **payload** è il JSON UTF-8. Il **testo QR** comprende prefisso e Base45. Il modello comprende le sezioni Erario (ER), Regioni (RG) ed Enti locali (EL).
 
 ## Identificazione e versionamento
 
-Il prefisso ASCII è esattamente `F24Q1:` e la versione interna del documento è l’intero `1`. Entrambi sono obbligatori. Una revisione incompatibile richiede un identificatore distinto. La versione 1.0.0 del software implementa il protocollo v1. Le regole di questo documento su campi, codifica, limiti e simbolo sono normative. CLI, nomi dei file, layout del PDF dimostrativo e strategie della fotocamera sono scelte delle implementazioni.
+Il prefisso ASCII è esattamente `F24Q1:` e la versione interna del documento è l’intero `1`. Entrambi sono obbligatori. Una revisione incompatibile richiede un identificatore distinto. Le implementazioni di riferimento leggono il protocollo v1 e generano il wire F24Q2. Le regole di questo documento su campi, codifica, limiti e simbolo sono normative. CLI, nomi dei file, layout del PDF dimostrativo e strategie della fotocamera sono scelte delle implementazioni.
 
 ## Documento e dizionario dei campi
 

@@ -1,4 +1,4 @@
-import {decodeQR, encodeQR, parseJSON, parseXML, rowShape, scalarIsInteger, shape, toJSON, toXML, validate} from './protocol.mjs';
+import {decodeQR, encodeQR, isF24QText, parseJSON, parseXML, rowShape, scalarIsInteger, shape, toJSON, toXML, validate} from './protocol.mjs';
 import {drawQR, sampler, scanFrame, scanImage} from './qr-image.mjs';
 
 const $ = id => document.getElementById(id);
@@ -186,7 +186,7 @@ async function toggleCamera() {
             try {
                 const data = video.videoWidth && video.videoHeight
                     && scanFrame(read, video, video.videoWidth, video.videoHeight, attempt++);
-                if (data && data.startsWith('F24Q1:') && data !== invalidText) {
+                if (data && isF24QText(data) && data !== invalidText) {
                     let document;
                     try {
                         document = await decodeQR(data, false);

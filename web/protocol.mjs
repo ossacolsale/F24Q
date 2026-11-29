@@ -1,3 +1,5 @@
+import {decodeCBOR, encodeCBOR} from './cbor.mjs';
+
 const MAX_JSON = 32768;
 const MAX_XML = 128 * 1024;
 export const MAX_QR = 3391;
@@ -233,17 +235,21 @@ async function transform(bytes, stream, limit) {
 }
 
 export async function encodeQR(document) {
-    const json = utf8.encode(toJSON(document));
-    const frame = new Uint8Array(json.length + 4);
-    frame.set(json);
-    new DataView(frame.buffer).setUint32(json.length, crc32c(json));
+    toJSON(document); // Validazione e limite del modello logico.
+    const body = encodeCBOR(document);
+    requireThat(body.length <= MAX_JSON, 'CBOR oltre 32768 byte');
+    const frame = new Uint8Array(body.length + 4);
+    frame.set(body);
+    new DataView(frame.buffer).setUint32(body.length, crc32c(body));
     const compressed = await transform(frame, new CompressionStream('deflate'), Math.floor((MAX_QR - 6) * 2 / 3));
-    return 'F24Q1:' + base45(compressed);
+    return 'F24Q2:' + base45(compressed);
 }
+
+export function isF24QText(text) { return text.startsWith('F24Q2:') || text.startsWith('F24Q1:'); }
 
 export async function decodeQR(input, fileDelimiter = true) {
     const text = fileDelimiter ? input.replace(/\r?\n$/, '') : input;
-    requireThat(text.startsWith('F24Q1:') && text.length <= MAX_QR, 'Prefisso o capienza QR F24Q1 non validi');
+    requireThat(isF24QText(text) && text.length <= MAX_QR, 'Prefisso o capienza QR F24Q non validi');
     const compressed = unbase45(text.slice(6));
     requireThat(compressed.length >= 6 && (compressed[0] & 15) === 8 && (compressed[1] & 32) === 0,
         'Atteso un singolo stream zlib senza dizionario');
@@ -254,9 +260,12 @@ export async function decodeQR(input, fileDelimiter = true) {
         throw new Error('Stream zlib non valido, con residui o oltre limite');
     }
     requireThat(frame.length > 4, 'Payload QR incompleto');
-    const json = frame.subarray(0, -4);
-    requireThat(crc32c(json) === new DataView(frame.buffer).getUint32(json.length), 'CRC-32C non valido');
-    return parseJSON(decoder.decode(json));
+    const body = frame.subarray(0, -4);
+    requireThat(crc32c(body) === new DataView(frame.buffer).getUint32(body.length), 'CRC-32C non valido');
+    if (text.startsWith('F24Q1:')) return parseJSON(decoder.decode(body));
+    const document = decodeCBOR(body);
+    toJSON(document);
+    return document;
 }
 
 function xmlChildren(element, rule, depth) {

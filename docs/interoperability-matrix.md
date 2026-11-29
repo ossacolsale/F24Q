@@ -6,7 +6,7 @@ Stato della verifica dei formati pubblici al 29 novembre 2026. Per i PDF conta i
 
 | ID CLI | Direzione | Versione / stato | Campi e dati aggiuntivi |
 |---|---|---|---|
-| `qr-text`, `qr-png` | Entrambe | F24Q v1, testato localmente | Una delega per simbolo, nessun dato di addebito. Limiti di capienza v1. |
+| `qr-text`, `qr-png` | Entrambe | F24Q2 in generazione, F24Q1 e F24Q2 in lettura | Una delega per simbolo, nessun dato di addebito. [Wire F24Q2](wire-v2.md) |
 
 ## Conversioni verificate
 

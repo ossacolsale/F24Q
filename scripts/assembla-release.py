@@ -29,7 +29,7 @@ src/main/resources/it/f24q/schema/f24q-v1.schema.json src/main/resources/it/f24q
 src/test/resources/it/f24q/reference-v1.txt src/test/resources/it/f24q/invalid-v1.txt
 src/test/resources/it/f24q/f24a0-2015-golden.f24 src/test/resources/it/f24q/f24ep-2016-golden.f24
 src/test/resources/it/f24q/stress.json
-web/index.html web/style.css web/app.mjs web/protocol.mjs web/qr-image.mjs web/package.json
+web/index.html web/style.css web/app.mjs web/protocol.mjs web/cbor.mjs web/qr-image.mjs web/package.json
 web/package-lock.json web/test/interoperability.test.mjs web/vendor/jsQR.js web/vendor/jsqr.LICENSE.txt
 web/vendor/qrcode.mjs web/vendor/qrcode.LICENSE.txt
 '''.split()

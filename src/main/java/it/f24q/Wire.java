@@ -13,19 +13,19 @@ import java.util.zip.DeflaterOutputStream;
 import java.util.zip.Inflater;
 
 final class Wire {
-    private static final String PREFIX = "F24Q1:";
+    static final String PREFIX = "F24Q2:";
+    static final String LEGACY_PREFIX = "F24Q1:";
     private static final String STRESS_PREFIX = "F24QSX:";
     private static final String ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
     static final int MAX_TEXT = 3_391; // Model 2, versione 40, M, modalità alfanumerica.
 
     static String encode(JsonNode data) throws IOException {
         Payload.validate(data);
-        byte[] json = Payload.JSON.writeValueAsBytes(Payload.sorted(data));
-        if (json.length > Payload.MAX_JSON) {
-            throw new IOException("Il documento supera 32768 byte");
-        }
-        byte[] frame = ByteBuffer.allocate(json.length + Integer.BYTES)
-                .put(json).putInt(checksum(json)).array();
+        checkDocumentSize(data);
+        byte[] body = Cbor.encode(data);
+        if (body.length > Payload.MAX_JSON) throw new IOException("Il CBOR supera 32768 byte");
+        byte[] frame = ByteBuffer.allocate(body.length + Integer.BYTES)
+                .put(body).putInt(checksum(body)).array();
         var compressed = new ByteArrayOutputStream();
         var deflater = new Deflater(Deflater.BEST_COMPRESSION);
         try (var output = new DeflaterOutputStream(compressed, deflater)) {
@@ -41,18 +41,26 @@ final class Wire {
     }
 
     static JsonNode decode(String text) throws IOException {
-        byte[] frame = inflate(text, PREFIX, Payload.MAX_JSON + Integer.BYTES);
+        boolean legacy = text.startsWith(LEGACY_PREFIX);
+        byte[] frame = inflate(text, legacy ? LEGACY_PREFIX : PREFIX, Payload.MAX_JSON + Integer.BYTES);
         if (frame.length <= Integer.BYTES) {
             throw new IOException("Payload QR incompleto");
         }
-        int jsonSize = frame.length - Integer.BYTES;
-        byte[] json = Arrays.copyOf(frame, jsonSize);
-        if (checksum(json) != ByteBuffer.wrap(frame, jsonSize, Integer.BYTES).getInt()) {
+        int size = frame.length - Integer.BYTES;
+        byte[] body = Arrays.copyOf(frame, size);
+        if (checksum(body) != ByteBuffer.wrap(frame, size, Integer.BYTES).getInt()) {
             throw new IOException("CRC-32C del payload non valido");
         }
-        JsonNode data = Payload.parse(json);
+        JsonNode data = legacy ? Payload.parse(body) : Cbor.decode(body);
         Payload.validate(data);
+        if (!legacy) checkDocumentSize(data);
         return data;
+    }
+
+    private static void checkDocumentSize(JsonNode data) throws IOException {
+        if (Payload.JSON.writeValueAsBytes(Payload.sorted(data)).length > Payload.MAX_JSON) {
+            throw new IOException("Il documento supera 32768 byte");
+        }
     }
 
     static JsonNode inspectStress(String text) throws IOException {
@@ -92,9 +100,9 @@ final class Wire {
         }
     }
 
-    private static int checksum(byte[] json) {
+    private static int checksum(byte[] body) {
         var crc = new CRC32C();
-        crc.update(json);
+        crc.update(body);
         return (int) crc.getValue();
     }
 

@@ -62,3 +62,8 @@ quando non trova una configurazione interna compatibile con i vincoli.
 ## Consolidamento 1.0.0
 
 Il formato wire v1 e i suoi vettori storici sono congelati. La presentazione in euro appartiene al solo editor. La fotocamera espone tutto il fotogramma e conserva il campionamento adattivo. Il fondo AdE rimane disponibile per confronti locali tramite copia verificata per SHA-256. Il kit distribuibile stampa due allegati autonomi senza riprodurre il modulo. [Specifica](protocol.md) · [Condizioni dei materiali](dependencies.md)
+
+
+## Wire F24Q2
+
+Lo studio comparativo ha selezionato CBOR deterministico con chiavi numeriche, CRC-32C, zlib e Base45 con correzione M. Il prefisso F24Q2 identifica il nuovo wire. Il modello dei dati conserva la versione 1. La lettura del wire storico F24Q1 è mantenuta. [Misure](wire-optimization-study.md) · [Specifica](wire-v2.md)

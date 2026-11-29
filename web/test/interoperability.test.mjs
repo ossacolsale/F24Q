@@ -8,7 +8,7 @@ import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {extname, join, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {base45, crc32c, decodeQR, parseJSON, toJSON} from '../protocol.mjs';
+import {base45, crc32c, decodeQR, encodeQR, parseJSON, toJSON} from '../protocol.mjs';
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -36,6 +36,27 @@ test('Vettori v1, CRC, numeri esatti e rifiuto di stream malevoli', async () => 
     assert.throws(() => parseJSON('{"schemaVersion":1,"schemaVersion":1}'), /duplicata/);
     assert.throws(() => parseJSON('{"schemaVersion":1,"\u005fsconosciuto":0}'), /sconosciuto/);
     assert.throws(() => parseJSON(String.raw`{"schemaVersion":1,"\u0073chemaVersion":1}`), /duplicata/);
+});
+
+test('Vettori indipendenti v2 e rifiuto del CBOR non canonico', async () => {
+    const vectors = join(root, 'src/test/resources/it/f24q');
+    for (const [suffix, file] of [['', join(root, 'examples/f24-semplificato.json')],
+        ['-stress', sample], ['-exact', join(vectors, 'exact-v2.json')]]) {
+        const expected = parseJSON(await readFile(file, 'utf8'));
+        const reference = await readFile(join(vectors, 'reference-v2' + suffix + '.txt'), 'utf8');
+        assert.equal(toJSON(await decodeQR(reference)), toJSON(expected));
+        const encoded = await encodeQR(expected);
+        assert.ok(encoded.startsWith('F24Q2:'));
+        assert.equal(toJSON(await decodeQR(encoded)), toJSON(expected));
+    }
+    for (const hex of ['a200f400f5', 'a2010100f4', 'a1001801', 'bf00f4ff', 'c001',
+        '1b8000000000000000', 'a000', 'a118346161', 'a10061ff', '9b7fffffffffffffff']) {
+        const body = Buffer.from(hex, 'hex');
+        const frame = Buffer.alloc(body.length + 4);
+        body.copy(frame);
+        frame.writeUInt32BE(crc32c(body), body.length);
+        await assert.rejects(decodeQR('F24Q2:' + base45(deflateSync(frame))), undefined, hex);
+    }
 });
 
 test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Java e XML', async () => {

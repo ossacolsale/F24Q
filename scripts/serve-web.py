@@ -20,6 +20,7 @@ ASSETS = {
     '/style.css': ('style.css', 'text/css'),
     '/app.mjs': ('app.mjs', 'text/javascript'),
     '/protocol.mjs': ('protocol.mjs', 'text/javascript'),
+    '/cbor.mjs': ('cbor.mjs', 'text/javascript'),
     '/qr-image.mjs': ('qr-image.mjs', 'text/javascript'),
     '/vendor/jsQR.js': ('vendor/jsQR.js', 'text/javascript'),
     '/vendor/qrcode.mjs': ('vendor/qrcode.mjs', 'text/javascript'),
