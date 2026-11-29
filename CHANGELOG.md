@@ -11,7 +11,7 @@ F24Q è una proposta di Giancarlo Mangiagli. [Paternità e genesi](AUTHORS.md) �
 - Lo ZIP comprende schemi, vettori, materiale per integratori e una presentazione istituzionale. I test di stampa usano due deleghe sintetiche. Per i profili che richiedono il fondo AdE, il JAR usa una copia locale verificata per hash.
 - CBI e F24A0 storici restano disponibili per prove offline. I canali correnti, il pagamento e l’autenticazione del mittente esulano dalle capacità della release.
 
-Stato al 26 novembre 2026: pacchetto predisposto per il riscontro finale del maintainer. [Esiti e procedura mobile](docs/validation.md) · [Licenze](LICENSE.md)
+Le integrazioni per il pilota offline comprendono il PDF semplificato statico bidirezionale e i profili storici F24A0 verificati sui campioni documentati. Il profilo sperimentale F24EP a saldo zero resta disponibile per riprodurre i collaudi. [Matrice](docs/interoperability-matrix.md) · [Verifiche](docs/validation.md) · [Licenze](LICENSE.md)
 
 ## Evidenze delle versioni candidate
 

@@ -1,5 +1,11 @@
 # Verifiche
 
+## Perimetro del pilota offline · 29 novembre 2026
+
+I convertitori integrati sono descritti nella [matrice di interoperabilità](interoperability-matrix.md). La build Maven con Java 17 ha superato 36 test, con 6 prove esterne saltate. Sono stati verificati il percorso QR → PDF semplificato → QR e la ricostruzione F24EP a saldo zero tramite il pacchetto estratto. I riscontri AdE riguardano i campioni documentati. [F24A0](official-validation.md#verifica-mirata-del-29-novembre-2026) · [F24EP](f24ep.md#riscontri-del-29-novembre-2026)
+
+Per decisione del maintainer, il pilota e la revisione complessiva su `main` procedono senza ulteriori collaudi fisici su smartphone. Le prove fisiche storiche restano documentate. La procedura riportata sotto è disponibile per eventuali prove future.
+
 ## Consolidamento software 1.0.0 · 26 novembre 2026
 
 Il maintainer ha riferito che nello stressogeno reale il QR doveva superare di molto i bordi del mirino rc.5. La nuova anteprima usa tutto il video con proporzioni conservate. Le letture complete e i tentativi centrali elaborano le dimensioni native del video. La scena resta interamente visibile anche durante il tentativo centrale.
@@ -27,11 +33,11 @@ python3 scripts/assembla-release.py
 
 Lo ZIP contiene un JAR eseguibile e un’app web già pronta. Per ricompilare Java usare il checkout completo. Dopo l’estrazione `sha256sum -c SHA256SUMS` verifica i singoli file. Il kit in `output/pdf/f24q-1.0.0/` contiene i due QR e fogli HTML stampabili al 100%. Il maintainer può riusare direttamente i due PDF già stampati della rc.5.
 
-### Ultimo collaudo su smartphone
+### Procedura facoltativa per prove su smartphone
 
 1. Sul computer avvia `python3 scripts/serve-web.py --bind 192.168.1.10 --port 8443`, sostituendo l’IP LAN coperto dal certificato. Sul telefono apri l’URL HTTPS indicato, ricarica la pagina e scegli **Attiva fotocamera**.
 2. Acquisisci dal vivo prima il normale, poi lo stressogeno. Avvicinati lentamente mantenendo tutto il bordo bianco, attendi la messa a fuoco e limita riflessi e movimento. Per ciascuno verifica le dieci righe e salva il JSON come `normale-letto.json` e `stress-letto.json`. Annota telefono, browser, supporto, numero di tentativi ed esito. Una foto riuscita dopo un insuccesso dal vivo va registrata separatamente.
-3. Copia i due JSON sul computer. Dalla radice del pacchetto esegui il confronto integrale qui sotto in una shell POSIX. La CLI valida ogni documento e lo riscrive in forma canonica. Il comando deve stampare due conferme, inclusi i campi facoltativi e la provenienza. Registra eventuali difficoltà d’inquadratura prima di autorizzare tag e pubblicazione.
+3. Copia i due JSON sul computer. Dalla radice del pacchetto esegui il confronto integrale qui sotto in una shell POSIX. La CLI valida ogni documento e lo riscrive in forma canonica. Il comando deve stampare due conferme, inclusi i campi facoltativi e la provenienza. Annota eventuali difficoltà d’inquadratura insieme all’esito della prova.
 
 ```sh
 staging=$(mktemp -d)
