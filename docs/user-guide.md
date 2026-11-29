@@ -101,9 +101,11 @@ fiscale con differenze. Gli output esistenti sono protetti da sovrascrittura.
 java -jar "$JAR" convert json examples/f24a0-contribuente.json xml delega.xml
 java -Df24q.template=/percorso/modello.pdf -jar "$JAR" batch auto fornitura.f24 risultati
 java -Df24q.template=/percorso/modello.pdf -jar "$JAR" batch json-batch deleghe.json risultati-parziali --partial
+java -jar "$JAR" batch json-batch deleghe.json allegati --solo-qr
 ```
 
 `batch` scrive un QR PNG e un PDF demo per delega, più `manifest.json`.
+Con `--solo-qr` genera i PNG e il manifest senza un fondo PDF.
 La modalità rigorosa pubblica la directory solo quando tutte le
 conversioni riescono. Con `--partial` il manifest riporta gli indici
 riusciti e quelli falliti. Un tracciato sorgente strutturalmente

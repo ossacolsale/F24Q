@@ -10,7 +10,7 @@ Per il sito, copia il [logo orizzontale](../../web/brand/logo.svg) tra le risors
 
 ## Metadati GitHub proposti
 
-**Descrizione** — Protocollo aperto per scambiare offline dati di deleghe F24 semplificate tramite QR. Specifica v1, CLI Java e dimostratore web.
+**Descrizione** — Protocollo aperto per scambiare offline dati di deleghe F24 semplificate tramite QR. Specifica F24Q2, CLI Java e dimostratore web.
 
 **Sito** — `https://www.giancarlomangiagli.it/` come riferimento attuale. Aggiorna il campo con `https://www.giancarlomangiagli.it/F24Q/` dopo la pubblicazione della sezione.
 

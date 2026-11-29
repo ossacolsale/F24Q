@@ -28,7 +28,7 @@ public final class Main {
             Map.entry("validate", "validate <formato|auto> <file> [--fiscal] [--map file.json]"),
             Map.entry("convert", "convert <formato-in> <input> <formato-out> <output> [--context file.json] [--map file.json]"),
             Map.entry("extract", "extract <formato|auto> <input> <indice 1..N> <formato-out> <output> [--context file.json]"),
-            Map.entry("batch", "batch <formato|auto> <input> <directory-nuova> [--partial] [--map file.json]"),
+            Map.entry("batch", "batch <formato|auto> <input> <directory-nuova> [--solo-qr] [--partial] [--map file.json]"),
             Map.entry("compare", "compare <formato|auto> <file> <formato|auto> <file> [--map file.json]"),
             Map.entry("context", "context <formato|auto> <file> <output-local.json> [--map file.json]"),
             Map.entry("check-report", "check-report record <formato> <fornitura> <versione> <passed|failed|not-run> <output> [--evidence file]\n"
@@ -157,12 +157,12 @@ public final class Main {
                 report(out, json, result, "Convertite " + documents.size() + " deleghe in " + target.spec().id());
             }
             case "batch" -> {
-                args.expect(4, Set.of("--partial", "--map"));
+                args.expect(4, Set.of("--solo-qr", "--partial", "--map"));
                 boolean partial = args.flags().contains("--partial");
                 var selected = open(values.get(1), values.get(2), options(args, "--map"), partial);
                 var data = selected.data();
                 var report = F24Q.esportaDocumenti(new F24Q.Documenti(data.delegations(), data.context(), data.warnings()),
-                        Path.of(values.get(3)), partial);
+                        Path.of(values.get(3)), partial, args.flags().contains("--solo-qr"));
                 report(out, json, (ObjectNode) report, "Manifest salvato nella directory di destinazione");
                 return report.path("fallite").asInt() == 0 ? 0 : 3;
             }
@@ -379,7 +379,7 @@ public final class Main {
             for (int i = 0; i < args.length; i++) {
                 String arg = args[i];
                 switch (arg) {
-                    case "--json", "--help", "--fiscal", "--partial" -> flags.add(arg);
+                    case "--json", "--help", "--fiscal", "--partial", "--solo-qr" -> flags.add(arg);
                     case "--map", "--context", "--evidence" -> {
                         if (i + 1 == args.length || args[i + 1].startsWith("--") || options.containsKey(arg)) {
                             throw error("BAD_USAGE", arg, "Serve un solo file per questa opzione");
@@ -404,7 +404,8 @@ public final class Main {
         void expect(int count, Set<String> allowed) {
             if (items.size() != count || !allowed.containsAll(options.keySet())
                     || (flags.contains("--fiscal") && !allowed.contains("--fiscal"))
-                    || (flags.contains("--partial") && !allowed.contains("--partial"))) {
+                    || (flags.contains("--partial") && !allowed.contains("--partial"))
+                    || (flags.contains("--solo-qr") && !allowed.contains("--solo-qr"))) {
                 throw error("BAD_USAGE", "comando", "Argomenti non validi. Consultare --help");
             }
         }

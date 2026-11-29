@@ -1,6 +1,6 @@
 # Segnalare una vulnerabilità
 
-La linea di riferimento per la CLI Java e il dimostratore web è il software 1.0.0 sul branch `main`, con protocollo v1. Le versioni candidate precedenti sono archiviate come evidenze di collaudo.
+La linea di riferimento per la CLI Java e il dimostratore web è il software 1.0.0 sul branch `main`, con generazione F24Q2 e lettura F24Q1/F24Q2. Le versioni candidate precedenti sono archiviate come evidenze di collaudo.
 
 Quando disponibile, usa **Security → Advisories → Report a vulnerability** per aprire una segnalazione privata. Se il pulsante manca, usa un recapito pubblico del maintainer per chiedere un canale riservato prima di inviare dettagli. [Advisories GitHub](https://github.com/ossacolsale/F24Q/security/advisories) · [Sito del maintainer](https://www.giancarlomangiagli.it/)
 

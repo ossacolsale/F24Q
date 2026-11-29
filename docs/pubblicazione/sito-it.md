@@ -10,10 +10,10 @@ Un comune calcola il tributo e invia l’avviso con il modello F24. Può aggiung
 
 ## Documenti e download
 
-La specifica v1 permette a enti e sviluppatori di creare lettori e generatori indipendenti. Il software di riferimento 1.0.0 comprende un dimostratore per il browser e una CLI Java con esempi sintetici. F24Q è una proposta sperimentale. Per verificare la provenienza della delega serve un canale fidato.
+La specifica F24Q2 permette a enti e sviluppatori di creare lettori e generatori indipendenti. Il software di riferimento 1.0.0 comprende un dimostratore, una CLI e un SDK con esempi sintetici. F24Q è una proposta sperimentale. Per verificare la provenienza della delega serve un canale fidato.
 
 - [Repository F24Q](https://github.com/ossacolsale/F24Q)
-- [Specifica v1](https://github.com/ossacolsale/F24Q/blob/main/docs/protocol.md) e [guida per integratori](https://github.com/ossacolsale/F24Q/blob/main/docs/integration-guide.md)
+- [Specifica F24Q2](https://github.com/ossacolsale/F24Q/blob/main/docs/wire-v2.md) e [guida per integratori](https://github.com/ossacolsale/F24Q/blob/main/docs/integration-guide.md)
 - [Presentazione istituzionale in PDF](https://github.com/ossacolsale/F24Q/blob/main/docs/presentazione.pdf)
 - [Release e download](https://github.com/ossacolsale/F24Q/releases)
 
@@ -21,7 +21,7 @@ Enti pubblici, intermediari e software house interessati a un pilota o a un conf
 
 <!-- Metadati da riportare nel CMS
 Titolo SEO: F24Q | Protocollo QR aperto per il modello F24 semplificato
-Meta description: F24Q è una proposta aperta per scambiare offline tramite QR i dati di una delega F24 semplificata. Specifica v1, software di riferimento ed esempio IMU.
+Meta description: F24Q è una proposta aperta per scambiare offline tramite QR i dati di una delega F24 semplificata. Specifica F24Q2, software di riferimento ed esempio IMU.
 Testo social: Un QR per riusare i dati di un F24 semplificato. F24Q propone una specifica aperta verificabile con esempi sintetici.
 Alt del logo: Logo F24Q
 Immagine social: docs/brand/copertina.png

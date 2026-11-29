@@ -6,7 +6,7 @@ F24A0 e CBI restano disponibili per riprodurre i collaudi. Gli sviluppi CBI rest
 
 L'esempio sintetico usa il sottoinsieme del tracciato contribuente 2015
 verificato localmente. Un QR acquisito dalla fotocamera può essere salvato
-come testo `F24Q1:` in UTF-8, preservando eventuali spazi finali. Anche
+come testo `F24Q2:` o `F24Q1:` in UTF-8, preservando eventuali spazi finali. Anche
 il formato `qr-png` è supportato.
 
 ```bash

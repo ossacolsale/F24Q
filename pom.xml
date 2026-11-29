@@ -59,6 +59,19 @@
                 </configuration>
             </plugin>
             <plugin>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.1.2</version>
+                <configuration><forceCreation>true</forceCreation></configuration>
+                <executions>
+                    <execution>
+                        <id>sdk</id>
+                        <goals><goal>jar</goal></goals>
+                        <phase>package</phase>
+                        <configuration><classifier>sdk</classifier></configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <artifactId>maven-shade-plugin</artifactId>
                 <version>3.6.1</version>
                 <executions>

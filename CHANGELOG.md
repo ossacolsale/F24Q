@@ -6,7 +6,7 @@ Una proposta aperta per rappresentare una delega F24 semplificata in un QR. Enti
 
 F24Q è una proposta di Giancarlo Mangiagli. [Paternità e genesi](AUTHORS.md) · [Citazione](CITATION.cff)
 
-- La specifica v1 riunisce il dizionario dei campi, i limiti numerici, le procedure di rifiuto e un esempio IMU verificabile. Prefisso, schema e formato dei QR prodotti in precedenza restano compatibili.
+- Il wire F24Q2 usa CBOR numerico con zlib, Base45 e CRC-32C. Il modello conserva il dizionario e la versione dei dati. I lettori riconoscono anche F24Q1. La libreria Java e il modulo JavaScript sono distribuibili localmente con un Conformance Kit.
 - L’anteprima mobile mostra l’intero fotogramma. La scansione prosegue dopo un QR estraneo, gli importi si compilano in euro con virgola e la revisione precede l’esportazione.
 - Lo ZIP comprende schemi, vettori, materiale per integratori e una presentazione istituzionale. I test di stampa usano due deleghe sintetiche. Per i profili che richiedono il fondo AdE, il JAR usa una copia locale verificata per hash.
 - CBI e F24A0 storici restano disponibili per prove offline. I canali correnti, il pagamento e l’autenticazione del mittente esulano dalle capacità della release.

@@ -4,7 +4,7 @@
 
 F24Q è una proposta aperta per scambiare tramite QR i dati di una delega **F24 semplificata**. Un comune può allegare il QR a un avviso IMU. Il cittadino, il suo professionista o un gestionale compatibile possono rileggere tributi, riferimenti e importi senza trascriverli.
 
-Il protocollo **v1** descrive una delega con un massimo di dieci righi ER, RG ed EL. Un ente può generare il QR e un terzo può leggerlo offline, senza un intermediario F24Q. Il versamento avviene separatamente sui canali ammessi. F24Q è indipendente dall’Agenzia delle Entrate e dai prestatori di pagamento.
+Il modello F24Q descrive una delega con un massimo di dieci righi ER, RG ed EL. Un ente può generare il QR e un terzo può leggerlo offline, senza un intermediario F24Q. Il wire raccomandato è **F24Q2**. I lettori di riferimento accettano anche F24Q1. Il versamento avviene separatamente sui canali ammessi. F24Q è indipendente dall’Agenzia delle Entrate e dai prestatori di pagamento.
 
 ## Provalo con una delega sintetica
 
@@ -22,13 +22,17 @@ Nel browser puoi acquisire il PNG, compilare il semplificato, verificare i dati 
 python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
+## Integra F24Q
+
+L’SDK offre una libreria Java, un modulo per browser e Node.js con tipi TypeScript, la CLI di conversione e il Conformance Kit. [Esempi e percorsi di integrazione](docs/integration-guide.md)
+
 ## Scegli il percorso
 
 | A chi serve | Dove iniziare |
 |---|---|
 | Cittadini, imprese e studi | [Acquisire, compilare e verificare una delega](docs/user-guide.md) |
 | Comuni, banche e software house | [Proposta per un pilota · PDF di due pagine](docs/presentazione.pdf) |
-| Sviluppatori | [Specifica v1 con esempio completo](docs/protocol.md) · [Integrazione, schemi e vettori](docs/integration-guide.md) |
+| Sviluppatori | [Specifica F24Q2](docs/wire-v2.md) · [Integrazione, schemi e vettori](docs/integration-guide.md) |
 | Chi valuta un’adozione | [Capacità verificate e profili sperimentali](docs/interoperability-matrix.md) · [Sicurezza](docs/security.md) · [Collaudi](docs/validation.md) |
 
 La CLI Java e l’applicazione web sono implementazioni di riferimento. La CLI converte in entrambe le direzioni il PDF semplificato statico verificato e i profili storici F24A0. Gli altri import PDF dipendono dal profilo. Il CBI F4 storico resta sperimentale e congelato. L’IBAN è escluso dal QR. Chi riceve il QR può leggerne i dati fiscali e deve verificare la provenienza della delega. [Matrice dei formati](docs/interoperability-matrix.md)
@@ -44,6 +48,6 @@ Le implementazioni di riferimento sono disponibili alle condizioni di licenza. C
 ## Come citare F24Q
 
 - **Software** — Giancarlo Mangiagli, *F24Q: implementazioni di riferimento per le deleghe F24 semplificate*, versione 1.0.0. [Metadati di citazione](CITATION.cff)
-- **Protocollo** — Giancarlo Mangiagli, *F24Q v1: specifica di interoperabilità*. Indicare, se possibile, il commit consultato. [Specifica v1](docs/protocol.md)
+- **Protocollo** — Giancarlo Mangiagli, *F24Q v2: codifica del QR*. Indicare, se possibile, il commit consultato. [Specifica F24Q2](docs/wire-v2.md)
 
 **English.** F24Q is an open, offline protocol for exchanging one simplified Italian F24 tax form through a QR code. Public bodies and software vendors can implement both ends independently. The Java and browser tools read and write the same data. Payment, authentication and acceptance by a payment provider are outside the protocol. [Integrator guide](docs/integration-guide.md)

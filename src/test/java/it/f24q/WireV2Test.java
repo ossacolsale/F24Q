@@ -38,6 +38,13 @@ final class WireV2Test {
         }
     }
 
+    @Test
+    void rejectsPackagedInvalidWireVectors() {
+        for (String caseName : new String[]{"crc", "duplicato", "limite"}) {
+            assertThrows(IOException.class, () -> Wire.decode(qr("invalid-v2-" + caseName)), caseName);
+        }
+    }
+
     private static String qr(String name) throws IOException {
         return Formats.qrText(Files.readAllBytes(VECTORS.resolve(name + ".txt")));
     }

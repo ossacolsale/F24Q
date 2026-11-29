@@ -1,6 +1,6 @@
 # Matrice di interoperabilità
 
-Stato della verifica dei formati pubblici al 29 novembre 2026. Per i PDF conta il profilo esatto. Le conversioni operano offline.
+Stato della verifica dei formati pubblici al 29 novembre 2026. Le conversioni operano offline. La CLI e la facciata Java condividono gli ID della matrice. Il modulo JavaScript espone il testo QR e il modello JSON. Per i PDF conta il profilo esatto. [Guida all’SDK](integration-guide.md)
 
 ## Protocollo nativo
 
@@ -54,7 +54,7 @@ Su decisione del maintainer, lo sviluppo di CBI, F24EP, ELIDE e Accise è congel
 | Livello | Evidenza |
 |---|---|
 | Integrità | Il CRC coincide con quello dei byte letti. |
-| Conformità v1 | Prefisso, stream, struttura, campi e limiti sono validi. |
+| Conformità F24Q | Prefisso, stream, struttura, campi e limiti sono validi per la versione wire dichiarata. |
 | Correttezza aritmetica | Il saldo coincide con debiti meno crediti. |
 | Controllo fiscale formale | Esito limitato alle regole verificate localmente o al campione e alla versione del validatore ministeriale documentati. |
 | Ammissibilità del canale | Dipende dalla disciplina applicabile alla delega e alla data del versamento. |

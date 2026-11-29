@@ -1,7 +1,7 @@
 # Dipendenze Java
 
-Versioni fissate in [pom.xml](../pom.xml). Il JAR contiene il codice e le
-risorse delle dipendenze di esecuzione.
+Versioni fissate in [pom.xml](../pom.xml). Il JAR eseguibile contiene le risorse e
+il codice delle dipendenze. Il JAR SDK le risolve tramite lo stesso POM.
 
 | Libreria | Uso | Licenza |
 |---|---|---|
@@ -13,8 +13,9 @@ risorse delle dipendenze di esecuzione.
 ## Dimostratore web
 
 Le risorse distribuite localmente sono file ufficiali non modificati.
-Il browser usa le API native per zlib. Playwright serve per i test
-e non è richiesto dal dimostratore.
+Il dimostratore e il modulo npm usano le API native per zlib. Il modulo
+distribuito via tarball locale è puro ESM e non ha dipendenze npm di
+esecuzione. Playwright serve ai test.
 
 | File | Provenienza | Licenza |
 |---|---|---|

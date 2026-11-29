@@ -1,0 +1,11 @@
+{
+  "name": "f24q",
+  "version": "1.0.0",
+  "description": "Codec F24Q offline per browser e Node.js",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {"node": ">=22"},
+  "exports": {".": {"types": "./f24q.d.mts", "import": "./f24q.mjs"}},
+  "types": "./f24q.d.mts"
+}

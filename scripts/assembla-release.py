@@ -1,9 +1,12 @@
 """Crea il kit di stampa e lo ZIP locale di F24Q."""
 import argparse
+import gzip
 import hashlib
 from pathlib import Path
 import subprocess
 import sys
+import tarfile
+from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +20,8 @@ web/brand/logo.svg web/brand/favicon.svg
 docs/cbi-ispezione.md docs/decisions.md docs/dependencies.md docs/external-corpus.json docs/external-corpus.md
 docs/field-mapping.md docs/format-specifications.md docs/interoperability-matrix.md docs/official-validation.md docs/f24ep.md
 docs/protocol.md docs/rc3.md docs/rc4.md docs/rc5.md docs/sources.md docs/user-guide.md docs/validation.md
+docs/wire-v2.md docs/wire-optimization-study.md
+research/wire/study.py research/wire/requirements.txt research/wire/Bench.java research/wire/native.mjs research/wire/optical.py
 examples/f24-semplificato-10-qr.txt examples/f24-semplificato-10.json examples/f24-semplificato-10.xml
 examples/f24-semplificato-piatto.json examples/f24-semplificato.json examples/f24a0-atto-4001.json
 examples/f24a0-atto-a196.json examples/f24a0-contribuente.json examples/f24a0-detrazione-3912.json
@@ -25,54 +30,45 @@ scripts/acquire-corpus.py scripts/assembla-release.py scripts/check-ade.py scrip
 scripts/kit-stampa.py scripts/serve-web.py scripts/CollaudoAde.java scripts/CompilaPiatto.java
 scripts/CompilaSemplificato.java scripts/reproduce-tal.cjs scripts/tests/test_ade.py scripts/tests/test_serve_web.py
 src/main/java/it/f24q/F24Q.java
+src/main/java/it/f24q/FormatSpec.java src/main/java/it/f24q/ConversionError.java
 src/main/resources/it/f24q/schema/f24q-v1.schema.json src/main/resources/it/f24q/schema/f24q-v1.xsd
 src/test/resources/it/f24q/reference-v1.txt src/test/resources/it/f24q/invalid-v1.txt
+src/test/resources/it/f24q/reference-v1-stress.txt
 src/test/resources/it/f24q/f24a0-2015-golden.f24 src/test/resources/it/f24q/f24ep-2016-golden.f24
 src/test/resources/it/f24q/stress.json
-web/index.html web/style.css web/app.mjs web/protocol.mjs web/cbor.mjs web/qr-image.mjs web/package.json
+src/test/resources/it/f24q/reference-v2.txt src/test/resources/it/f24q/reference-v2-stress.txt
+src/test/resources/it/f24q/reference-v2-exact.txt src/test/resources/it/f24q/exact-v2.json
+src/test/resources/it/f24q/invalid-v2-crc.txt src/test/resources/it/f24q/invalid-v2-duplicato.txt
+src/test/resources/it/f24q/invalid-v2-limite.txt
+sdk/java/pom.xml sdk/java/src/main/java/F24QExample.java sdk/javascript/example.mjs
+sdk/javascript/package.template.json sdk/javascript/f24q.d.mts sdk/javascript/README.md sdk/browser/index.html sdk/browser/example.mjs
+sdk/conformance/README.md sdk/conformance/check.py
+web/index.html web/style.css web/app.mjs web/protocol.mjs web/cbor.mjs web/f24q.mjs web/qr-image.mjs web/package.json
 web/package-lock.json web/test/interoperability.test.mjs web/vendor/jsQR.js web/vendor/jsqr.LICENSE.txt
 web/vendor/qrcode.mjs web/vendor/qrcode.LICENSE.txt
 '''.split()
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--jar', type=Path)
-    parser.add_argument('--kit', type=Path)
-    parser.add_argument('--archive', type=Path)
-    args = parser.parse_args()
-    name = f'f24q-{VERSION}'
-    kit = 'output/pdf/' + name
-    args.jar = args.jar or ROOT / 'target' / (name + '.jar')
-    args.kit = args.kit or ROOT / kit
-    args.archive = args.archive or ROOT / 'target' / (name + '.zip')
-    if not args.jar.is_file():
-        parser.error('JAR assente. Eseguire mvn package.')
-    sidecar = args.archive.with_suffix('.sha256')
-    with ZipFile(args.jar) as jar:
-        if any(name.lower().endswith('.pdf') for name in jar.namelist()):
-            parser.error('Il JAR distribuibile non deve contenere PDF.')
-        properties = jar.read('META-INF/maven/it.f24q/f24q/pom.properties').decode().splitlines()
-        if f'version={VERSION}' not in properties:
-            parser.error('Versione del JAR diversa dalla distribuzione richiesta.')
-    if args.kit.exists() or args.archive.exists() or sidecar.exists():
-        parser.error('Scegliere nuove destinazioni per il kit e lo ZIP.')
-    args.kit.parent.mkdir(parents=True, exist_ok=True)
-    args.archive.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([sys.executable, str(ROOT / 'scripts/kit-stampa.py'),
-                    str(args.jar.resolve()), str(args.kit.resolve()), '--senza-modulo'], check=True)
+def npm_archive(path):
+    inputs = {
+        'package.json': 'sdk/javascript/package.template.json',
+        'f24q.d.mts': 'sdk/javascript/f24q.d.mts',
+        'README.md': 'sdk/javascript/README.md',
+        'LICENSE': 'LICENSES/Apache-2.0.txt',
+    }
+    inputs.update({name: f'web/{name}' for name in ('f24q.mjs', 'protocol.mjs', 'cbor.mjs')})
+    with path.open('xb') as raw, gzip.GzipFile(fileobj=raw, mode='wb', filename='', mtime=0) as compressed:
+        with tarfile.open(fileobj=compressed, mode='w') as tar:
+            for name, source in sorted(inputs.items()):
+                file = ROOT / source
+                info = tarfile.TarInfo('package/' + name)
+                info.size = file.stat().st_size
+                with file.open('rb') as data:
+                    tar.addfile(info, data)
 
-    files = {file: ROOT / file for file in FILES}
-    files['target/' + name + '.jar'] = args.jar
-    files[kit + '/manifest.json'] = args.kit / 'manifest.json'
-    for sample in ('semplificato-10', 'stress'):
-        for suffix in ('json', 'xml', 'txt', 'png', 'html'):
-            file = f'{sample}.{suffix}'
-            files[kit + '/' + file] = args.kit / file
-    for path in files.values():
-        if not path.is_file() or path.resolve() != path.absolute():
-            parser.error(f'Atteso un file regolare senza collegamenti simbolici: {path}')
-    with ZipFile(args.archive, 'x') as zipfile:
+
+def archive_files(archive, files):
+    with ZipFile(archive, 'x') as zipfile:
         sums = []
         for archive_path, path in sorted(files.items()):
             info = ZipInfo(archive_path)
@@ -81,16 +77,83 @@ def main():
             zipfile.writestr(info, data, compress_type=ZIP_DEFLATED)
             sums.append(f'{hashlib.sha256(data).hexdigest()}  {archive_path}\n')
         zipfile.writestr(ZipInfo('SHA256SUMS'), ''.join(sums))
-    with ZipFile(args.archive) as zipfile:
+    with ZipFile(archive) as zipfile:
         if zipfile.testzip() is not None:
             raise OSError('ZIP non integro')
-    checksum = hashlib.sha256()
-    with args.archive.open('rb') as data:
-        for chunk in iter(lambda: data.read(1024 * 1024), b''):
-            checksum.update(chunk)
+
+
+def checksum(archive, sidecar):
+    with archive.open('rb') as data:
+        digest = hashlib.file_digest(data, 'sha256').hexdigest()
     with sidecar.open('x', encoding='ascii') as output:
-        output.write(f'{checksum.hexdigest()}  {args.archive.name}\n')
-    print(f'{checksum.hexdigest()}  {args.archive.name}')
+        output.write(f'{digest}  {archive.name}\n')
+    print(f'{digest}  {archive.name}')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--jar', type=Path)
+    parser.add_argument('--sdk-jar', type=Path)
+    parser.add_argument('--kit', type=Path)
+    parser.add_argument('--archive', type=Path)
+    args = parser.parse_args()
+    name = f'f24q-{VERSION}'
+    kit = 'output/pdf/' + name
+    args.jar = args.jar or ROOT / 'target' / (name + '.jar')
+    sdk_jar = args.sdk_jar or args.jar.with_name(name + '-sdk.jar')
+    args.kit = args.kit or ROOT / kit
+    args.archive = args.archive or ROOT / 'target' / (name + '.zip')
+    if not args.jar.is_file() or not sdk_jar.is_file():
+        parser.error('JAR eseguibile o SDK assente. Eseguire mvn package.')
+    sidecar = args.archive.with_suffix('.sha256')
+    npm = args.archive.with_name(name + '.tgz')
+    conformance = args.archive.with_name(args.archive.stem + '-conformance.zip')
+    conformance_sha = conformance.with_suffix('.sha256')
+    npm_sha = npm.with_name(npm.name + '.sha256')
+    for file in (args.jar, sdk_jar):
+        with ZipFile(file) as jar:
+            if any(entry.lower().endswith('.pdf') for entry in jar.namelist()):
+                parser.error('Il JAR distribuibile non deve contenere PDF.')
+            properties = jar.read('META-INF/maven/it.f24q/f24q/pom.properties').decode().splitlines()
+            if f'version={VERSION}' not in properties:
+                parser.error('Versione del JAR diversa dalla distribuzione richiesta.')
+    if any(path.exists() for path in (args.kit, args.archive, sidecar, npm, npm_sha, conformance, conformance_sha)):
+        parser.error('Scegliere nuove destinazioni per il kit e lo ZIP.')
+    args.kit.parent.mkdir(parents=True, exist_ok=True)
+    args.archive.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([sys.executable, str(ROOT / 'scripts/kit-stampa.py'),
+                    str(args.jar.resolve()), str(args.kit.resolve()), '--senza-modulo'], check=True)
+
+    files = {file: ROOT / file for file in FILES}
+    files['target/' + name + '.jar'] = args.jar
+    files['target/' + name + '-sdk.jar'] = sdk_jar
+    npm_archive(npm)
+    files['sdk/javascript/' + npm.name] = npm
+    files[kit + '/manifest.json'] = args.kit / 'manifest.json'
+    for sample in ('semplificato-10', 'stress'):
+        for suffix in ('json', 'xml', 'txt', 'png', 'html'):
+            file = f'{sample}.{suffix}'
+            files[kit + '/' + file] = args.kit / file
+    for path in files.values():
+        if not path.is_file() or path.resolve() != path.absolute():
+            parser.error(f'Atteso un file regolare senza collegamenti simbolici: {path}')
+    vector_files = {key: value for key, value in files.items() if key.startswith((
+        'examples/', 'src/test/resources/it/f24q/', 'src/main/resources/it/f24q/schema/',
+        'sdk/conformance/', 'LICENSES/', kit + '/')) or key in ('LICENSE.md', 'AUTHORS.md',
+                                                              'docs/protocol.md', 'docs/wire-v2.md')}
+    with TemporaryDirectory(prefix='f24q-javadoc-') as temporary:
+        api_docs = Path(temporary)
+        java_api = [str(files[f'src/main/java/it/f24q/{name}.java'])
+                    for name in ('F24Q', 'ConversionError', 'FormatSpec')]
+        subprocess.run(['javadoc', '-quiet', '-notimestamp', '--no-platform-links', '-Xdoclint:all,-missing',
+                        '-classpath', str(args.jar), '-d', str(api_docs), *java_api], check=True)
+        files.update({f'docs/api/java/{path.relative_to(api_docs).as_posix()}': path
+                      for path in api_docs.rglob('*') if path.is_file()})
+        archive_files(args.archive, files)
+    archive_files(conformance, vector_files)
+    checksum(args.archive, sidecar)
+    checksum(conformance, conformance_sha)
+    checksum(npm, npm_sha)
 
 
 if __name__ == '__main__':

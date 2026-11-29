@@ -1,0 +1,23 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>it.f24q.example</groupId>
+    <artifactId>f24q-integration-example</artifactId>
+    <version>1.0.0</version>
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>it.f24q</groupId><artifactId>f24q</artifactId>
+            <version>1.0.0</version><classifier>sdk</classifier>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
+            <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.5.4</version></plugin>
+            <plugin><artifactId>maven-jar-plugin</artifactId><version>3.1.2</version></plugin>
+        </plugins>
+    </build>
+</project>

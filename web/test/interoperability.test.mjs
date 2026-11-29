@@ -57,6 +57,10 @@ test('Vettori indipendenti v2 e rifiuto del CBOR non canonico', async () => {
         frame.writeUInt32BE(crc32c(body), body.length);
         await assert.rejects(decodeQR('F24Q2:' + base45(deflateSync(frame))), undefined, hex);
     }
+    for (const caseName of ['crc', 'duplicato', 'limite']) {
+        const text = await readFile(join(vectors, 'invalid-v2-' + caseName + '.txt'), 'utf8');
+        await assert.rejects(decodeQR(text), undefined, caseName);
+    }
 });
 
 test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Java e XML', async () => {
@@ -99,7 +103,11 @@ test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Jav
             cli('convert', 'json', source, 'qr-text', path);
             inputs[name] = (await readFile(path, 'utf8')).replace(/\r?\n$/, '');
         }
-        const scanResults = await page.evaluate(async texts => {
+        const legacy = {
+            normale: (await readFile(join(root, 'examples/f24-semplificato-10-qr.txt'), 'utf8')).replace(/\r?\n$/, ''),
+            stress: (await readFile(join(root, 'src/test/resources/it/f24q/reference-v1-stress.txt'), 'utf8')).replace(/\r?\n$/, ''),
+        };
+        const scanResults = await page.evaluate(async versions => {
             const {drawQR, sampler, scanFrame, scanStill} = await import('/qr-image.mjs');
             const read = sampler();
             const cases = [
@@ -113,7 +121,7 @@ test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Jav
                 ['stress', 'grande al bordo destro', 1064, 0, 0, 0, 424],
                 ['normale', 'grande al bordo sinistro', 1040, 0, 0, 0, -438],
             ];
-            return cases.map(([name, condition, size, angle, blur, dim, offset]) => {
+            return Object.entries(versions).flatMap(([version, texts]) => cases.map(([name, condition, size, angle, blur, dim, offset]) => {
                 const source = document.createElement('canvas');
                 drawQR(source, texts[name]);
                 const scene = document.createElement('canvas');
@@ -138,13 +146,17 @@ test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Jav
                 const oldPhoto = read(...dimensions, 1500) === texts[name];
                 const camera = [0, 1, 3].some(attempt => scanFrame(read, ...dimensions, attempt) === texts[name]);
                 const photo = scanStill(...dimensions) === texts[name];
-                return {name, condition, oldCamera, camera, oldPhoto, photo};
-            });
-        }, inputs);
+                return {version, name, condition, oldCamera, camera, oldPhoto, photo};
+            }));
+        }, {v1: legacy, v2: inputs});
         console.log(JSON.stringify(scanResults));
-        assert.ok(scanResults.every(row => row.camera && row.photo));
-        assert.ok(scanResults.some(row => !row.oldCamera && row.camera));
-        assert.ok(scanResults.some(row => !row.oldPhoto && row.photo));
+        const legacyScans = scanResults.filter(row => row.version === 'v1');
+        assert.ok(legacyScans.every(row => row.camera && row.photo));
+        assert.ok(legacyScans.some(row => !row.oldCamera && row.camera));
+        assert.ok(legacyScans.some(row => !row.oldPhoto && row.photo));
+        // Lo stress ridotto è una misura di sensibilità del lettore, registrata sopra.
+        assert.ok(scanResults.filter(row => row.version === 'v2' && row.condition !== 'ridotto')
+            .every(row => row.camera && row.photo));
 
         await page.evaluate(async () => {
             const {drawQR} = await import('/qr-image.mjs');

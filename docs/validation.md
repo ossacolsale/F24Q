@@ -1,5 +1,15 @@
 # Verifiche
 
+## Consolidamento F24Q2 e Integration SDK · 29 novembre 2026
+
+| Controllo | Esito |
+|---|---|
+| Java 17, `mvn package` | 40 test superati e 6 saltati, di cui 5 per il corpus esterno e 1 per il PDF Genzano. Il fondo semplificato fornito localmente ha consentito le prove PDF mirate. |
+| Python e Firefox headless | 5 test Python e 3 test web superati. Il lettore web ha recuperato entrambi i wire e ha scambiato PNG, testo, XML e JSON con Java. Nelle nove scene web di regressione, i due percorsi foto e fotocamera hanno letto 9/9 per F24Q1 e 8/9 per F24Q2. Il caso F24Q2 denso al centro, ridotto a 302 pixel, è il limite osservato in quella batteria. |
+| Distribuzione estratta | Verificati hash, esempio Java con la libreria, installazione npm, tipi TypeScript, esempio Node con interi a 64 bit, esempio browser, conversioni CLI e confronto con i vettori indipendenti. |
+
+Le altre scene sintetiche, in cui F24Q2 migliora i tassi aggregati con entrambi i lettori, sono nello [studio dei codec](wire-optimization-study.md). I collaudi fisici sono facoltativi. I profili correnti congelati restano descritti nella [matrice](interoperability-matrix.md).
+
 ## Perimetro del pilota offline · 29 novembre 2026
 
 I convertitori integrati sono descritti nella [matrice di interoperabilità](interoperability-matrix.md). La build Maven con Java 17 ha superato 36 test, con 6 prove esterne saltate. Sono stati verificati il percorso QR → PDF semplificato → QR e la ricostruzione F24EP a saldo zero tramite il pacchetto estratto. I riscontri AdE riguardano i campioni documentati. [F24A0](official-validation.md#verifica-mirata-del-29-novembre-2026) · [F24EP](f24ep.md#riscontri-del-29-novembre-2026)

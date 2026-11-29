@@ -10,10 +10,10 @@ A municipality calculates the tax and sends the notice with the F24 form. It can
 
 ## Documentation and downloads
 
-The v1 specification lets public bodies and developers build independent readers and generators. Version 1.0.0 of the reference software includes a browser demo and a Java command-line tool with synthetic examples. F24Q is an experimental proposal. Verify the source of a form through a trusted channel.
+The F24Q2 specification lets public bodies and developers build independent readers and generators. Version 1.0.0 of the reference software includes a browser demo, a command-line tool and an SDK with synthetic examples. F24Q is an experimental proposal. Verify the source of a form through a trusted channel.
 
 - [F24Q repository](https://github.com/ossacolsale/F24Q)
-- [v1 specification](https://github.com/ossacolsale/F24Q/blob/main/docs/protocol.md) and [integration guide](https://github.com/ossacolsale/F24Q/blob/main/docs/integration-guide.md)
+- [F24Q2 specification](https://github.com/ossacolsale/F24Q/blob/main/docs/wire-v2.md) and [integration guide](https://github.com/ossacolsale/F24Q/blob/main/docs/integration-guide.md)
 - [Project brief in Italian (PDF)](https://github.com/ossacolsale/F24Q/blob/main/docs/presentazione.pdf)
 - [Releases and downloads](https://github.com/ossacolsale/F24Q/releases)
 
@@ -21,7 +21,7 @@ Public bodies, financial intermediaries and software vendors interested in a pil
 
 <!-- CMS metadata
 SEO title: F24Q | Open QR protocol for simplified Italian F24 forms
-Meta description: F24Q is an open proposal to exchange simplified Italian F24 tax form data offline via QR code. Explore the v1 specification, reference tools and an example.
+Meta description: F24Q is an open proposal to exchange simplified Italian F24 tax form data offline via QR code. Explore the F24Q2 specification, reference tools and an example.
 Social text: A QR code for reusing simplified F24 tax form data. F24Q provides an open specification and synthetic examples for testing.
 Logo alt text: F24Q logo
 Social preview image: docs/brand/copertina.png
