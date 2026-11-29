@@ -29,6 +29,8 @@ Tempi end-to-end delle combinazioni nel benchmark Python, aggregati dalle median
 
 A modulo fisso 0,40 mm, il lato con quiet zone diminuisce del 24%, 22% e 8% nei tre casi. Sui 15 casi realistici la mediana del testo cala del 47% e quella dell'area del simbolo senza quiet zone del 41%. A parità di lato da 50 mm, il modulo sul caso a dieci righe passa da circa 0,562 a 0,725 mm.
 
+La mediana dei byte compressi passa da 316 a 165. Nei tre campioni della tabella i byte compressi passano rispettivamente da 387 a 194, da 402 a 238 e da 1561 a 1237. Le griglie QR M passano da 77 a 57, da 81 a 61 e da 149 a 137 moduli per lato, quiet zone esclusa.
+
 ## Lettura sintetica e codifica QR
 
 Su simboli generati con le stesse impostazioni, dieci condizioni per ciascuno dei due casi, si confronta il recupero esatto del testo. Le scene condividono dimensioni, sfocatura, rotazione, prospettiva, contrasto, JPEG, decentramento e seed del rumore. Il confronto esatto del testo è associato al round-trip integrale già eseguito sulla stessa rappresentazione.
@@ -49,7 +51,20 @@ Per il caso denso F24Q2, le versioni M teoriche sono 30 con Base45, 29 in binari
 
 CRC-32C copre i byte della rappresentazione prima della compressione ed è verificato dopo l'espansione limitata. Il controllo Adler-32 di zlib appartiene al framing. Reed–Solomon opera sui codeword QR. CRC-64 aumenterebbe il frame di quattro byte. Un hash troncato non autenticato potrebbe essere ricalcolato insieme al payload. Le verifiche Java e JavaScript coprono corruzione, troncamenti, stream con residui o concatenati, espansione oltre limite e codifiche invalide. I decoder controllano duplicati, tipi, ordine e interi oltre intervallo. [Sicurezza](security.md)
 
-Java/Kotlin usano `java.util.zip`, JavaScript usa CompressionStream, Python `zlib`, .NET `ZLibStream`, PHP `gzcompress`, Go `compress/zlib`, C/C++ zlib e Swift può usare l'interfaccia C di zlib. Per CBOR sono disponibili cbor2 (Python), System.Formats.Cbor (.NET), fxamacker/cbor (Go), libcbor (C), il modulo Jackson CBOR (Java), kotlinx.serialization CBOR (Kotlin), SwiftCBOR e PHP cbor. Un integratore che usi una libreria generalista deve comunque applicare il sottoinsieme deterministico e validare il modello F24Q. I riferimenti Java/JavaScript implementano il sottoinsieme direttamente, con interi esatti e senza aggiungere codec di runtime. Brotli può aumentare il vantaggio su documenti densi ma richiede un codec ulteriore su alcuni ambienti. MessagePack richiede un'altra mappatura binaria, Protobuf un nuovo schema e un controllo esplicito della presenza, ASN.1 PER richiede strumenti e schema dedicati. Per questi ultimi non sono stati implementati prototipi. [RFC CBOR](https://www.rfc-editor.org/rfc/rfc8949.html) · [Compression Streams](https://compression.spec.whatwg.org/) · [API zlib](https://www.zlib.net/manual.html) · [Go zlib](https://pkg.go.dev/compress/zlib) · [API .NET](https://learn.microsoft.com/dotnet/api/system.io.compression.zlibstream)
+Le API elencate operano localmente. Un integratore che usi un codec CBOR generalista deve applicare il sottoinsieme deterministico e validare il modello F24Q. Java e JavaScript lo implementano direttamente, con interi esatti e senza ulteriori codec di runtime. [RFC CBOR](https://www.rfc-editor.org/rfc/rfc8949.html) · [API zlib](https://www.zlib.net/manual.html)
+
+| Ambiente | zlib | CBOR e interi |
+|---|---|---|
+| Java / Kotlin JVM | `java.util.zip` | SDK Java con `long`, oppure [Jackson CBOR](https://github.com/FasterXML/jackson-dataformats-binary) e [kotlinx.serialization CBOR](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-cbor/), Apache-2.0 |
+| JavaScript | [Compression Streams](https://compression.spec.whatwg.org/) | Modulo F24Q in ESM con `bigint`, senza WebAssembly |
+| Python | `zlib` standard | [cbor2](https://github.com/agronholm/cbor2), MIT, con `int` esatto |
+| .NET | [ZLibStream](https://learn.microsoft.com/dotnet/api/system.io.compression.zlibstream) | [System.Formats.Cbor](https://learn.microsoft.com/dotnet/api/system.formats.cbor), parte di [.NET Runtime](https://github.com/dotnet/runtime/blob/main/LICENSE.TXT), MIT, con `Int64` |
+| C / C++ | Interfaccia C zlib | [libcbor](https://github.com/PJK/libcbor), MIT, con verifica del limite prima della conversione a `int64_t` |
+| PHP | [gzcompress](https://www.php.net/manual/en/function.gzcompress.php), estensione zlib | [CBOR PHP](https://github.com/Spomky-Labs/cbor-php), MIT. Per gli interi nativi serve un runtime a 64 bit |
+| Go | [compress/zlib](https://pkg.go.dev/compress/zlib) | [fxamacker/cbor](https://github.com/fxamacker/cbor), MIT, con `int64` |
+| Swift | Interfaccia C zlib | [SwiftCBOR](https://github.com/valpackett/SwiftCBOR), Unlicense, con controllo del dominio `Int64` |
+
+Zopfli produce zlib standard, quindi aggiungerebbe costo solo all'encoder. Brotli è standardizzato e ha un'implementazione C con licenza MIT. La disponibilità dell'API di compressione varia con il runtime. Una distribuzione che debba includerlo su ambienti privi del codec richiede una libreria, un binding nativo o WebAssembly. MessagePack richiederebbe un'altra mappatura binaria, Protobuf un nuovo schema e un controllo esplicito della presenza, ASN.1 PER strumenti e schema dedicati. Queste tre alternative sono state valutate a livello progettuale. [Zopfli, Apache-2.0](https://github.com/google/zopfli) · [Brotli, MIT](https://github.com/google/brotli)
 
 **Decisione.** Il wire iniziale offre ampia interoperabilità. Nel corpus F24Q il passaggio a CBOR numerico ha un vantaggio misurabile superiore al costo del piccolo codec. CBOR numerico + zlib, CRC-32C, Base45 e correzione M è il compromesso scelto. Brotli resta il miglior compressore aggregato sullo stress e ha il miglior risultato ottico jsQR tra le scene comparate. F24Q2 è il wire raccomandato. I riferimenti continuano a leggere F24Q1. [Specifica F24Q2](wire-v2.md)
 
