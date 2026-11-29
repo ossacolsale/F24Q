@@ -1,5 +1,11 @@
 # Verifiche
 
+## Chiusura F24Q2 e collaudo ottico · 29 novembre 2026
+
+Java 17 con `mvn package` ha superato 41 test. Cinque controlli del corpus esterno e il PDF Genzano sono stati saltati. I 5 test Python e i 3 test web con Firefox 146.0.1 sono superati. La suite web conserva tutte le nove scene originali per entrambi i wire. Verifica inoltre foto, fotocamera sintetica, integrità CRC, revisione, file sovradimensionati, esportazione JSON/XML e rigenerazione del QR.
+
+Il Conformance Kit comprende anche un vettore Node ↔ Java con caratteri Unicode supplementari vicino al limite del modello. Il confronto ottico, i valori di prestazione e le istruzioni del kit da 60 mm sono nelle [prove di acquisizione](acquisizione-ottica.md).
+
 ## Consolidamento F24Q2 e Integration SDK · 29 novembre 2026
 
 | Controllo | Esito |

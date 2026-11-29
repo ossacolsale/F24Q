@@ -2,6 +2,9 @@ import qrcode from './vendor/qrcode.mjs';
 
 const IMAGE_LIMIT = 12 * 1024 * 1024;
 const PIXEL_LIMIT = 16_000_000;
+const WIDE_CENTER = 0.78;
+const SMALL_CENTER = 0.50;
+const SMALL_SAMPLE = 480;
 
 export function drawQR(canvas, text) {
     const model = qrcode(0, 'M');
@@ -52,8 +55,8 @@ function imageSize(bytes) {
 export function sampler() {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d', {willReadFrequently: true});
-    return (source, width, height, maxSide, center = false) => {
-        const side = Math.max(1, Math.floor(Math.min(width, height) * 0.78));
+    return (source, width, height, maxSide, center = 0) => {
+        const side = Math.max(1, Math.floor(Math.min(width, height) * center));
         const sw = center ? side : width;
         const sh = center ? side : height;
         const factor = Math.min(1, maxSide / Math.max(sw, sh));
@@ -70,7 +73,9 @@ export function sampler() {
 
 export function scanFrame(read, source, width, height, attempt) {
     switch (attempt % 4) {
-        case 1: return read(source, width, height, 1150, true);
+        case 1: return read(source, width, height, 1150, WIDE_CENTER);
+        // Un secondo rapporto di campionamento può correggere la stima della griglia dei QR densi.
+        case 2: return read(source, width, height, SMALL_SAMPLE, SMALL_CENTER);
         case 3: return read(source, width, height, 1800);
         default: return read(source, width, height, 1050);
     }
@@ -79,10 +84,11 @@ export function scanFrame(read, source, width, height, attempt) {
 export function scanStill(source, width, height) {
     const read = sampler();
     return read(source, width, height, 1500)
-        ?? read(source, width, height, 1500, true)
+        ?? read(source, width, height, 1500, WIDE_CENTER)
         // Un simbolo grande al bordo può essere più leggibile a scala ridotta.
         ?? (Math.max(width, height) > 1050 ? read(source, width, height, 1050) : null)
-        ?? (Math.max(width, height) > 1500 ? read(source, width, height, 2100) : null);
+        ?? (Math.max(width, height) > 1500 ? read(source, width, height, 2100) : null)
+        ?? read(source, width, height, SMALL_SAMPLE, SMALL_CENTER);
 }
 
 export async function scanImage(file) {

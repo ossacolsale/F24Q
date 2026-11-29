@@ -10,7 +10,7 @@ F24Q rappresenta una singola delega F24 semplificata in un QR leggibile offline.
 
 ## Identificazione e versionamento
 
-Il prefisso ASCII è esattamente `F24Q1:` e la versione interna del documento è l’intero `1`. Entrambi sono obbligatori. Una revisione incompatibile richiede un identificatore distinto. Le implementazioni di riferimento leggono il protocollo v1 e generano il wire F24Q2. Le regole di questo documento su campi, codifica, limiti e simbolo sono normative. CLI, nomi dei file, layout del PDF dimostrativo e strategie della fotocamera sono scelte delle implementazioni.
+Per il wire storico il prefisso ASCII è esattamente `F24Q1:`. Per entrambi i wire la versione interna del documento è l’intero `1`. Una revisione incompatibile richiede un identificatore distinto. Le implementazioni di riferimento leggono F24Q1 e generano F24Q2. Il dizionario dei campi è normativo per entrambi. Per il framing F24Q2 vale la sua specifica. CLI, nomi dei file, layout del PDF dimostrativo e strategie della fotocamera sono scelte delle implementazioni. [Wire F24Q2](wire-v2.md)
 
 ## Documento e dizionario dei campi
 
@@ -52,7 +52,7 @@ Oggetto riga:
 | `debitoCentesimi`, `creditoCentesimi` | Importi. Deve comparire esattamente uno dei due anche quando il valore è zero. |
 
 Identificativi come `0000` restano stringhe. Un campo assente è distinto da
-`false` e da zero. L'IBAN è escluso dal QR v1. Gli eventuali dati di addebito
+`false` e da zero. L'IBAN è escluso da entrambi i wire. Gli eventuali dati di addebito
 richiesti dal canale si acquisiscono separatamente al momento dell'export.
 
 

@@ -2,6 +2,8 @@
 
 L’Integration SDK riusa il motore della CLI. Genera **F24Q2**, legge F24Q2 e F24Q1 e opera offline. Il modello dati mantiene `schemaVersion: 1`. [Specifica wire](wire-v2.md) · [Modello dati](protocol.md) · [Matrice dei convertitori](interoperability-matrix.md)
 
+Uno scanner di terzi può consegnare direttamente il testo alfanumerico integrale, inclusi gli spazi Base45. Il campionamento del dimostratore è una strategia di riferimento per immagini e video. [Prove di acquisizione e kit comparativo](acquisizione-ottica.md)
+
 | Obiettivo | Percorso |
 |---|---|
 | Generare un QR da un tracciato o da più deleghe | [CLI per gestionali e comuni](#cli-per-gestionali-e-comuni) |

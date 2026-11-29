@@ -1,5 +1,6 @@
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.zxing.BinaryBitmap;
+import com.google.zxing.EncodeHintType;
 import com.google.zxing.RGBLuminanceSource;
 import com.google.zxing.common.HybridBinarizer;
 import com.google.zxing.multi.qrcode.QRCodeMultiReader;
@@ -7,17 +8,62 @@ import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import com.google.zxing.qrcode.encoder.Encoder;
 import it.f24q.F24Q;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
+import java.util.Map;
 
 class Bench {
     public static void main(String[] args) throws Exception {
         var json = new ObjectMapper();
         var work = Path.of(args[1]);
         var results = json.createArrayNode();
-        if (args[0].equals("baseline")) {
+        if (args[0].equals("render")) {
+            for (var entry : json.readTree(work.toFile())) {
+                var hints = entry.has("mask") ? Map.of(EncodeHintType.QR_MASK_PATTERN, entry.path("mask").asInt())
+                        : Map.<EncodeHintType, Integer>of();
+                var code = Encoder.encode(entry.path("text").asText(),
+                        ErrorCorrectionLevel.valueOf(entry.path("level").asText()), hints);
+                var matrix = code.getMatrix();
+                int modules = matrix.getWidth();
+                int side = (modules + 8) * 6;
+                var image = new BufferedImage(side, side, BufferedImage.TYPE_BYTE_BINARY);
+                for (int y = 0; y < side; y++) {
+                    for (int x = 0; x < side; x++) {
+                        int row = y / 6 - 4;
+                        int col = x / 6 - 4;
+                        boolean dark = row >= 0 && row < modules && col >= 0 && col < modules
+                                && matrix.get(col, row) == 1;
+                        image.setRGB(x, y, dark ? 0xff000000 : 0xffffffff);
+                    }
+                }
+                ImageIO.write(image, "png", work.resolveSibling(entry.path("file").asText()).toFile());
+                results.addObject().put("file", entry.path("file").asText())
+                        .put("version", code.getVersion().getVersionNumber()).put("mask", code.getMaskPattern());
+            }
+            System.out.println(json.writeValueAsString(results));
+        } else if (args[0].equals("read-png")) {
+            for (var entry : json.readTree(work.toFile())) {
+                var file = work.resolveSibling(entry.path("file").asText());
+                var image = ImageIO.read(file.toFile());
+                int width = image.getWidth(), height = image.getHeight();
+                var pixels = image.getRGB(0, 0, width, height, null, 0, width);
+                var bitmap = new BinaryBitmap(new HybridBinarizer(new RGBLuminanceSource(width, height, pixels)));
+                long start = System.nanoTime();
+                boolean matched = false;
+                try {
+                    var codes = new QRCodeMultiReader().decodeMultiple(
+                            bitmap, Map.of(com.google.zxing.DecodeHintType.TRY_HARDER, true));
+                    matched = codes.length == 1 && codes[0].getText().equals(entry.path("text").asText());
+                } catch (com.google.zxing.NotFoundException ignored) { /* Scena non leggibile. */ }
+                results.addObject().put("file", entry.path("file").asText()).put("matched", matched)
+                        .put("decode_ms", (System.nanoTime() - start) / 1_000_000.0);
+            }
+            System.out.println(json.writeValueAsString(results));
+        } else if (args[0].equals("baseline")) {
             try (var paths = Files.list(work.resolve("cases"))) {
                 for (var file : paths.sorted().toList()) {
                     var bytes = Files.readAllBytes(file);

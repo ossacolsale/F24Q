@@ -1,11 +1,57 @@
-"""Produce il kit di stampa e gli artefatti v1 in una directory nuova."""
+"""Produce il kit di stampa e gli allegati F24Q in una directory nuova."""
 import argparse
 import json
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+LEGACY_STRESS = 'src/test/resources/it/f24q/reference-v1-stress.txt'
+
+
+def comparison(java, output, report):
+    destination = output / 'confronto-ottico'
+    destination.mkdir()
+    text = (ROOT / LEGACY_STRESS).read_text(encoding='ascii').removesuffix('\n')
+    render = destination / 'render.json'
+    render.write_text(json.dumps([dict(text=text, level='M', file='stress-v1.png')]), encoding='ascii')
+    command = [java[0], '-cp', java[-1], str(ROOT / 'research/wire/Bench.java'), 'render', str(render)]
+    legacy, = json.loads(subprocess.run(command, check=True, capture_output=True, timeout=30).stdout)
+    render.unlink()
+    shutil.copyfile(output / 'stress.png', destination / 'stress-v2.png')
+    shutil.copyfile(output / 'semplificato-10.png', destination / 'normale-v2.png')
+    entries = [
+        ('stress-v1.png', 'Stressogeno F24Q1', legacy['version'], 60, len(text), 'stress'),
+        ('stress-v2.png', 'Stressogeno F24Q2', report['stress']['versioneQR'], 60,
+         report['stress']['caratteri'], 'stress'),
+        ('normale-v2.png', 'Dieci righi F24Q2', report['semplificato-10']['versioneQR'], 45,
+         report['semplificato-10']['caratteri'], 'semplificato-10'),
+    ]
+    labels = []
+    manifest = {}
+    for file, title, version, side, chars, source in entries:
+        subprocess.run([*java, 'compare', 'json', str(output / (source + '.json')),
+                        'qr-png', str(destination / file)], check=True, capture_output=True, timeout=30)
+        labels.append(f'<figure><img src="{file}" style="width:{side}mm" alt="{title}">'
+                      f'<figcaption>{title} · v{version}-M · {side} mm</figcaption></figure>')
+        manifest[file] = dict(versioneQR=version, correzione='M', caratteri=chars,
+                              latoConQuietZoneMm=side, quietZoneModuli=4,
+                              mmPerModulo=round(side / (25 + 4 * version), 4))
+    (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    (destination / 'index.html').write_text(
+        '<!doctype html><html lang="it"><meta charset="utf-8"><title>Confronto ottico F24Q</title>'
+        '<style>@page{size:A4;margin:16mm}body{font:11pt system-ui,sans-serif;max-width:170mm;margin:auto}'
+        'main{display:grid;grid-template-columns:repeat(2,minmax(66mm,1fr));gap:6mm}'
+        'figure{margin:0;break-inside:avoid}img{display:block;max-width:none;image-rendering:pixelated}'
+        'hr{box-sizing:border-box;width:100mm;margin:6mm 0 1mm;border:0;border-top:1px solid black}'
+        'figcaption{margin-top:1mm}small{font-size:10pt}</style>'
+        '<h1>Confronto ottico F24Q</h1><p>Deleghe sintetiche. Dimensioni comprensive del bordo bianco.</p>'
+        '<ol><li>Da monitor acquisisci prima lo stressogeno F24Q1, poi lo stressogeno F24Q2.</li>'
+        '<li>Stampa in A4 al 100% e misura la linea. Da carta ripeti nello stesso ordine.</li></ol>'
+        '<p>Per ogni acquisizione inquadra un solo codice, avvicinati con il bordo bianco interamente visibile '
+        'e attendi la messa a fuoco. Annota l’esito e verifica i dieci righi.</p>'
+        '<hr><small>100 mm</small><main>' + ''.join(labels) + '</main></html>\n', encoding='utf-8')
 
 
 def main():
@@ -48,6 +94,7 @@ def main():
         report[name] = dict(moduli=modules, versioneQR=(modules - 17) // 4, moduloMm=0.40,
                             latoMm=round(modules * .40, 2), latoConQuietZoneMm=round((modules + 8) * .4, 2),
                             caratteri=len(base.with_suffix('.txt').read_text().rstrip('\n')))
+    comparison(java, args.output, report)
     manifest = args.output / 'manifest.json'
     manifest.write_text(json.dumps(report, indent=2) + '\n')
     print(manifest.read_text(), end='')

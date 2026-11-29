@@ -10,7 +10,7 @@ java -jar "$JAR" convert --help
 
 ## Dal telefono
 
-1. **Acquisisci** apre la fotocamera, una foto, un PNG/JPEG, il testo QR o un file JSON/XML. Avvicinati gradualmente finché l’intero QR, bordo bianco incluso, è nitido. Mantieni ferma la mano e riduci i riflessi. Il browser espone torcia, zoom e autofocus secondo il dispositivo.
+1. **Acquisisci** apre la fotocamera, una foto, un PNG/JPEG, il testo QR o un file JSON/XML. Avvicinati gradualmente finché il QR occupa gran parte dell’inquadratura, con il bordo bianco interamente visibile. Mantieni ferma la mano, riduci i riflessi e attendi la messa a fuoco. Il browser espone torcia, zoom e autofocus secondo il dispositivo. Se la lettura dal vivo tarda, scegli **Scatta una foto**.
 2. **Compila** permette di inserire una delega da zero. Usa importi come `123,45`, senza separatori delle migliaia, e lascia vuoto il campo di debito o credito non utilizzato. Uno zero inserito è un valore presente. Il saldo si calcola automaticamente.
 3. **Verifica ed esporta** mostra ogni riga. Confronta codice fiscale, tributi, anni e saldo con il documento originale. Per correggere scegli **Modifica dati**, poi rivedi il documento. Conferma la revisione e scegli JSON, XML o **Genera QR** per salvare PNG o testo.
 

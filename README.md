@@ -33,7 +33,7 @@ L’SDK offre una libreria Java, un modulo per browser e Node.js con tipi TypeSc
 | Cittadini, imprese e studi | [Acquisire, compilare e verificare una delega](docs/user-guide.md) |
 | Comuni, banche e software house | [Proposta per un pilota · PDF di due pagine](docs/presentazione.pdf) |
 | Sviluppatori | [Specifica F24Q2](docs/wire-v2.md) · [Integrazione, schemi e vettori](docs/integration-guide.md) |
-| Chi valuta un’adozione | [Capacità verificate e profili sperimentali](docs/interoperability-matrix.md) · [Sicurezza](docs/security.md) · [Collaudi](docs/validation.md) |
+| Chi valuta un’adozione | [Capacità e profili](docs/interoperability-matrix.md) · [Sicurezza](docs/security.md) · [Collaudi](docs/validation.md) · [Acquisizione ottica e kit](docs/acquisizione-ottica.md) |
 
 La CLI Java e l’applicazione web sono implementazioni di riferimento. La CLI converte in entrambe le direzioni il PDF semplificato statico verificato e i profili storici F24A0. Gli altri import PDF dipendono dal profilo. Il CBI F4 storico resta sperimentale e congelato. L’IBAN è escluso dal QR. Chi riceve il QR può leggerne i dati fiscali e deve verificare la provenienza della delega. [Matrice dei formati](docs/interoperability-matrix.md)
 

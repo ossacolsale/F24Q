@@ -4,13 +4,15 @@ F24Q2 è la rappresentazione raccomandata per generare nuovi QR. Il [modello dat
 
 ## Produzione e lettura
 
-1. Validare integralmente il documento secondo il dizionario comune. Il JSON UTF-8 compatto del documento deve occupare al massimo 32.768 byte.
+1. Validare integralmente il documento secondo il dizionario comune. Per il limite logico di 32.768 byte, contare il JSON compatto in UTF-8 senza BOM e senza spazi di formattazione. Usare gli scalari Unicode direttamente, con escape solo per virgolette e barra inversa nelle stringhe, e gli interi come cifre decimali. L’ordine delle chiavi JSON è ininfluente per il conteggio.
 2. Codificare l'oggetto in CBOR deterministico secondo le regole qui sotto, con un massimo di 32.768 byte CBOR.
 3. Accodare il CRC-32C Castagnoli sui byte **CBOR esatti**, in quattro byte big endian. I parametri sono quelli della [specifica v1](protocol.md#codifica), compreso il vettore di controllo `123456789 → E3069283`.
 4. Comprimere CBOR e CRC in un solo stream zlib secondo RFC 1950, senza dizionario. Il produttore può scegliere il livello o un altro compressore che emetta uno stream zlib conforme.
 5. Codificare lo stream con Base45 RFC 9285 e anteporre il prefisso ASCII `F24Q2:`. Il testo completo occupa al massimo 3.391 caratteri. Il QR Model 2 utilizza un segmento alfanumerico, correzione M e quiet zone di almeno quattro moduli su ogni lato.
 
 In lettura, conservare ogni spazio di Base45. Un file può terminare con un solo LF o CRLF. Validare prefisso e Base45, poi decomprimere con un limite imposto durante la lettura di 32.772 byte inclusi i quattro byte di CRC. Rifiutare troncamenti, dizionari, dati residui, stream concatenati e checksum incoerenti. Verificare il CRC prima di analizzare il CBOR. Accettare un solo oggetto completo, validarlo contro il modello e ricontrollare il limite JSON compatto prima di restituirlo. Il CRC rileva alterazioni accidentali e la provenienza richiede una verifica separata. [CBOR RFC 8949](https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2) · [zlib RFC 1950](https://www.rfc-editor.org/rfc/rfc1950) · [Base45 RFC 9285](https://www.rfc-editor.org/rfc/rfc9285.html)
+
+La selezione della maschera segue QR Model 2. Il lettore ottico è a scelta dell'integratore. L'interfaccia tra lettore e decoder F24Q è il testo alfanumerico integrale descritto sopra.
 
 ## Sottoinsieme CBOR
 
@@ -41,6 +43,9 @@ Gli identificativi restano fissi per F24Q2. Una modifica incompatibile, inclusa 
 - [Testo F24Q2 indipendente](../src/test/resources/it/f24q/reference-v2.txt) e [JSON atteso](../examples/f24-semplificato.json).
 - [Caso denso](../src/test/resources/it/f24q/reference-v2-stress.txt) e [JSON atteso](../src/test/resources/it/f24q/stress.json).
 - [Importi esatti](../src/test/resources/it/f24q/reference-v2-exact.txt) e [JSON atteso](../src/test/resources/it/f24q/exact-v2.json).
+- [Vettore Unicode ad alta occupazione](../src/test/resources/it/f24q/reference-v2-unicode.txt) e [costruzione del JSON atteso](../sdk/conformance/README.md).
 - [Vettore storico F24Q1](../src/test/resources/it/f24q/reference-v1.txt).
 
-I vettori F24Q2 sono stati prodotti indipendentemente con cbor2, CRC-32C e zlib di Python. La compressione può cambiare i byte del testo pur lasciando identico il documento. [Studio e motivazioni](wire-optimization-study.md)
+I tre vettori classici F24Q2 sono stati prodotti indipendentemente con cbor2, CRC-32C e zlib di Python. Il vettore Unicode è stato prodotto in Node.js per il confronto con Java. La compressione può cambiare i byte del testo pur lasciando identico il documento. [Studio e motivazioni](wire-optimization-study.md)
+
+Le indicazioni per la stampa e le tecniche di campionamento del dimostratore sono documentate nelle [prove di acquisizione](acquisizione-ottica.md).

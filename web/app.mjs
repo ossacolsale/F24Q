@@ -200,6 +200,9 @@ async function toggleCamera() {
                         return;
                     }
                 }
+                if (attempt === 16 && !invalidText) {
+                    status('Avvicinati finché il QR riempie gran parte dell’inquadratura con tutto il bordo bianco. Se la lettura tarda, scatta una foto.');
+                }
                 timer = setTimeout(frame, attempt % 4 === 0 ? 360 : 210);
             } catch {
                 stopCamera();

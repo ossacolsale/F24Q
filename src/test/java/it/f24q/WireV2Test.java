@@ -45,6 +45,25 @@ final class WireV2Test {
         }
     }
 
+    @Test
+    void countsUnicodeScalarsAsUtf8InTheLogicalJsonLimit() throws Exception {
+        var expected = (com.fasterxml.jackson.databind.node.ObjectNode)
+                Payload.parse(Files.readAllBytes(Path.of("examples/f24-semplificato.json")));
+        var addresses = expected.putObject("indirizzi");
+        var address = addresses.putObject("sedeLegale");
+        for (String field : new String[]{"via", "dettaglio", "comune", "provincia", "cap", "paese"}) {
+            address.put(field, "😀".repeat(512));
+        }
+        addresses.set("residenza", address.deepCopy());
+        var actual = Wire.decode(qr("reference-v2-unicode"));
+        assertEquals(expected, actual);
+        assertEquals(expected, Wire.decode(Wire.encode(expected)));
+        assertEquals(expected, Payload.parse(Formats.json(actual)));
+
+        addresses.set("domicilioFiscale", address.deepCopy());
+        assertThrows(IOException.class, () -> Wire.encode(expected));
+    }
+
     private static String qr(String name) throws IOException {
         return Formats.qrText(Files.readAllBytes(VECTORS.resolve(name + ".txt")));
     }

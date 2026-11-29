@@ -67,3 +67,5 @@ Il formato wire v1 e i suoi vettori storici sono congelati. La presentazione in 
 ## Wire F24Q2
 
 Lo studio comparativo ha selezionato CBOR deterministico con chiavi numeriche, CRC-32C, zlib e Base45 con correzione M. Il prefisso F24Q2 identifica il nuovo wire. Il modello dei dati conserva la versione 1. La lettura del wire storico F24Q1 è mantenuta. [Misure](wire-optimization-study.md) · [Specifica](wire-v2.md)
+
+Il confronto ottico su entrambe le implementazioni e sulle otto maschere conferma il congelamento di F24Q2. Il ritaglio alternativo appartiene al lettore web. Il requisito per un lettore indipendente è consegnare il testo QR integrale al decoder del wire. [Chiusura e risultati ottici](acquisizione-ottica.md)

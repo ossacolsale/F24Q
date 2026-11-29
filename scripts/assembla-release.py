@@ -22,6 +22,7 @@ docs/field-mapping.md docs/format-specifications.md docs/interoperability-matrix
 docs/protocol.md docs/rc3.md docs/rc4.md docs/rc5.md docs/sources.md docs/user-guide.md docs/validation.md
 docs/wire-v2.md docs/wire-optimization-study.md
 research/wire/study.py research/wire/requirements.txt research/wire/Bench.java research/wire/native.mjs research/wire/optical.py
+research/wire/acquisition.mjs docs/acquisizione-ottica.md
 examples/f24-semplificato-10-qr.txt examples/f24-semplificato-10.json examples/f24-semplificato-10.xml
 examples/f24-semplificato-piatto.json examples/f24-semplificato.json examples/f24a0-atto-4001.json
 examples/f24a0-atto-a196.json examples/f24a0-contribuente.json examples/f24a0-detrazione-3912.json
@@ -38,6 +39,7 @@ src/test/resources/it/f24q/f24a0-2015-golden.f24 src/test/resources/it/f24q/f24e
 src/test/resources/it/f24q/stress.json
 src/test/resources/it/f24q/reference-v2.txt src/test/resources/it/f24q/reference-v2-stress.txt
 src/test/resources/it/f24q/reference-v2-exact.txt src/test/resources/it/f24q/exact-v2.json
+src/test/resources/it/f24q/reference-v2-unicode.txt
 src/test/resources/it/f24q/invalid-v2-crc.txt src/test/resources/it/f24q/invalid-v2-duplicato.txt
 src/test/resources/it/f24q/invalid-v2-limite.txt
 sdk/java/pom.xml sdk/java/src/main/java/F24QExample.java sdk/javascript/example.mjs
@@ -134,13 +136,18 @@ def main():
         for suffix in ('json', 'xml', 'txt', 'png', 'html'):
             file = f'{sample}.{suffix}'
             files[kit + '/' + file] = args.kit / file
+    for file in ('index.html', 'manifest.json', 'stress-v1.png', 'stress-v2.png', 'normale-v2.png'):
+        name_in_kit = 'confronto-ottico/' + file
+        files[kit + '/' + name_in_kit] = args.kit / name_in_kit
     for path in files.values():
         if not path.is_file() or path.resolve() != path.absolute():
             parser.error(f'Atteso un file regolare senza collegamenti simbolici: {path}')
     vector_files = {key: value for key, value in files.items() if key.startswith((
         'examples/', 'src/test/resources/it/f24q/', 'src/main/resources/it/f24q/schema/',
         'sdk/conformance/', 'LICENSES/', kit + '/')) or key in ('LICENSE.md', 'AUTHORS.md',
-                                                              'docs/protocol.md', 'docs/wire-v2.md')}
+                                                              'docs/protocol.md', 'docs/wire-v2.md',
+                                                              'docs/acquisizione-ottica.md',
+                                                              'docs/wire-optimization-study.md')}
     with TemporaryDirectory(prefix='f24q-javadoc-') as temporary:
         api_docs = Path(temporary)
         java_api = [str(files[f'src/main/java/it/f24q/{name}.java'])

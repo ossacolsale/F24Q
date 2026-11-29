@@ -68,6 +68,8 @@ Zopfli produce zlib standard, quindi aggiungerebbe costo solo all'encoder. Brotl
 
 **Decisione.** Il wire iniziale offre ampia interoperabilità. Nel corpus F24Q il passaggio a CBOR numerico ha un vantaggio misurabile superiore al costo del piccolo codec. CBOR numerico + zlib, CRC-32C, Base45 e correzione M è il compromesso scelto. Brotli resta il miglior compressore aggregato sullo stress e ha il miglior risultato ottico jsQR tra le scene comparate. F24Q2 è il wire raccomandato. I riferimenti continuano a leggere F24Q1. [Specifica F24Q2](wire-v2.md)
 
+Il collaudo di chiusura ha esteso il confronto accoppiato a tutte le maschere QR e ai livelli L/M/Q/H per F24Q2. Nel pannello esteso zlib ha recuperato più testi di Brotli. I risultati sui livelli e la correzione del caso da 302 pixel confermano F24Q2 come wire definitivo. [Risultati e limiti del collaudo di chiusura](acquisizione-ottica.md)
+
 ## Riproduzione
 
 Costruire un JAR della baseline dal commit indicato e salvare `web/protocol.mjs` della stessa revisione in un file separato. Nel checkout corrente installare le dipendenze di ricerca in un virtualenv, installare Playwright da `web/package-lock.json` e il Firefox previsto. I file di risultato si scrivono in una directory nuova.

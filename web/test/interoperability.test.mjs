@@ -63,7 +63,7 @@ test('Vettori indipendenti v2 e rifiuto del CBOR non canonico', async () => {
     }
 });
 
-test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Java e XML', async () => {
+test('Browser mobile, entrambi i wire da foto e video, scambio Java e revisione', async () => {
     const {firefox} = require('playwright');
     const temp = await mkdtemp(join(tmpdir(), 'f24q-web-'));
     const server = createServer(async (req, res) => {
@@ -144,34 +144,75 @@ test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Jav
                 // Stessi pixel e stessa decodifica jsQR, con i limiti di campionamento della rc.4.
                 const oldCamera = read(...dimensions, 1050) === texts[name];
                 const oldPhoto = read(...dimensions, 1500) === texts[name];
-                const camera = [0, 1, 3].some(attempt => scanFrame(read, ...dimensions, attempt) === texts[name]);
+                const camera = [0, 1, 2, 3].some(attempt => scanFrame(read, ...dimensions, attempt) === texts[name]);
                 const photo = scanStill(...dimensions) === texts[name];
                 return {version, name, condition, oldCamera, camera, oldPhoto, photo};
             }));
         }, {v1: legacy, v2: inputs});
         console.log(JSON.stringify(scanResults));
         const legacyScans = scanResults.filter(row => row.version === 'v1');
-        assert.ok(legacyScans.every(row => row.camera && row.photo));
+        assert.deepEqual(scanResults.filter(row => !row.camera || !row.photo), []);
         assert.ok(legacyScans.some(row => !row.oldCamera && row.camera));
         assert.ok(legacyScans.some(row => !row.oldPhoto && row.photo));
-        // Lo stress ridotto è una misura di sensibilità del lettore, registrata sopra.
-        assert.ok(scanResults.filter(row => row.version === 'v2' && row.condition !== 'ridotto')
-            .every(row => row.camera && row.photo));
-
         await page.evaluate(async () => {
             const {drawQR} = await import('/qr-image.mjs');
             const canvas = document.createElement('canvas');
-            canvas.width = canvas.height = 800;
+            canvas.width = canvas.height = 1080;
+            const context = canvas.getContext('2d');
             const buffer = document.createElement('canvas');
-            window.showTestCode = text => {
-                drawQR(buffer, text);
-                canvas.getContext('2d').drawImage(buffer, 0, 0, 800, 800);
+            const paint = () => {
+                context.fillStyle = 'white';
+                context.fillRect(0, 0, canvas.width, canvas.height);
+                const size = Math.max(buffer.width, 288);
+                const at = (canvas.width - size) / 2;
+                context.drawImage(buffer, at, at, size, size);
             };
-            const stream = canvas.captureStream(8);
-            navigator.mediaDevices.getUserMedia = async () => stream;
-            window.showTestCode('ESTRANEO');
-            window.testTrack = stream.getVideoTracks()[0];
+            window.showTestCode = text => { drawQR(buffer, text); paint(); };
+            navigator.mediaDevices.getUserMedia = async () => {
+                const stream = canvas.captureStream(8);
+                window.testTrack = stream.getVideoTracks()[0];
+                paint();
+                return stream;
+            };
         });
+        const synthImage = async (text, reduced) => {
+            const base64 = await page.evaluate(async ({text, reduced}) => {
+                const {drawQR} = await import('/qr-image.mjs');
+                const symbol = document.createElement('canvas');
+                drawQR(symbol, text);
+                if (!reduced) return symbol.toDataURL().split(',')[1];
+                const frame = Object.assign(document.createElement('canvas'), {width: 1920, height: 1080});
+                const ctx = frame.getContext('2d');
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, frame.width, frame.height);
+                ctx.drawImage(symbol, 809, 389, 302, 302);
+                return frame.toDataURL().split(',')[1];
+            }, {text, reduced});
+            return {name: 'stress.png', mimeType: 'image/png', buffer: Buffer.from(base64, 'base64')};
+        };
+        const openAcquisition = () => page.getByRole('button', {name: 'Acquisisci', exact: true}).click();
+        const expectedJson = toJSON(parseJSON(await readFile(sample, 'utf8')));
+        const save = async (kind, name) => {
+            const [download] = await Promise.all([
+                page.waitForEvent('download'), page.locator('#save-' + kind).click(),
+            ]);
+            const path = join(temp, name + '.' + kind);
+            await download.saveAs(path);
+            return path;
+        };
+        const review = async () => {
+            await page.getByText('CRC-32C e saldo verificati.').waitFor();
+            assert.equal(await page.locator('#make-qr').isDisabled(), true);
+            assert.equal(await page.locator('#save-json').isDisabled(), true);
+            assert.equal(await page.locator('#summary h3').filter({hasText: /^Riga /}).count(), 10);
+            await page.locator('#reviewed').check();
+        };
+        const compareJson = async name => {
+            const path = await save('json', name);
+            assert.equal(toJSON(parseJSON(await readFile(path, 'utf8'))), expectedJson);
+        };
+
+        await page.evaluate(() => window.showTestCode('ESTRANEO'));
         await page.locator('#camera').click();
         await page.getByText('Ferma fotocamera').waitFor();
         await page.waitForFunction(() => document.querySelector('video').currentTime > 0);
@@ -186,21 +227,39 @@ test('Browser mobile, immagine Java letta realmente, PNG JavaScript letto da Jav
         });
         await page.waitForFunction(() => window.foreignSeen);
         assert.equal(await page.locator('video').evaluate(video => getComputedStyle(video).objectFit), 'contain');
-        await page.evaluate(() => window.showTestCode('F24Q1:000'));
+        const invalid = await readFile(join(root, 'src/test/resources/it/f24q/invalid-v2-crc.txt'), 'utf8');
+        await page.evaluate(text => window.showTestCode(text), invalid.replace(/\r?\n$/, ''));
         await page.getByText('QR F24Q non valido. La scansione continua.').waitFor();
-        await page.evaluate(text => window.showTestCode(text), inputs.normale);
-        await page.getByText('CRC-32C e saldo verificati.').waitFor();
-        assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
-        await page.getByRole('button', {name: 'Acquisisci', exact: true}).click();
+        for (const [i, text] of [legacy.stress, inputs.stress].entries()) {
+            await page.evaluate(value => window.showTestCode(value), text);
+            if (i) await page.locator('#camera').click();
+            await review();
+            assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
+            await compareJson('video-' + i);
+            await openAcquisition();
+        }
+
+        const oversized = Buffer.from('89504e470d0a1a0a0000000d494844520000100000001000', 'hex');
+        await page.locator('#photo').setInputFiles({name: 'large.png', mimeType: 'image/png', buffer: oversized});
+        await page.getByText('Immagine oltre 16 megapixel o non valida').waitFor();
+        for (const [i, text] of [legacy.stress, inputs.stress].entries()) {
+            await page.locator('#photo').setInputFiles(await synthImage(text, i === 1));
+            await review();
+            await compareJson('immagine-' + i);
+            if (i) {
+                const xml = await save('xml', 'da-qr');
+                cli('compare', 'json', sample, 'xml', xml);
+            }
+            await openAcquisition();
+        }
+
         const image = join(temp, 'java.png');
         const javaXml = join(temp, 'java.xml');
         cli('convert', 'json', sample, 'qr-png', image);
         cli('convert', 'json', sample, 'xml', javaXml);
         await page.locator('#photo').setInputFiles(image);
-        await page.getByText('CRC-32C e saldo verificati.').waitFor();
-        assert.equal(await page.locator('#make-qr').isDisabled(), true);
-        assert.equal(await page.locator('#summary h3').filter({hasText: /^Riga /}).count(), 10);
-        await page.locator('#reviewed').check();
+        await review();
+        await compareJson('immagine-java');
         await page.locator('#make-qr').click();
         const png = await Promise.all([page.waitForEvent('download'), page.locator('#save-qr').click()]).then(x => x[0]);
         await png.saveAs(join(temp, 'js.png'));
