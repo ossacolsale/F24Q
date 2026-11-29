@@ -45,7 +45,9 @@ Stato della verifica dei formati pubblici al 29 novembre 2026. Per i PDF conta i
 
 ## Integrazioni future
 
-I profili CBI restano congelati fino a nuova indicazione del maintainer. Per un nuovo adapter o l’abilitazione di una revisione corrente servono un contratto pubblico verificabile, equivalenza dei dati fiscali e riscontri indipendenti applicabili. [Registro dei formati](format-specifications.md) · [Manuale storico](profili-storici.md) · [Esiti AdE](official-validation.md)
+Il perimetro del pilota offline comprende QR, JSON, XML F24Q, il PDF semplificato statico verificato e i profili F24A0 2015. I riscontri del validatore AdE 7.4.8 documentano quattro campioni dei profili storici. Per SISTER sono disponibili istruzioni pubbliche. L’interoperabilità XML con SISTER resta da dimostrare.
+
+Su decisione del maintainer, lo sviluppo di CBI, F24EP, ELIDE e Accise è congelato. I profili storici sperimentali già disponibili restano utilizzabili per riprodurre le prove. Per un nuovo adapter o l’abilitazione di una revisione corrente servono un contratto pubblico verificabile, equivalenza dei dati fiscali e riscontri indipendenti applicabili. [Registro dei formati](format-specifications.md) · [Manuale storico](profili-storici.md) · [Esiti AdE](official-validation.md)
 
 ## Come interpretare un esito
 
