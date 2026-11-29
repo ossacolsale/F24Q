@@ -30,6 +30,20 @@ fiscali eventualmente assenti dal fronte.
 
 Il kit di stampa usa allegati F24Q originali. Per aggiungere PDF demo al kit locale, passa `--template /percorso/modello.pdf` a `scripts/kit-stampa.py`. Anche i test Maven legati al modello usano una copia locale, passata con `mvn -Df24q.template=/percorso/modello.pdf package`.
 
+### Convertire il PDF semplificato statico in entrambe le direzioni
+
+`pdf-semplificato` scrive due copie concordanti sulla revisione esatta identificata per hash nel [registro](format-specifications.md). Il profilo scrive il livello testuale sui campi del modello ed è pensato per lo scambio locale verificabile. L’allegato QR rimane separato. L’eventuale data riproduce il valore della delega e la conversione non attesta l’avvenuto versamento.
+
+```bash
+MODELLO=/percorso/modello.pdf
+java -jar "$JAR" convert json examples/f24-semplificato-piatto.json qr-png delega.png
+java -Df24q.template="$MODELLO" -jar "$JAR" convert qr-png delega.png pdf-semplificato delega.pdf
+java -Df24q.template="$MODELLO" -jar "$JAR" convert pdf-semplificato delega.pdf qr-text ritorno.txt
+java -jar "$JAR" compare json examples/f24-semplificato-piatto.json qr-text ritorno.txt
+```
+
+L’export rilegge entrambe le copie prima di restituire il PDF. Se cambia un campo restituisce `UNREPRESENTABLE`. Per esempio, il modulo ha 18 caselle per l’identificativo operazione e una casella vuota non può distinguere `false` da un flag assente. Anche caratteri non supportati dal font, contatti e indirizzi fuori dal modello bloccano l’export. Il formato `pdf-demo` conserva i campi v1 nel QR sul retro.
+
 ```bash
 java -jar "$JAR" convert json examples/f24-semplificato.json qr-text prova-qr.txt
 java -Df24q.template=/percorso/modello.pdf -jar "$JAR" convert qr-text prova-qr.txt pdf-demo demo.pdf

@@ -6,4 +6,4 @@ riporta le direzioni effettivamente disponibili. Le modalità di acquisizione
 e i tentativi di esecuzione del validatore F24A0 sono registrati nella
 [procedura di convalida](official-validation.md).
 
-Il modello statico AdE acquisito il 22 novembre 2026 è conservato nel checkout per riprodurre i collaudi. Il pacchetto distribuibile carica su richiesta una copia verificata localmente. [Provenienza e condizioni dei materiali](dependencies.md)
+Per riprodurre i collaudi PDF, acquisire il modello statico AdE dalla fonte indicata. Il pacchetto usa una copia locale verificata per dimensione e SHA-256. [Provenienza e condizioni dei materiali](dependencies.md)

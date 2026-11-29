@@ -1,6 +1,6 @@
 # Profili storici · prove offline
 
-F24A0 e CBI restano disponibili per riprodurre i collaudi. Nuovi sviluppi sospesi in attesa di specifiche e riscontri indipendenti. Per i comandi impostare `JAR=target/f24q-1.0.0.jar`.
+F24A0 e CBI restano disponibili per riprodurre i collaudi. Gli sviluppi CBI restano congelati fino a nuova indicazione. Per i comandi impostare `JAR=target/f24q-1.0.0.jar`.
 
 ## QR e F24A0
 

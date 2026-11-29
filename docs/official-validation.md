@@ -143,3 +143,27 @@ La prova ha usato solo il modulo autonomo in modalità diagnostica.
 L'interfaccia Desktop Telematico e la batteria precedente con 7.4.8
 restano da eseguire quando pertinenti. Il caso intermediario E con
 saldo positivo richiede coordinate dimostrative autorizzate.
+
+## Verifica mirata del 29 novembre 2026
+
+L’indice, il modulo 7.4.8 e il JAR di supporto sono stati nuovamente
+acquisiti via HTTPS e coincidono con gli SHA-256 registrati nel [manifest](external-corpus.json).
+Lo script ha verificato le firme SOGEI e ha eseguito il solo
+diagnostico con OpenJDK 25.0.5.1. Quattro campioni sintetici hanno dato
+esito positivo con zero errori e zero avvertimenti.
+
+| Campione | Saldi elencati in centesimi | SHA-256 fornitura |
+|---|---|---|
+| Golden contribuente indipendente | 123450 | `4645b9c514ed2e081b512fe0ff29ac128e0b04ef1e2865898911da7e99a022b4` |
+| Contribuente A196 con ufficio e atto | 600000 | `e3adde21c12069501eacd9c2696a64a5e3a5bdde9af7d64a2f3a669a346d4320` |
+| Intermediario Y, due contribuenti in due gruppi M | 123450, 123450 | `d6d38af622119ff6f511782ebdd42ecb2986effefd21400901ca157340d2a2d5` |
+| Intermediario E, due righi ER/EL con saldo zero | 0 | `1c7d3601533b1a6458c017b454417d1e7530edc74d78998007c1cdab2719b25a` |
+
+Per riprodurre Y, segui la ricetta cumulativa sopra. Per E, usa
+`delegation(('PF', 'E', 2, 'mista', 'zero', '0101'), random.Random(SEED))`
+da `scripts/collaudo-ade.py`, con il contribuente di `BASE` come
+fornitore, `origine` E e un gruppo da una delega. Importa le forniture
+con gli ID `-2015`, confronta il contenuto fiscale e usa `extract` per
+generare il QR di una delega. La verifica attesta i quattro campioni
+dei profili storici. Restano distinti il caso E a saldo positivo,
+la convalida di una specifica vigente e l’accettazione del canale.

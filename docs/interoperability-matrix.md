@@ -1,6 +1,6 @@
 # Matrice di interoperabilità
 
-Stato del software 1.0.0 al 26 novembre 2026. Per gli import PDF conta il profilo esatto. Le conversioni operano offline.
+Stato della verifica dei formati pubblici al 29 novembre 2026. Per i PDF conta il profilo esatto. Le conversioni operano offline.
 
 ## Protocollo nativo
 
@@ -15,21 +15,21 @@ Stato del software 1.0.0 al 26 novembre 2026. Per gli import PDF conta il profil
 | `json`, `json-batch` | Entrambe | F24Q v1, testato localmente | Modello completo v1. L'array è un contenitore locale di deleghe. |
 | `xml` | Entrambe | F24Q v1, XSD e validatore applicativo | Stesso modello del JSON, namespace dedicato. |
 | `pdf-demo` | Entrambe | F24Q demo v1, testato localmente | Il QR conserva il documento v1. Il fronte è confrontato con la ricostruzione dal QR. |
+| `pdf-semplificato` | Entrambe | Fondo statico AdE identificato per SHA-256, collaudo locale | Una pagina A4, due copie concordanti, livello testuale controllato. Fondo fornito dall’utente. L’export rifiuta perdite di campi, flag espliciti non distinguibili e valori fuori dalle caselle. [Esempio e limiti](user-guide.md#convertire-il-pdf-semplificato-statico-in-entrambe-le-direzioni) |
 
 ## Import da profili PDF
 
 | ID CLI | Direzione | Versione / stato | Campi e dati aggiuntivi |
 |---|---|---|---|
 | `pdf-acroform` | Import | Profilo mappa F24Q, testato localmente | Mappatura predefinita del semplificato Genzano. Gli altri layout richiedono una mappa esplicita e valori visuali verificabili. Risultato e avvisi disponibili in JSON. |
-| `pdf-semplificato` | Import | Fondo statico AdE, livello digitale verificato | Una pagina A4, due copie concordanti, fino a dieci righi e nessun campo residuo. [Limiti](rc4.md#semplificato-statico). |
 | `pdf-f24` | Import | Tax Automation Lab F24 1.0.1, quattro PDF importabili | F24 ordinario digitale con tre copie concordanti, ER/RG/EL, anagrafica, domicilio, data, righi e totali. Limiti nel [corpus](external-corpus.md). |
 
 ## Tracciati storici sperimentali
 
 | ID CLI | Direzione | Versione / stato | Campi e dati aggiuntivi |
 |---|---|---|---|
-| `f24a0-contribuente-2015` | Entrambe | 2015 allegato 1, storico. Campioni rc.3/rc.4 con AdE 7.4.6. A196 con AdE 7.4.8. | Modello A, ER/RG/EL, un M con uno o più V, data e anagrafica. Export Tax Automation Lab rifiutato per campi numerici a spazi. |
-| `f24a0-intermediario-2015` | Entrambe | 2015 allegato 2, storico. Batteria rc.3 con Y e con E a saldo zero in AdE 7.4.6 | Modello A, ER/RG/EL, gruppi M/V. Export cumulativo E di Tax Automation Lab rifiutato per campi numerici a spazi. |
+| `f24a0-contribuente-2015` | Entrambe | 2015 allegato 1, storico. Golden e A196 positivi con AdE 7.4.8 | Modello A, ER/RG/EL, un M con uno o più V, data e anagrafica. Export Tax Automation Lab rifiutato per campi numerici a spazi. |
+| `f24a0-intermediario-2015` | Entrambe | 2015 allegato 2, storico. Y cumulativo ed E a saldo zero positivi con AdE 7.4.8 | Modello A, ER/RG/EL, gruppi M/V. Per E a saldo positivo servono coordinate locali e un campione sintetico verificato. Export cumulativo E di Tax Automation Lab rifiutato per campi numerici a spazi. |
 | `cbi-f24-f4-2015` | Entrambe | CBI-F24-001 6.15, storico. Test locali | F4/EF, ER/RG/EL, saldo positivo, progressivi e coordinate separati. Servono un campione indipendente ER/RG/EL e le tabelle di formalizzazione. |
 | `inspect-cbi` | Ispezione | CBI-F24-001 6.15 §7.1. Fixture sintetiche e campione indipendente Accise | Analisi strutturale, saldi e codifica posizionale Accise. Campione riconosciuto con saldo 50-01 invalido. [Rapporto](cbi-ispezione.md) |
 
@@ -43,7 +43,7 @@ Stato del software 1.0.0 al 26 novembre 2026. Per gli import PDF conta il profil
 
 ## Integrazioni future
 
-Lo sviluppo di CBI, Accise, F24A0, ELIDE, F24EP e integrazioni bancarie è sospeso. Specifiche verificabili, campioni indipendenti o un partner di sperimentazione potranno motivarne la ripresa. [Manuale storico](profili-storici.md) · [Mappatura dei campi](field-mapping.md) · [Esiti AdE](official-validation.md)
+I profili CBI restano congelati fino a nuova indicazione del maintainer. Per un nuovo adapter o l’abilitazione di una revisione corrente servono un contratto pubblico verificabile, equivalenza dei dati fiscali e riscontri indipendenti applicabili. [Registro dei formati](format-specifications.md) · [Manuale storico](profili-storici.md) · [Esiti AdE](official-validation.md)
 
 ## Come interpretare un esito
 

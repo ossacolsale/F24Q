@@ -53,6 +53,23 @@ final class ConsolidamentoTest {
     }
 
     @Test
+    @EnabledIfSystemProperty(named = "f24q.template", matches = ".*\\S.*")
+    void staticPdfRoundTripPreservesTheDelegationOrRejectsIt() throws Exception {
+        var original = (ObjectNode) Payload.parse(Files.readAllBytes(SAMPLE));
+        original.put("identificativoOperazione", "000012345678901234");
+        var data = new F24Q.Documenti(List.of(original), Telematic.obj(), List.of());
+        var written = F24Q.scrivi("pdf-semplificato", data);
+        var recovered = F24Q.leggi("auto", written, null);
+        assertTrue(F24Q.differenze(original, recovered.deleghe().get(0)).isEmpty());
+
+        ((ObjectNode) original.withArray("righe").get(0)).put("ravv", false);
+        var withExplicitFalse = new F24Q.Documenti(List.of(original), Telematic.obj(), List.of());
+        var loss = assertThrows(ConversionError.class, () -> F24Q.scrivi("pdf-semplificato", withExplicitFalse));
+        assertEquals("UNREPRESENTABLE", loss.code);
+        assertEquals("$.righe[1].ravv", loss.field);
+    }
+
+    @Test
     void apiDetachesInputsAndAccessors() throws Exception {
         var expected = Payload.parse(Files.readAllBytes(SAMPLE));
         ObjectNode node = expected.deepCopy();

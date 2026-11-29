@@ -7,20 +7,26 @@ import org.apache.pdfbox.cos.*;
 import org.apache.pdfbox.pdfparser.PDFStreamParser;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
+import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDStream;
+import org.apache.pdfbox.pdmodel.font.PDType1Font;
+import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
 import static it.f24q.Telematic.*;
 
-/** Revisione statica AdE inclusa nel progetto, con un livello digitale verificabile. */
+/** Revisione statica AdE fornita localmente, con un livello digitale verificabile. */
 final class PdfSemplificatoPiatto implements FormatAdapter {
     private static final FormatSpec SPEC = new FormatSpec("pdf-semplificato", "AdE statico, profilo testo v1",
-            "locally-validated", "not-applicable", "import", "Una pagina A4, due copie, livello testo controllato", 2_097_152);
+            "locally-validated", "not-applicable", "import/export",
+            "Una pagina A4, due copie, fondo locale verificato, solo campi rileggibili senza perdita", 2_097_152);
     private static final float WIDTH = 595.276f;
     private static final float HEIGHT = 841.89f;
     private static final int MAX_BASE = 100_000;
@@ -56,8 +62,39 @@ final class PdfSemplificatoPiatto implements FormatAdapter {
         }
     }
 
-    @Override public byte[] write(Conversion input) {
-        throw error("UNSUPPORTED_DIRECTION", SPEC.id(), "Importazione in sola lettura");
+    @Override public byte[] write(Conversion input) throws IOException {
+        var data = input.single();
+        byte[] encoded;
+        try (var document = PdfDemo.openTemplate(); var output = new ByteArrayOutputStream()) {
+            var page = document.getPage(0);
+            var font = new PDType1Font(Standard14Fonts.FontName.HELVETICA);
+            page.getResources().put(OVERLAY, font);
+            var omitted = new LinkedHashSet<String>();
+            float top = page.getMediaBox().getHeight();
+            try (var layer = new PDPageContentStream(document, page,
+                    PDPageContentStream.AppendMode.APPEND, true, false)) {
+                layer.saveGraphicsState();
+                layer.setNonStrokingColor(0f);
+                PdfDemo.fillStaticCopy(layer, font, top, data, omitted);
+                PdfDemo.fillStaticCopy(layer, font, top - 408, data, omitted);
+                layer.restoreGraphicsState();
+            }
+            if (!omitted.isEmpty()) {
+                throw error("UNREPRESENTABLE", String.join(", ", omitted), "Campi fuori dalle caselle o dal font del PDF");
+            }
+            document.save(output);
+            encoded = output.toByteArray();
+        }
+        List<String> changed;
+        try {
+            changed = differences(data, read(encoded).single());
+        } catch (ConversionError failure) {
+            throw error("UNREPRESENTABLE", failure.field, failure.getMessage());
+        }
+        if (!changed.isEmpty()) {
+            throw error("UNREPRESENTABLE", String.join(", ", changed), "Il PDF non conserva tutti i campi della delega");
+        }
+        return encoded;
     }
 
     private static PDStream match(PDDocument document, PDDocument template) throws IOException {

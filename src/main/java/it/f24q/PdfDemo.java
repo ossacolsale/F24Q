@@ -166,6 +166,18 @@ final class PdfDemo {
                 && page.getHeight() >= 838 && page.getHeight() <= 846;
     }
 
+    static void fillStaticCopy(PDPageContentStream layer, PDFont font, float top,
+                               JsonNode data, Set<String> omitted) throws IOException {
+        var form = new Fields(layer, font, top, omitted);
+        fill(data, form);
+        if (data.has("dataVersamento")) {
+            String date = data.get("dataVersamento").textValue();
+            form.center(date.substring(8), "dataVersamento", 41, 401, 27);
+            form.center(date.substring(5, 7), "dataVersamento", 69, 401, 26);
+            form.center(date.substring(0, 4), "dataVersamento", 113, 401, 46);
+        }
+    }
+
     private static void fill(JsonNode data, Fields form) throws IOException {
         JsonNode person = data.get("contribuente");
         form.boxes(person, "codiceFiscale", 120.6f, 14.4f, 106.5f, 16);

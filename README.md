@@ -31,7 +31,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 | Sviluppatori | [Specifica v1 con esempio completo](docs/protocol.md) · [Integrazione, schemi e vettori](docs/integration-guide.md) |
 | Chi valuta un’adozione | [Capacità verificate e profili sperimentali](docs/interoperability-matrix.md) · [Sicurezza](docs/security.md) · [Collaudi](docs/validation.md) |
 
-La CLI Java e l’applicazione web sono implementazioni di riferimento. La CLI offre anche import da profili PDF specifici. I tracciati telematici storici restano sperimentali e lo sviluppo è sospeso. L’IBAN è escluso dal QR. Chi riceve il QR può leggerne i dati fiscali e deve verificare la provenienza della delega.
+La CLI Java e l’applicazione web sono implementazioni di riferimento. La CLI converte in entrambe le direzioni il PDF semplificato statico verificato e i profili storici F24A0. Gli altri import PDF dipendono dal profilo. Il CBI F4 storico resta sperimentale e congelato. L’IBAN è escluso dal QR. Chi riceve il QR può leggerne i dati fiscali e deve verificare la provenienza della delega. [Matrice dei formati](docs/interoperability-matrix.md)
 
 **Per contribuire**, apri una issue o una pull request con un esempio sintetico, versione del lettore, esito atteso ed esito osservato. Sono particolarmente utili confronti con altri encoder, lettori e dispositivi. [Licenze](LICENSE.md) · [Changelog](CHANGELOG.md)
 
