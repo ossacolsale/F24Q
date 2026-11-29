@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "contribuente": {
+    "codiceFiscale": "99999990585",
+    "denominazione": "COLLAUDO SINTETICO"
+  },
+  "dataVersamento": "2026-12-16",
+  "righe": [
+    {
+      "sezione": "EL",
+      "codiceTributo": "355E",
+      "codiceEnte": "H501",
+      "annoRiferimento": "2026",
+      "acconto": false,
+      "saldo": true,
+      "ravv": false,
+      "immobVariati": false,
+      "numeroImmobili": 1,
+      "debitoCentesimi": 123450
+    },
+    {
+      "sezione": "ER",
+      "codiceTributo": "155E",
+      "annoRiferimento": "2026",
+      "creditoCentesimi": 123450
+    }
+  ],
+  "saldoFinaleCentesimi": 0
+}

@@ -35,7 +35,7 @@ final class Formats {
                     bytes -> Conversion.single(Payload.parse(bytes)), input -> json(input.single())),
             simple("json-batch", "Array F24Q v1", MAX_MEDIA, bytes -> initial(bytes) == '[',
                     Formats::readArray, input -> json(Payload.JSON.valueToTree(input.delegations()))),
-            new F24A0(false), new F24A0(true), new CbiF24()
+            new F24A0(false), new F24A0(true), new F24EP(), new CbiF24()
     );
     private static final Map<String, String> BLOCKED = Map.of(
             "f24a0-contribuente", "Compatibilità vigente e controllo Desktop Telematico da verificare",
@@ -44,7 +44,7 @@ final class Formats {
             "sister-xml", "Schema XML, esempio controllato e valida corrispondenza da acquisire",
             "f24-accise", "Campi specifici fuori dal modello QR v1",
             "f24-elide", "Elementi identificativi per rigo fuori dal modello QR v1",
-            "f24ep", "Tracciato e modello Enti Pubblici distinti",
+            "f24ep", "Profilo generale non abilitato. Consultare f24ep-zero-2016",
             "f24-web", "Formato di scambio documentato da individuare"
     );
 

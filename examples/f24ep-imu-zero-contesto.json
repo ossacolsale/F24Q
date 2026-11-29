@@ -1,0 +1,9 @@
+{
+  "accettaSpecifiche": true,
+  "gruppi": [
+    {
+      "numeroDeleghe": 1,
+      "emailEnte": "ente@example.invalid"
+    }
+  ]
+}

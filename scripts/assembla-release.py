@@ -15,18 +15,20 @@ docs/integration-guide.md docs/profili-storici.md docs/security.md docs/presenta
 docs/brand/README.md docs/brand/copertina.svg docs/brand/copertina.png docs/brand/logo-mono.svg docs/brand/simbolo.svg
 web/brand/logo.svg web/brand/favicon.svg
 docs/cbi-ispezione.md docs/decisions.md docs/dependencies.md docs/external-corpus.json docs/external-corpus.md
-docs/field-mapping.md docs/format-specifications.md docs/interoperability-matrix.md docs/official-validation.md
+docs/field-mapping.md docs/format-specifications.md docs/interoperability-matrix.md docs/official-validation.md docs/f24ep.md
 docs/protocol.md docs/rc3.md docs/rc4.md docs/rc5.md docs/sources.md docs/user-guide.md docs/validation.md
 examples/f24-semplificato-10-qr.txt examples/f24-semplificato-10.json examples/f24-semplificato-10.xml
 examples/f24-semplificato-piatto.json examples/f24-semplificato.json examples/f24a0-atto-4001.json
 examples/f24a0-atto-a196.json examples/f24a0-contribuente.json examples/f24a0-detrazione-3912.json
+examples/f24ep-imu-zero.json examples/f24ep-imu-zero-contesto.json
 scripts/acquire-corpus.py scripts/assembla-release.py scripts/check-ade.py scripts/collaudo-ade.py
 scripts/kit-stampa.py scripts/serve-web.py scripts/CollaudoAde.java scripts/CompilaPiatto.java
 scripts/CompilaSemplificato.java scripts/reproduce-tal.cjs scripts/tests/test_ade.py scripts/tests/test_serve_web.py
 src/main/java/it/f24q/F24Q.java
 src/main/resources/it/f24q/schema/f24q-v1.schema.json src/main/resources/it/f24q/schema/f24q-v1.xsd
 src/test/resources/it/f24q/reference-v1.txt src/test/resources/it/f24q/invalid-v1.txt
-src/test/resources/it/f24q/f24a0-2015-golden.f24 src/test/resources/it/f24q/stress.json
+src/test/resources/it/f24q/f24a0-2015-golden.f24 src/test/resources/it/f24q/f24ep-2016-golden.f24
+src/test/resources/it/f24q/stress.json
 web/index.html web/style.css web/app.mjs web/protocol.mjs web/qr-image.mjs web/package.json
 web/package-lock.json web/test/interoperability.test.mjs web/vendor/jsQR.js web/vendor/jsqr.LICENSE.txt
 web/vendor/qrcode.mjs web/vendor/qrcode.LICENSE.txt

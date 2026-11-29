@@ -30,6 +30,7 @@ Stato della verifica dei formati pubblici al 29 novembre 2026. Per i PDF conta i
 |---|---|---|---|
 | `f24a0-contribuente-2015` | Entrambe | 2015 allegato 1, storico. Golden e A196 positivi con AdE 7.4.8 | Modello A, ER/RG/EL, un M con uno o più V, data e anagrafica. Export Tax Automation Lab rifiutato per campi numerici a spazi. |
 | `f24a0-intermediario-2015` | Entrambe | 2015 allegato 2, storico. Y cumulativo ed E a saldo zero positivi con AdE 7.4.8 | Modello A, ER/RG/EL, gruppi M/V. Per E a saldo positivo servono coordinate locali e un campione sintetico verificato. Export cumulativo E di Tax Automation Lab rifiutato per campi numerici a spazi. |
+| `f24ep-zero-2016` | Entrambe | Modello D v. 2016. Campione indipendente e varianti positivi con AdE F24EP 2.1.4 | Ente in proprio, saldo zero, IMU/TARI e crediti selezionati, anche cumulativi. Contesto separato per recapito e gruppi. [Codici, contratto e prova](f24ep.md) |
 | `cbi-f24-f4-2015` | Entrambe | CBI-F24-001 6.15, storico. Test locali | F4/EF, ER/RG/EL, saldo positivo, progressivi e coordinate separati. Servono un campione indipendente ER/RG/EL e le tabelle di formalizzazione. |
 | `inspect-cbi` | Ispezione | CBI-F24-001 6.15 §7.1. Fixture sintetiche e campione indipendente Accise | Analisi strutturale, saldi e codifica posizionale Accise. Campione riconosciuto con saldo 50-01 invalido. [Rapporto](cbi-ispezione.md) |
 
@@ -38,7 +39,8 @@ Stato della verifica dei formati pubblici al 29 novembre 2026. Per i PDF conta i
 | ID CLI | Direzione | Versione / stato | Campi e dati aggiuntivi |
 |---|---|---|---|
 | `f24a0-contribuente`, `f24a0-intermediario`, `cbi-f24` | Nessuna | Bloccati per il canale corrente | Specifiche/controlli correnti da verificare. |
-| `sister-xml`, `f24-accise`, `f24-elide`, `f24ep`, `f24-web` | Nessuna | Bloccati | Requisiti mancanti nel [registro](format-specifications.md). |
+| `sister-xml`, `f24-accise`, `f24-elide`, `f24-web` | Nessuna | Bloccati | Requisiti mancanti nel [registro](format-specifications.md). |
+| `f24ep` generale | Nessuna | Bloccato | Il profilo limitato `f24ep-zero-2016` ha un ID dedicato. |
 | Mida4 2.03, barcode Iren e SEI Toscana | Nessuna | Documentati | Formato proprietario dipendente dal gestionale e riferimenti al barcode in guide TARI. [Analisi](external-corpus.md) |
 
 ## Integrazioni future
