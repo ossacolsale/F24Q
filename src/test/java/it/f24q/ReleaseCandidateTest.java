@@ -36,7 +36,9 @@ final class ReleaseCandidateTest {
         assertThrows(ConversionError.class, () -> F24Q.leggi("xml", duplicate.getBytes(StandardCharsets.UTF_8), null));
     }
 
-    @Test void strictBatchRollsBackAndPartialBatchIdentifiesInvalidDelegation() throws Exception {
+    @Test
+    @EnabledIfSystemProperty(named = "f24q.template", matches = ".*\\S.*")
+    void strictBatchRollsBackAndPartialBatchIdentifiesInvalidDelegation() throws Exception {
         var valid = Payload.parse(Files.readAllBytes(Path.of("examples/f24a0-contribuente.json")));
         var invalid = ((com.fasterxml.jackson.databind.node.ObjectNode) valid).deepCopy().put("saldoFinaleCentesimi", 0);
         var batch = new F24Q.Documenti(List.of(valid, invalid, valid), Telematic.obj(), List.of());

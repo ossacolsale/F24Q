@@ -28,7 +28,7 @@ Per `pdf-demo`, `pdf-semplificato` e il batch che crea PDF, procurati il [modell
 a 120 dpi con la ricostruzione dai dati. Controllare sul retro i campi
 fiscali eventualmente assenti dal fronte.
 
-Il kit di stampa usa allegati F24Q originali. Per aggiungere PDF demo al kit locale, passa `--template /percorso/modello.pdf` a `scripts/kit-stampa.py`. Anche i tre test Maven legati al modello usano una copia locale, passata con `mvn -Df24q.template=/percorso/modello.pdf package`.
+Il kit di stampa usa allegati F24Q originali. Per aggiungere PDF demo al kit locale, passa `--template /percorso/modello.pdf` a `scripts/kit-stampa.py`. Anche i test Maven legati al modello usano una copia locale, passata con `mvn -Df24q.template=/percorso/modello.pdf package`.
 
 ```bash
 java -jar "$JAR" convert json examples/f24-semplificato.json qr-text prova-qr.txt

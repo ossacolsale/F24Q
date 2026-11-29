@@ -53,7 +53,7 @@ final class ConsolidamentoTest {
     }
 
     @Test
-    void apiDetachesInputsAndAccessorsAndPublishesPrivateFiles() throws Exception {
+    void apiDetachesInputsAndAccessors() throws Exception {
         var expected = Payload.parse(Files.readAllBytes(SAMPLE));
         ObjectNode node = expected.deepCopy();
         var context = Telematic.obj().put("prova", 1);
@@ -65,6 +65,13 @@ final class ConsolidamentoTest {
         assertEquals(1, parts.contesto().path("prova").asInt());
         assertFalse(parts.toString().contains(expected.at("/contribuente/codiceFiscale").asText()));
         assertArrayEquals(Formats.json(expected), F24Q.scrivi("json", parts));
+    }
+
+    @Test
+    @EnabledIfSystemProperty(named = "f24q.template", matches = ".*\\S.*")
+    void batchPublishesPrivateFiles() throws Exception {
+        var data = Payload.parse(Files.readAllBytes(SAMPLE));
+        var parts = new F24Q.Documenti(List.of(data), Telematic.obj(), List.of());
         var out = work.resolve("batch");
         F24Q.esportaDocumenti(parts, out, false);
         if (Files.getFileStore(out).supportsFileAttributeView("posix")) {

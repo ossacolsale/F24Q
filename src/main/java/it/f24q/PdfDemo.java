@@ -69,7 +69,8 @@ final class PdfDemo {
     static PDDocument openTemplate() throws IOException {
         String path = System.getProperty("f24q.template");
         if (path == null || path.isBlank()) {
-            throw new IOException("Per questo profilo PDF indicare -Df24q.template=/percorso/modello.pdf prima di -jar");
+            throw new ConversionError("PDF_TEMPLATE_REQUIRED", "f24q.template",
+                    "Per questo profilo PDF indicare -Df24q.template=/percorso/modello.pdf prima di -jar");
         }
         try (var input = Files.newInputStream(Path.of(path))) {
             byte[] bytes = input.readNBytes(53_165);
