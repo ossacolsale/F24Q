@@ -72,7 +72,6 @@
                                     <artifact>*:*</artifact>
                                     <excludes>
                                         <exclude>module-info.class</exclude>
-                                        <exclude>it/f24q/f24-demo-template.pdf</exclude>
                                         <exclude>META-INF/versions/**/module-info.class</exclude>
                                     </excludes>
                                 </filter>

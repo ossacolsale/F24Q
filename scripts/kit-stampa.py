@@ -13,11 +13,11 @@ def main():
     parser.add_argument('jar', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--senza-modulo', action='store_true', help='Prepara i soli allegati F24Q distribuibili')
-    parser.add_argument('--template', type=Path, default=ROOT / 'src/main/resources/it/f24q/f24-demo-template.pdf')
+    parser.add_argument('--template', type=Path, help='Copia locale del modello per aggiungere i PDF demo')
     args = parser.parse_args()
     java = ['java']
     formats = [('xml', '.xml'), ('qr-text', '.txt'), ('qr-png', '.png')]
-    if not args.senza_modulo:
+    if args.template and not args.senza_modulo:
         java.append(f'-Df24q.template={args.template.resolve()}')
         formats.append(('pdf-demo', '.pdf'))
     java.extend(['-jar', str(args.jar)])

@@ -5,6 +5,7 @@ import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.pdmodel.common.PDStream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.ByteArrayInputStream;
@@ -26,12 +27,13 @@ final class ConsolidamentoTest {
     @TempDir Path work;
 
     @Test
+    @EnabledIfSystemProperty(named = "f24q.template", matches = ".*\\S.*")
     void acceptStaticTemplateAndRejectConflictingCopiesOrResidualText() throws Exception {
         Path file = work.resolve("filled.pdf");
         Path log = work.resolve("fixture.log");
         var generator = new ProcessBuilder(Path.of(System.getProperty("java.home"), "bin", "java").toString(),
                 "-cp", System.getProperty("java.class.path"), "scripts/CompilaPiatto.java",
-                "src/main/resources/it/f24q/f24-demo-template.pdf", SAMPLE.toString(), file.toString())
+                System.getProperty("f24q.template"), SAMPLE.toString(), file.toString())
                 .redirectErrorStream(true).redirectOutput(log.toFile()).start();
         try {
             assertTrue(generator.waitFor(30, TimeUnit.SECONDS), "Timeout compilazione fixture");

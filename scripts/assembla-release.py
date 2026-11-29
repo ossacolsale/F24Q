@@ -48,8 +48,8 @@ def main():
         parser.error('JAR assente. Eseguire mvn package.')
     sidecar = args.archive.with_suffix('.sha256')
     with ZipFile(args.jar) as jar:
-        if 'it/f24q/f24-demo-template.pdf' in jar.namelist():
-            parser.error('Il JAR distribuibile deve escludere il fondo PDF AdE.')
+        if any(name.lower().endswith('.pdf') for name in jar.namelist()):
+            parser.error('Il JAR distribuibile non deve contenere PDF.')
         properties = jar.read('META-INF/maven/it.f24q/f24q/pom.properties').decode().splitlines()
         if f'version={VERSION}' not in properties:
             parser.error('Versione del JAR diversa dalla distribuzione richiesta.')

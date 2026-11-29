@@ -101,8 +101,8 @@ compatibilità generale con F24A0 né accettazione o pagamento.
 
 ## Semplificato statico
 
-Il formato `pdf-semplificato` riconosce il fondo AdE già incluso nel
-repository con due copie in una pagina A4. Confronta revisione, risorse
+Il formato `pdf-semplificato` riconosce il fondo AdE acquisito dall’utente,
+con due copie in una pagina A4. Confronta revisione, risorse
 e geometria con il riferimento, quindi legge soltanto il livello
 testuale controllato con Helvetica standard e caselle del profilo.
 Le due copie devono concordare. Il lettore rifiuta comandi grafici
@@ -114,9 +114,9 @@ ordinario sono disponibili gli importatori già esistenti.
 ```bash
 JAR=target/f24q-1.0.0-rc.4.jar
 java -cp "$JAR" scripts/CompilaPiatto.java \
-  src/main/resources/it/f24q/f24-demo-template.pdf \
+  /percorso/modello.pdf \
   examples/f24-semplificato-piatto.json target/piatto-prova.pdf
-java -jar "$JAR" convert auto target/piatto-prova.pdf qr-text target/piatto-prova.txt
+java -Df24q.template=/percorso/modello.pdf -jar "$JAR" convert auto target/piatto-prova.pdf qr-text target/piatto-prova.txt
 java -jar "$JAR" compare json examples/f24-semplificato-piatto.json qr-text target/piatto-prova.txt
 java -jar "$JAR" convert qr-text target/piatto-prova.txt f24a0-contribuente-2015 target/piatto-prova.f24
 ```

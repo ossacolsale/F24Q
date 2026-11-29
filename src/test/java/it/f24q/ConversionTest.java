@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.io.TempDir;
 
 import javax.imageio.ImageIO;
@@ -107,6 +108,7 @@ final class ConversionTest {
     }
 
     @Test
+    @EnabledIfSystemProperty(named = "f24q.template", matches = ".*\\S.*")
     void pdfDemoFrontHasBothCopiesAndBackQrContainsFullData() throws Exception {
         JsonNode data = Payload.parse(Files.readAllBytes(EXAMPLE));
         String wire = Wire.encode(data);

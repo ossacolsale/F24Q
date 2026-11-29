@@ -13,6 +13,7 @@ import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
 import org.apache.pdfbox.pdmodel.interactive.form.PDAcroForm;
 import org.apache.pdfbox.pdmodel.interactive.form.PDTextField;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 import java.io.ByteArrayOutputStream;
 import java.util.List;
@@ -52,6 +53,7 @@ final class PdfImportTest {
     }
 
     @Test
+    @EnabledIfSystemProperty(named = "f24q.template", matches = ".*\\S.*")
     void demoRefusesAVisibleFrontAlteredAfterPrinting() throws Exception {
         var data = InteroperabilityTest.example();
         byte[] original = PdfDemo.render(data, Wire.encode(data));

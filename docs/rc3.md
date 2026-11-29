@@ -125,7 +125,7 @@ mvn -Df24q.corpus="$CORPUS" -Df24q.genzanoFixture=target/genzano-sintetico.pdf p
 ## Stampa e pacchetto
 
 ```bash
-python3 scripts/kit-stampa.py "$JAR" target/kit-stampa
+python3 scripts/kit-stampa.py "$JAR" target/kit-stampa --template /percorso/modello.pdf
 java -jar "$JAR" compare json target/kit-stampa/semplificato-10.json qr-text testo-dal-telefono.txt
 ```
 

@@ -16,6 +16,8 @@ import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -23,7 +25,6 @@ import java.util.Set;
 final class PdfDemo {
     private static final float MM = 72 / 25.4f;
     private static final float MODULE = 0.40f * MM;
-    private static final String TEMPLATE = "/it/f24q/f24-demo-template.pdf";
     private static final String SUBJECT = "F24Q PDF DEMO v1";
     private static final Color WARNING = new Color(160, 25, 25);
     private static final Set<String> METADATA = Set.of("contatti", "provenienza");
@@ -67,9 +68,10 @@ final class PdfDemo {
 
     static PDDocument openTemplate() throws IOException {
         String path = System.getProperty("f24q.template");
-        try (var input = path == null ? PdfDemo.class.getResourceAsStream(TEMPLATE)
-                : java.nio.file.Files.newInputStream(java.nio.file.Path.of(path))) {
-            if (input == null) throw new IOException("Per questo profilo PDF indicare -Df24q.template=/percorso/modello.pdf prima di -jar");
+        if (path == null || path.isBlank()) {
+            throw new IOException("Per questo profilo PDF indicare -Df24q.template=/percorso/modello.pdf prima di -jar");
+        }
+        try (var input = Files.newInputStream(Path.of(path))) {
             byte[] bytes = input.readNBytes(53_165);
             if (bytes.length != 53_164 || !OfficialReport.hash(bytes).equals(
                     "54d19bde466846da94579ef7bf7609e20f70146401e9fc3df324861461146167")) {
