@@ -4,6 +4,8 @@
 
 Una proposta aperta per rappresentare una delega F24 semplificata in un QR. Enti e gestionali possono produrre e leggere autonomamente i simboli. Il software comprende un lettore e compilatore web offline, una CLI Java e un kit per il confronto su carta e schermo.
 
+F24Q è una proposta di Giancarlo Mangiagli. [Paternità e genesi](AUTHORS.md) · [Citazione](CITATION.cff)
+
 - La specifica v1 riunisce il dizionario dei campi, i limiti numerici, le procedure di rifiuto e un esempio IMU verificabile. Prefisso, schema e formato dei QR prodotti in precedenza restano compatibili.
 - L’anteprima mobile mostra l’intero fotogramma. La scansione prosegue dopo un QR estraneo, gli importi si compilano in euro con virgola e la revisione precede l’esportazione.
 - Lo ZIP comprende schemi, vettori, materiale per integratori e una presentazione istituzionale. I test di stampa usano due deleghe sintetiche. Per i profili che richiedono il fondo AdE, il JAR usa una copia locale verificata per hash.

@@ -1,5 +1,7 @@
 # Sicurezza e riservatezza
 
+Per le vulnerabilità delle implementazioni di riferimento, consulta la [procedura di segnalazione riservata](../SECURITY.md).
+
 Un QR F24Q contiene dati fiscali leggibili da chiunque abbia accesso al foglio, alla foto o al file. Base45 e compressione sono reversibili. CRC-32C e correzione degli errori QR rilevano alterazioni accidentali. Un mittente ostile può sostituire l’intera delega e ricalcolare entrambi. Confermare identità del mittente, tributo e importi con l’avviso o attraverso un recapito fidato. Il campo provenienza è dichiarativo.
 
 | Superficie | Protezione e limite |

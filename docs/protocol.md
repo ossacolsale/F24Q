@@ -1,5 +1,7 @@
 # F24Q v1 · Specifica di interoperabilità
 
+Proposta di protocollo di Giancarlo Mangiagli. [Attribuzione e genesi](../AUTHORS.md) · [Citazione](../CITATION.cff)
+
 ## Scopo e terminologia
 
 F24Q rappresenta una singola delega F24 semplificata in un QR leggibile offline. Un **produttore** parte dai dati della delega. Un **lettore** restituisce il documento strutturato o un errore. Il **payload** è il JSON UTF-8. Il **testo QR** comprende prefisso e Base45. Il modello comprende le sezioni Erario (ER), Regioni (RG) ed Enti locali (EL).

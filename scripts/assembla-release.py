@@ -9,7 +9,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = '1.0.0'
 FILES = '''
-README.md CHANGELOG.md LICENSE.md LICENSES/Apache-2.0.txt LICENSES/CC-BY-4.0.txt LICENSES/DejaVu.txt pom.xml
+README.md AUTHORS.md CITATION.cff SECURITY.md CHANGELOG.md LICENSE.md
+LICENSES/Apache-2.0.txt LICENSES/CC-BY-4.0.txt LICENSES/DejaVu.txt pom.xml
 docs/integration-guide.md docs/profili-storici.md docs/security.md docs/presentazione.html docs/presentazione.pdf
 docs/brand/README.md docs/brand/copertina.svg docs/brand/copertina.png docs/brand/logo-mono.svg docs/brand/simbolo.svg
 web/brand/logo.svg web/brand/favicon.svg

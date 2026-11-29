@@ -35,4 +35,15 @@ La CLI Java e l’applicazione web sono implementazioni di riferimento. La CLI o
 
 **Per contribuire**, apri una issue o una pull request con un esempio sintetico, versione del lettore, esito atteso ed esito osservato. Sono particolarmente utili confronti con altri encoder, lettori e dispositivi. [Licenze](LICENSE.md) · [Changelog](CHANGELOG.md)
 
+## Origine e collaborazioni
+
+Giancarlo Mangiagli ha ideato F24Q, ha elaborato la proposta di protocollo e mantiene il progetto. Enti, intermediari e software house interessati a un pilota o a un confronto tecnico possono usare i riferimenti sul suo sito personale. Le segnalazioni di sicurezza hanno un percorso riservato. [Genesi e attribuzioni](AUTHORS.md) · [Sito personale](https://www.giancarlomangiagli.it/) · [Segnalazioni di sicurezza](SECURITY.md)
+
+Le implementazioni di riferimento sono disponibili alle condizioni di licenza. Chi integra F24Q cura validazione fiscale, scelta del canale, funzionamento e assistenza della propria integrazione. La manutenzione del progetto segue la disponibilità dei contributori. Se l’adozione crescerà, si potrà valutare una governance condivisa. [Licenze](LICENSE.md) · [Limiti tecnici](docs/security.md)
+
+## Come citare F24Q
+
+- **Software** — Giancarlo Mangiagli, *F24Q: implementazioni di riferimento per le deleghe F24 semplificate*, versione 1.0.0. [Metadati di citazione](CITATION.cff)
+- **Protocollo** — Giancarlo Mangiagli, *F24Q v1: specifica di interoperabilità*. Indicare, se possibile, il commit consultato. [Specifica v1](docs/protocol.md)
+
 **English.** F24Q is an open, offline protocol for exchanging one simplified Italian F24 tax form through a QR code. Public bodies and software vendors can implement both ends independently. The Java and browser tools read and write the same data. Payment, authentication and acceptance by a payment provider are outside the protocol. [Integrator guide](docs/integration-guide.md)

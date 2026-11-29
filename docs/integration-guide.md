@@ -1,5 +1,7 @@
 # Integrare F24Q v1
 
+F24Q è una proposta di Giancarlo Mangiagli. [Origine del progetto](../AUTHORS.md) · [Citazione del software e della specifica](../README.md#come-citare-f24q)
+
 Per un produttore basta conoscere i dati del semplificato e disporre di un encoder QR alfanumerico. Un lettore può essere integrato in un gestionale o in un’app senza chiamare servizi F24Q. La specifica italiana è il riferimento normativo unico.
 
 1. Mappare i dati usando il dizionario v1. Per ogni riga conservare posizione, codici testuali, importo esatto e presenza dei facoltativi. Se il gestionale contiene un campo fiscale senza corrispondenza, segnalare l’incompatibilità prima di produrre il QR. [Specifica](protocol.md)
