@@ -12,9 +12,9 @@ Stato della verifica dei formati pubblici al 29 novembre 2026. Le conversioni op
 
 | ID CLI | Direzione | Versione / stato | Campi e dati aggiuntivi |
 |---|---|---|---|
-| `json`, `json-batch` | Entrambe | F24Q v1, testato localmente | Modello completo v1. L'array è un contenitore locale di deleghe. |
-| `xml` | Entrambe | F24Q v1, XSD e validatore applicativo | Stesso modello del JSON, namespace dedicato. |
-| `pdf-demo` | Entrambe | F24Q demo v1, testato localmente | Il QR conserva il documento v1. Il fronte è confrontato con la ricostruzione dal QR. |
+| `json`, `json-batch` | Entrambe | Modello dati v1, testato localmente | Modello completo. L'array è un contenitore locale di deleghe. |
+| `xml` | Entrambe | Modello dati v1, XSD e validatore applicativo | Stesso modello del JSON, namespace dedicato. |
+| `pdf-demo` | Entrambe | PDF dimostrativo, testato localmente | Il QR conserva il modello dati F24Q. Il fronte è confrontato con la ricostruzione dal QR. |
 | `pdf-semplificato` | Entrambe | Fondo statico AdE identificato per SHA-256, collaudo locale | Una pagina A4, due copie concordanti, livello testuale controllato. Fondo fornito dall’utente. L’export rifiuta perdite di campi, flag espliciti non distinguibili e valori fuori dalle caselle. [Esempio e limiti](user-guide.md#convertire-il-pdf-semplificato-statico-in-entrambe-le-direzioni) |
 
 ## Import da profili PDF
@@ -61,4 +61,17 @@ Su decisione del maintainer, lo sviluppo di CBI, F24EP, ELIDE e Accise è congel
 | Autenticità | Richiede un riscontro indipendente sul mittente. |
 | Accettazione del pagamento | Richiede l’esito del soggetto ricevente. Il progetto non esegue versamenti. |
 
-La [ricostruzione datata dei vincoli di canale](rc5.md#canale-corrente-e-controlli) riporta la disciplina delle compensazioni e le fonti. Prima di un pilota operativo occorre rivalutarla alla data pertinente, anche per la decorrenza prevista al 1° gennaio 2027 del testo unico su versamenti e riscossione. [Gazzetta Ufficiale, testo coordinato del 28 febbraio 2026](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26A01010&atto.dataPubblicazioneGazzetta=2026-02-28&atto.tipoProvvedimento=TESTO+COORDINATO+DEL+DECRETO-LEGGE)
+## Quadro dei canali al 26 novembre 2026
+
+Alla data del 26 novembre 2026, per le deleghe F24 con compensazione
+tramite il modello, anche a saldo positivo, dal 1° luglio 2024 si usano
+esclusivamente i servizi telematici dell'Agenzia delle Entrate, anche
+tramite intermediari abilitati a quei servizi. Una delega con
+compensazione e saldo positivo non va presentata sul canale bancario.
+Riferimenti: art. 11, comma 2, lett. a), DL 66/2014, come modificato
+dall'art. 1, commi 95–96, legge 213/2023, e art. 37, comma 49-bis,
+DL 223/2006 per le fattispecie ivi previste. Il Testo unico in materia
+di versamenti e riscossione si applica dal 1° gennaio 2027.
+[Legge 213/2023](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=2023-12-30&atto.codiceRedazionale=23G00223&atto.tipoProvvedimento=LEGGE)
+· [Circolare AdE 16/E del 28 giugno 2024, §1, copia](https://fiscoeprassi.it/wp-content/uploads/2026/04/AdE-Circolare-16-del-2024.pdf)
+· [D.Lgs. 33/2025 e decorrenza](https://www.agenziaentrateriscossione.gov.it/it/Per-saperne-di-piu/ultimi-provvedimenti-normativi-riscossione/decreto-legislativo-n.-33-2025/)

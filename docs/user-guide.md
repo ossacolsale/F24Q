@@ -50,7 +50,7 @@ java -Df24q.template=/percorso/modello.pdf -jar "$JAR" convert qr-text prova-qr.
 java -Df24q.template=/percorso/modello.pdf -jar "$JAR" convert pdf-demo demo.pdf json da-pdf.json --json
 ```
 
-Un AcroForm esterno richiede `--map mappa.json`, salvo il [layout Genzano riconosciuto](rc3.md#semplificato-editabile). La mappa associa il nome
+Un AcroForm esterno richiede `--map mappa.json`, salvo il [layout Genzano riconosciuto](validation.md#collaudo-acroform-genzano). La mappa associa il nome
 completo di ciascun campo PDF a un percorso F24Q e a un tipo.
 L'esempio mostra una voce della mappa:
 
@@ -110,10 +110,8 @@ La modalità rigorosa pubblica la directory solo quando tutte le
 conversioni riescono. Con `--partial` il manifest riporta gli indici
 riusciti e quelli falliti. Un tracciato sorgente strutturalmente
 invalido va risolto prima dell'estrazione. Per i formati telematici
-`context` conserva separatamente il contesto. [Schemi e API](rc3.md#xml-e-api)
+`context` conserva separatamente il contesto. [Modello dati](protocol.md#validazione-e-precisione) · [API Java](integration-guide.md#sdk-java)
 
-Il [profilo statico pdf-semplificato](rc4.md#semplificato-statico) legge
-le due copie del fondo AdE verificato anche senza QR. Il
-[lettore web/mobile](rc4.md#dimostratore-sul-dispositivo) scambia QR, JSON e XML v1.
+Il lettore web genera F24Q2, legge anche F24Q1 e scambia JSON e XML basati sul modello dati v1. [Specifica](wire-v2.md)
 
 [Istruzioni sperimentali per F24A0 e CBI](profili-storici.md)

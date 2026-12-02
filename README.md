@@ -4,7 +4,7 @@
 
 F24Q è una proposta aperta per scambiare tramite QR i dati di una delega **F24 semplificata**. Un comune può allegare il QR a un avviso IMU. Il cittadino, il suo professionista o un gestionale compatibile possono rileggere tributi, riferimenti e importi senza trascriverli.
 
-Il modello F24Q descrive una delega con un massimo di dieci righi ER, RG ed EL. Un ente può generare il QR e un terzo può leggerlo offline, senza un intermediario F24Q. Il wire raccomandato è **F24Q2**. I lettori di riferimento accettano anche F24Q1. Il versamento avviene separatamente sui canali ammessi. F24Q è indipendente dall’Agenzia delle Entrate e dai prestatori di pagamento.
+Il modello F24Q descrive una delega con un massimo di dieci righi ER, RG ed EL. Un ente può generare il QR e un terzo può leggerlo offline, senza un intermediario F24Q. Il software **1.0.0** genera QR nel formato **F24Q2** a partire dal modello dati v1. I lettori di riferimento accettano anche F24Q1. Il versamento avviene separatamente sui canali ammessi. F24Q è indipendente dall’Agenzia delle Entrate e dai prestatori di pagamento.
 
 ## Provalo con una delega sintetica
 
@@ -38,6 +38,10 @@ L’SDK offre una libreria Java, un modulo per browser e Node.js con tipi TypeSc
 La CLI Java e l’applicazione web sono implementazioni di riferimento. La CLI converte in entrambe le direzioni il PDF semplificato statico verificato e i profili storici F24A0. Gli altri import PDF dipendono dal profilo. Il CBI F4 storico resta sperimentale e congelato. L’IBAN è escluso dal QR. Chi riceve il QR può leggerne i dati fiscali e deve verificare la provenienza della delega. [Matrice dei formati](docs/interoperability-matrix.md)
 
 **Per contribuire**, apri una issue o una pull request con un esempio sintetico, versione del lettore, esito atteso ed esito osservato. Sono particolarmente utili confronti con altri encoder, lettori e dispositivi. [Licenze](LICENSE.md) · [Changelog](CHANGELOG.md)
+
+## Sorgenti e manutenzione
+
+Il codice Java è in [src/main/java](src/main/java/it/f24q), il dimostratore in [web](web/index.html) e gli esempi di integrazione in [sdk](sdk/conformance/README.md). [Compilazione, test e distribuzione](docs/validation.md#compilare-e-confezionare)
 
 ## Origine e collaborazioni
 

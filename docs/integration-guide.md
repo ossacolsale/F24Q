@@ -77,7 +77,7 @@ Output atteso `F24Q2: 1 righi, saldo 12345 centesimi` per l’input IMU sintetic
 Installa il tarball locale con Node 22. Le dichiarazioni usano `bigint` per ogni intero, compresi schema, numero di immobili e importi. `parseJSON` e `toJSON` preservano gli interi oltre la precisione di `Number`. Le API testuali usano le API standard di compressione e sono indipendenti dal DOM.
 
 ```sh
-npm install --offline --ignore-scripts ./sdk/javascript/f24q-1.0.0.tgz
+npm install --prefix "$PWD" --offline --ignore-scripts ./sdk/javascript/f24q-1.0.0.tgz
 node sdk/javascript/example.mjs src/test/resources/it/f24q/exact-v2.json
 ```
 

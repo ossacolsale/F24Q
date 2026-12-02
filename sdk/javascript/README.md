@@ -5,7 +5,7 @@ Il modulo usa le API standard CompressionStream, DecompressionStream, Blob e Tex
 Dal pacchetto estratto, installa localmente il tarball senza servizi esterni.
 
 ```sh
-npm install --offline --ignore-scripts ./sdk/javascript/f24q-1.0.0.tgz
+npm install --prefix "$PWD" --offline --ignore-scripts ./sdk/javascript/f24q-1.0.0.tgz
 node sdk/javascript/example.mjs examples/f24-semplificato.json
 ```
 

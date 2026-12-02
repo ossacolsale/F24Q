@@ -1,6 +1,6 @@
 # Convalida ufficiale F24A0
 
-## Esito della sessione
+## Provenienza dei validatori
 
 Il 24 novembre 2026 i due mirror HTTPS Linux di Desktop Telematico 1.4.0
 hanno fallito la verifica della catena di certificazione TLS
@@ -102,6 +102,97 @@ F24Q conserva l'esito come `declared` perché il contenuto del diagnostico
 è interpretato dall'operatore. La convalida strutturale F24Q, il controllo
 formale AdE, l'accettazione di una delega da parte del canale e l'effettivo
 addebito sono esiti distinti. F24Q si limita alla preparazione offline.
+
+## Batteria automatizzata F24A0 7.4.6
+
+```bash
+JAR=target/f24q-1.0.0.jar
+ADE_JARS=$(mktemp -d)
+python3 scripts/acquire-corpus.py "$ADE_JARS" ControlliF24A0.jar SuppTelem.jar
+python3 scripts/check-ade.py --jar-dir "$ADE_JARS" --work target/ade-singolo \
+  src/test/resources/it/f24q/f24a0-2015-golden.f24
+python3 scripts/collaudo-ade.py --jar "$JAR" --jar-dir "$ADE_JARS" --work target/ade-batteria
+```
+
+### Metodo e risultati
+
+Seed `240031`, 115 coppie ammissibili secondo i vincoli del generatore,
+36 casi parametrici più un caso mirato per versante e identificativo
+operazione. I casi coprono PF/PG, ER/RG/EL, 1/2/5/10 righi, regioni,
+comuni, IMU, compensazione, rateazione e origini diretto, E e Y.
+L'origine E usa saldo zero. Le forniture sono omogenee per profilo,
+con più deleghe e, per E e Y, con più contribuenti. Se uno scarto non
+ha un indice univoco, si rigenerano forniture più piccole, inclusi
+testata, progressivi, saldi e contatori. Ogni caso passa attraverso
+JSON → QR → F24A0 → import e confronto fiscale. La riscrittura
+byte per byte controlla anche il contesto. Codici basati sugli esempi
+di compilazione dell'Agenzia. [Codici tributo AdE](https://www1.agenziaentrate.gov.it/servizi/codici/ricerca/Ricorrenti.php)
+
+| Confronto | Casi |
+|---|---:|
+| F24Q e AdE accettano | 37 |
+| F24Q e AdE rifiutano | 8 |
+| AdE accetta con avvertimenti, F24Q rifiuta | 1 |
+| Solo F24Q accetta nella batteria finale | 0 |
+| Indeterminati nella batteria finale | 0 |
+
+Il filler A 2 ha prodotto un avvertimento AdE. F24Q conserva il
+rifiuto previsto dalla specifica. Il diagnostico breve per tracciati
+incompleti viene riconosciuto come negativo solo con intestazione del
+modulo nota e messaggio esplicito. Una prima prova aveva usato un CF
+dimostrativo PG con cifra di controllo coerente ma scartato da AdE in
+A 23 o M 2. Il generatore usa ora un identificativo sintetico accettato
+formalmente dal modulo. F24Q verifica forma e cifra di controllo,
+mentre il controllo ministeriale applica ulteriori regole anagrafiche.
+Il riepilogo AdE può aggregare più deleghe in un pagamento per gruppo M.
+Il report attribuisce importi alla singola delega quando la
+granularità del diagnostico lo consente.
+
+Il caso con codice ufficio e codice atto è documentato nella [verifica A196](#caso-a196-in-rc5). Per l’origine E a saldo positivo resta necessario un campione autorizzato. L'esito ministeriale riguarda i
+campioni processati e non dimostra accettazione o pagamento.
+
+`collaudo-ade.py` restituisce 1 per regressioni, esiti inattesi o
+indeterminati. Per i 37 casi positivi richiede esito positivo senza
+avvertimenti e totale più data coerenti. Distingue la verifica della
+fornitura dal riscontro per delega o per gruppo M. Se il diagnostico
+mostra soltanto un importo aggregato, la verifica individuale resta
+assente per le deleghe di quel gruppo. Per le nove mutazioni attende
+otto rifiuti e un avvertimento AdE sul filler, con rifiuto locale in
+tutti i casi. La CLI del controllore singolo usa 0 per positivo, 1 per
+negativo, 2 per indeterminato e 3 per soli esiti con avvertimenti o
+positivi e avvertimenti. In caso di esiti misti hanno precedenza
+indeterminato e negativo.
+
+Prima di riusare la cache, lo script verifica identità di input e
+validatore, presenza e hash di entrambi i diagnostici e uguaglianza
+fra esito salvato ed esito ricavato nuovamente dai diagnostici.
+Il report JSON espone contatori e posizioni senza riportare righe
+diagnostiche che potrebbero contenere dati fiscali. Gli originali
+restano nelle cartelle locali di lavoro.
+
+Per la riesecuzione rc.4 sono stati riusati 14 diagnostici compatibili.
+Risultato della batteria: 37 accettazioni, 8 rifiuti concordi e
+l'avvertimento previsto sul filler. Nessuna regressione. Il diagnostico
+fornisce un riscontro individuale per 5 deleghe e un riscontro
+aggregato per le altre.
+
+### Altri casi sintetici
+
+| Caso | Verifica |
+|---|---|
+| Semplificato statico AdE, dieci righi | AdE positivo. PDF → QR → F24A0 contribuente e riscontro del dato originario. |
+| Tributo 4001 | AdE positivo. Codice atto dimostrativo e rateazione nell'esempio ufficiale. Il codice ufficio è lasciato assente come indicato dalla fonte. |
+| Tributo 3912 | AdE positivo. Detrazione nel caso dimostrativo con ente H501, seconda rata e un immobile. |
+| Limiti strutturali locali | 6 slot ER, 4 RG, 4 EL. Il test esercita detrazione da 15 cifre e identificativo da 18 caratteri, oltre ai rifiuti immediatamente oltre limite. |
+
+[Compilazione 4001](https://www1.agenziaentrate.gov.it/servizi/codici/ricerca/SezioneErario.php?CT=4001&Ord=1488) ·
+[Compilazione 3912](https://www1.agenziaentrate.gov.it/servizi/codici/ricerca/SezioneEntiLocali.php?CT=3912&Ord=1322)
+
+Per un caso positivo con codice ufficio serve un esempio applicabile
+al profilo storico con riferimenti verificati. Per l'intermediario E
+a saldo positivo servono coordinate dimostrative autorizzate. Il
+CBI F4 storico resta sperimentale. Queste prove non certificano la
+compatibilità generale con F24A0 né accettazione o pagamento.
 
 ## Caso A196 in rc.5
 

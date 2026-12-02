@@ -3,14 +3,19 @@ import argparse
 import gzip
 import hashlib
 from pathlib import Path
+import posixpath
+import re
 import subprocess
 import sys
 import tarfile
 from tempfile import TemporaryDirectory
+from urllib.parse import quote, unquote, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = '1.0.0'
+RELEASE_SOURCE = f'https://github.com/ossacolsale/F24Q/blob/v{VERSION}/'
+MARKDOWN_LINK = re.compile(r'(?<=\]\()([^\s)]+)(?=\))')
 FILES = '''
 README.md AUTHORS.md CITATION.cff SECURITY.md CHANGELOG.md LICENSE.md
 LICENSES/Apache-2.0.txt LICENSES/CC-BY-4.0.txt LICENSES/DejaVu.txt pom.xml
@@ -19,7 +24,7 @@ docs/brand/README.md docs/brand/copertina.svg docs/brand/copertina.png docs/bran
 web/brand/logo.svg web/brand/favicon.svg
 docs/cbi-ispezione.md docs/decisions.md docs/dependencies.md docs/external-corpus.json docs/external-corpus.md
 docs/field-mapping.md docs/format-specifications.md docs/interoperability-matrix.md docs/official-validation.md docs/f24ep.md
-docs/protocol.md docs/rc3.md docs/rc4.md docs/rc5.md docs/sources.md docs/user-guide.md docs/validation.md
+docs/protocol.md docs/user-guide.md docs/validation.md
 docs/wire-v2.md docs/wire-optimization-study.md
 research/wire/study.py research/wire/requirements.txt research/wire/Bench.java research/wire/native.mjs research/wire/optical.py
 research/wire/acquisition.mjs docs/acquisizione-ottica.md
@@ -29,7 +34,7 @@ examples/f24a0-atto-a196.json examples/f24a0-contribuente.json examples/f24a0-de
 examples/f24ep-imu-zero.json examples/f24ep-imu-zero-contesto.json
 scripts/acquire-corpus.py scripts/assembla-release.py scripts/check-ade.py scripts/collaudo-ade.py
 scripts/kit-stampa.py scripts/serve-web.py scripts/CollaudoAde.java scripts/CompilaPiatto.java
-scripts/CompilaSemplificato.java scripts/reproduce-tal.cjs scripts/tests/test_ade.py scripts/tests/test_serve_web.py
+scripts/CompilaSemplificato.java scripts/reproduce-tal.cjs
 src/main/java/it/f24q/F24Q.java
 src/main/java/it/f24q/FormatSpec.java src/main/java/it/f24q/ConversionError.java
 src/main/resources/it/f24q/schema/f24q-v1.schema.json src/main/resources/it/f24q/schema/f24q-v1.xsd
@@ -46,7 +51,7 @@ sdk/java/pom.xml sdk/java/src/main/java/F24QExample.java sdk/javascript/example.
 sdk/javascript/package.template.json sdk/javascript/f24q.d.mts sdk/javascript/README.md sdk/browser/index.html sdk/browser/example.mjs
 sdk/conformance/README.md sdk/conformance/check.py
 web/index.html web/style.css web/app.mjs web/protocol.mjs web/cbor.mjs web/f24q.mjs web/qr-image.mjs web/package.json
-web/package-lock.json web/test/interoperability.test.mjs web/vendor/jsQR.js web/vendor/jsqr.LICENSE.txt
+web/package-lock.json web/vendor/jsQR.js web/vendor/jsqr.LICENSE.txt
 web/vendor/qrcode.mjs web/vendor/qrcode.LICENSE.txt
 '''.split()
 
@@ -69,13 +74,29 @@ def npm_archive(path):
                     tar.addfile(info, data)
 
 
-def archive_files(archive, files):
+def standalone_links(name, data, files, distribution):
+    """Rimanda all'albero della release per i soli documenti esclusi dal kit."""
+    def replace(match):
+        destination = urlsplit(match[1])
+        if destination.scheme or destination.netloc or not destination.path:
+            return match[0]
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(destination.path)))
+        if target in files or target not in distribution:
+            return match[0]
+        return RELEASE_SOURCE + quote(target) + ('#' + destination.fragment if destination.fragment else '')
+
+    return MARKDOWN_LINK.sub(replace, data.decode('utf-8')).encode('utf-8')
+
+
+def archive_files(archive, files, distribution=None):
     with ZipFile(archive, 'x') as zipfile:
         sums = []
         for archive_path, path in sorted(files.items()):
             info = ZipInfo(archive_path)
             info.external_attr = (0o100644 << 16)
             data = path.read_bytes()
+            if distribution is not None and archive_path.endswith('.md'):
+                data = standalone_links(archive_path, data, files, distribution)
             zipfile.writestr(info, data, compress_type=ZIP_DEFLATED)
             sums.append(f'{hashlib.sha256(data).hexdigest()}  {archive_path}\n')
         zipfile.writestr(ZipInfo('SHA256SUMS'), ''.join(sums))
@@ -145,6 +166,8 @@ def main():
     vector_files = {key: value for key, value in files.items() if key.startswith((
         'examples/', 'src/test/resources/it/f24q/', 'src/main/resources/it/f24q/schema/',
         'sdk/conformance/', 'LICENSES/', kit + '/')) or key in ('LICENSE.md', 'AUTHORS.md',
+                                                              'CITATION.cff', 'docs/dependencies.md',
+                                                              'docs/security.md', 'SECURITY.md',
                                                               'docs/protocol.md', 'docs/wire-v2.md',
                                                               'docs/acquisizione-ottica.md',
                                                               'docs/wire-optimization-study.md')}
@@ -157,7 +180,7 @@ def main():
         files.update({f'docs/api/java/{path.relative_to(api_docs).as_posix()}': path
                       for path in api_docs.rglob('*') if path.is_file()})
         archive_files(args.archive, files)
-    archive_files(conformance, vector_files)
+    archive_files(conformance, vector_files, files)
     checksum(args.archive, sidecar)
     checksum(conformance, conformance_sha)
     checksum(npm, npm_sha)

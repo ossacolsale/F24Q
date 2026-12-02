@@ -14,9 +14,4 @@ F24Q è una proposta di Giancarlo Mangiagli. [Paternità e genesi](AUTHORS.md) �
 
 Le integrazioni per il pilota offline comprendono il PDF semplificato statico bidirezionale e i profili storici F24A0 verificati sui campioni documentati. Il profilo sperimentale F24EP a saldo zero resta disponibile per riprodurre i collaudi. [Matrice](docs/interoperability-matrix.md) · [Verifiche](docs/validation.md) · [Licenze](LICENSE.md)
 
-## Evidenze delle versioni candidate
-
-- [rc.5 · acquisizione adattiva e ispezione CBI](docs/rc5.md)
-- [rc.4 · browser offline, import PDF e collaudi](docs/rc4.md)
-- [rc.3 · schemi, API e controlli AdE](docs/rc3.md)
-- [Versioni precedenti e verifiche di stampa](docs/validation.md)
+Prima di F24Q2, le release candidate hanno introdotto i convertitori storici, il dimostratore offline e il campionamento adattivo. [Evidenze e limiti dei collaudi](docs/validation.md#evidenze-precedenti)
