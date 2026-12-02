@@ -14,4 +14,4 @@ Cordiali saluti,
 
 Giancarlo Mangiagli
 
-[Sito personale](https://www.giancarlomangiagli.it/)
+[Sito personale](https://www.giancarlomangiagli.it/f24q.html)

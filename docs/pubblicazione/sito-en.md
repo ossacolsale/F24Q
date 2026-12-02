@@ -17,7 +17,7 @@ The F24Q2 specification lets public bodies and developers build independent read
 - [Project brief in Italian (PDF)](https://github.com/ossacolsale/F24Q/blob/main/docs/presentazione.pdf)
 - [Releases and downloads](https://github.com/ossacolsale/F24Q/releases)
 
-Public bodies, financial intermediaries and software vendors interested in a pilot or a technical discussion can find the project originator on his personal site. [Giancarlo Mangiagli](https://www.giancarlomangiagli.it/)
+Public bodies, financial intermediaries and software vendors interested in a pilot or a technical discussion can find the project originator on his personal site. [Giancarlo Mangiagli](https://www.giancarlomangiagli.it/en/f24q.html)
 
 <!-- CMS metadata
 SEO title: F24Q | Open QR protocol for simplified Italian F24 forms

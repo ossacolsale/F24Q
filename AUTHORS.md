@@ -1,6 +1,6 @@
 # Paternità e contributi
 
-Giancarlo Mangiagli è l’ideatore di F24Q, l’autore della proposta di protocollo e il maintainer. Ha definito i requisiti, diretto lo sviluppo e verificato le scelte progettuali. Per i riferimenti tecnici e i contatti di progetto consulta il profilo GitHub e il sito personale. [GitHub · ossacolsale](https://github.com/ossacolsale) · [Sito personale](https://www.giancarlomangiagli.it/)
+Giancarlo Mangiagli è l’ideatore di F24Q, l’autore della proposta di protocollo e il maintainer. Ha definito i requisiti, diretto lo sviluppo e verificato le scelte progettuali. Per i riferimenti tecnici e i contatti di progetto consulta il profilo GitHub e il sito personale. [GitHub · ossacolsale](https://github.com/ossacolsale) · [Sito personale](https://www.giancarlomangiagli.it/f24q.html)
 
 Lo sviluppo si è avvalso di strumenti di assistenza, anche basati su intelligenza artificiale. La cronologia Git registra i contributi al repository. Librerie, font, documenti e altri materiali esterni mantengono le attribuzioni dei rispettivi autori. [Dipendenze e avvisi](docs/dependencies.md)
 

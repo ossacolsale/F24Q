@@ -7,7 +7,7 @@ authors:
     family-names: Mangiagli
 version: 1.0.0
 repository-code: "https://github.com/ossacolsale/F24Q"
-url: "https://www.giancarlomangiagli.it/"
+url: "https://www.giancarlomangiagli.it/f24q.html"
 license: Apache-2.0
 abstract: "SDK, CLI Java e applicazione web offline per il protocollo F24Q v2, una proposta aperta per lo scambio tramite QR di deleghe F24 semplificate. La licenza Apache-2.0 si riferisce al software originale. La specifica, la documentazione e la grafica originali sono CC BY 4.0. I componenti di terzi mantengono i propri termini."
 keywords:

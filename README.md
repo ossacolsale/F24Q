@@ -41,7 +41,7 @@ La CLI Java e l’applicazione web sono implementazioni di riferimento. La CLI c
 
 ## Origine e collaborazioni
 
-Giancarlo Mangiagli ha ideato F24Q, ha elaborato la proposta di protocollo e mantiene il progetto. Enti, intermediari e software house interessati a un pilota o a un confronto tecnico possono usare i riferimenti sul suo sito personale. Le segnalazioni di sicurezza hanno un percorso riservato. [Genesi e attribuzioni](AUTHORS.md) · [Sito personale](https://www.giancarlomangiagli.it/) · [Segnalazioni di sicurezza](SECURITY.md)
+Giancarlo Mangiagli ha ideato F24Q, ha elaborato la proposta di protocollo e mantiene il progetto. Enti, intermediari e software house interessati a un pilota o a un confronto tecnico possono usare i riferimenti sul suo sito personale. Le segnalazioni di sicurezza hanno un percorso riservato. [Genesi e attribuzioni](AUTHORS.md) · [Sito personale](https://www.giancarlomangiagli.it/f24q.html) · [Segnalazioni di sicurezza](SECURITY.md)
 
 Le implementazioni di riferimento sono disponibili alle condizioni di licenza. Chi integra F24Q cura validazione fiscale, scelta del canale, funzionamento e assistenza della propria integrazione. La manutenzione del progetto segue la disponibilità dei contributori. Se l’adozione crescerà, si potrà valutare una governance condivisa. [Licenze](LICENSE.md) · [Limiti tecnici](docs/security.md)
 

@@ -17,7 +17,7 @@ La specifica F24Q2 permette a enti e sviluppatori di creare lettori e generatori
 - [Presentazione istituzionale in PDF](https://github.com/ossacolsale/F24Q/blob/main/docs/presentazione.pdf)
 - [Release e download](https://github.com/ossacolsale/F24Q/releases)
 
-Enti pubblici, intermediari e software house interessati a un pilota o a un confronto tecnico possono usare i riferimenti sul sito dell’ideatore. [Giancarlo Mangiagli](https://www.giancarlomangiagli.it/)
+Enti pubblici, intermediari e software house interessati a un pilota o a un confronto tecnico possono usare i riferimenti sul sito dell’ideatore. [Giancarlo Mangiagli](https://www.giancarlomangiagli.it/f24q.html)
 
 <!-- Metadati da riportare nel CMS
 Titolo SEO: F24Q | Protocollo QR aperto per il modello F24 semplificato
